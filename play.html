@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<script>try{if(sessionStorage.getItem("hot-seat-18")!=="yes")location.replace("./")}catch{}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hot seat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Shrikhand&display=swap" media="print" onload="this.media='all'">
+<style>
+/* The whole screen turns the colour of the task, so it reads at a glance on a small screen share. */
+:root{--ink:#4a0f2a;--on:#4a0f2a;--c:#ffe3a3;--sign:#fffaf0;--lilac:#d3b2f5;--WRITE:#ffd45c;--STRIP:#ff8cc3;--SIP:#74dcb4;--TRUTH:#8cc8ff;--DARE:#ff8176;--TOY:#b99aff;--EVERYONE:#ffa85c;--PUNISH:#7a1540;--SAY:#cfe86a;--big:"Shrikhand","Cooper Black",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:500 18px/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--c);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body[data-k=WRITE]{--c:var(--WRITE)}body[data-k=STRIP]{--c:var(--STRIP)}body[data-k=SIP]{--c:var(--SIP)}body[data-k=TRUTH]{--c:var(--TRUTH)}
+body[data-k=DARE]{--c:var(--DARE)}body[data-k=EVERYONE],body[data-k=BAN]{--c:var(--EVERYONE)}body[data-k=PUNISH]{--c:var(--PUNISH);--on:#fff}body[data-k=TOY]{--c:var(--TOY)}body[data-k=SAY]{--c:var(--SAY)}
+header,footer{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;padding:16px clamp(18px,4vw,56px)}
+header,footer{color:var(--on)}
+/* The wavy checks from the event poster. A picture called background.png or background.jpg next to this page takes their place. */
+#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%;fill:#fff;opacity:.42}body[data-k=PUNISH] #bg{opacity:.09}
+#pic{position:fixed;inset:0;z-index:-1;background:center/cover}#pic::after{content:"";position:absolute;inset:0;background:var(--c);opacity:.35}
+header b{font:400 30px/1 var(--big)}
+#stopT{background:#c4122f;color:#fff;padding:5px 16px;border-radius:8px}#stopT:hover{background:#96091f}#qr{display:block;width:min(300px,70vw);aspect-ratio:1;background:#fff;border:3px solid var(--ink);border-radius:10px;margin:12px 0;object-fit:contain}
+#top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#roomB{background:var(--ink);color:#fff;padding:5px 16px;border-radius:8px}#roomB{display:flex;align-items:center;gap:12px}#roomB b{font:800 25px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.14em;color:#ffd45c}#ask{position:fixed;z-index:5;top:74px;right:24px;width:min(440px,calc(100vw - 28px));background:#ffd45c;color:var(--ink);border:4px solid var(--ink);border-radius:16px;box-shadow:8px 8px 0 var(--ink);padding:6px 18px;animation:pop .45s,ring 1.8s .45s infinite}dialog #ask{top:12px}#ask ul{list-style:none;margin:0;padding:0}#ask li{display:flex;flex-wrap:wrap;gap:10px;padding:12px 0;border-bottom:2px solid var(--ink)}#ask li:last-child{border:0}#ask b{flex:1 0 100%;font-size:25px;line-height:1.15;overflow-wrap:anywhere}#ask button{font-size:21px;padding:9px 24px;border-width:3px;background:var(--sign)}#ask button.go{flex:1;background:var(--ink)}@keyframes pop{0%{transform:translateY(-40px) scale(.9);opacity:0}65%{transform:translateY(6px) scale(1.03);opacity:1}}@keyframes ring{50%{outline:7px solid rgba(255,212,92,.75)}}@media(max-width:800px){body>#ask{position:relative;top:0;right:0;margin:0 auto 14px}}@media(prefers-reduced-motion:reduce){#ask{animation:none}}@media(max-width:1000px){#roomB span{display:none}}#jRoom{font-weight:800;font-size:42px;line-height:1;color:#d3176b;letter-spacing:.12em}#jBox{border:9px solid transparent;background:linear-gradient(var(--sign),var(--sign)) padding-box,repeating-linear-gradient(-45deg,#d3176b 0 10px,#fffaf0 10px 20px) border-box;box-shadow:0 0 0 3px var(--ink);border-radius:18px;padding:10px 16px;margin:16px 3px}#jBox ul{margin:8px 0 0}
+#openR{padding:5px 16px;border-radius:8px;background:var(--sign);color:var(--ink)}
+.sign{position:relative;background:var(--sign);border:4px solid var(--ink);border-radius:18px;box-shadow:12px 12px 0 var(--lilac),12px 12px 0 4px var(--ink);padding:clamp(20px,3.4vh,38px) clamp(18px,3vw,48px) clamp(18px,3vh,34px);margin:14px 14px 18px 0}
+.sign::before,.sign::after{content:"";position:absolute;top:-22px;width:26px;height:36px;border:6px solid var(--ink);border-radius:50%}.sign::before{left:12%}.sign::after{right:12%}
+#heat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}#hotter{padding:5px 14px;border-radius:8px}
+#ban{background:var(--ink);color:#fff;padding:5px 14px;border-radius:8px}#ban:hover{background:#6d1c42}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px clamp(18px,4vw,56px)}
+#kind{font-weight:800;font-size:clamp(20px,2.4vw,32px)}
+#name{font-family:var(--big);font-weight:400;color:#d3176b;font-size:clamp(48px,min(10vw,17vh),180px);line-height:1.02;font-variant-ligatures:none;overflow-wrap:anywhere;margin:0 0 10px}
+#name.long{font-size:clamp(38px,min(7vw,13vh),125px)}
+#task{font-weight:800;font-size:clamp(25px,min(4.2vw,7.4vh),72px);line-height:1.08;max-width:31ch;text-wrap:balance}
+#note{margin-top:10px;max-width:70ch}#buzz{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}#graph:not(:empty){flex:0 1 auto}.acts>.help{font-size:17px;border-width:2px;padding:7px 14px}/* The toys stand on the right of the card, so nothing else has to move for them. */
+#toys{display:flex;justify-content:center;gap:clamp(14px,2.4vw,36px);margin-top:14px}#toys figure{margin:0;text-align:center;font-weight:800;font-size:clamp(17px,1.6vw,24px);line-height:1.15}#toys svg{display:block;width:min(150px,32vw);overflow:visible;margin:0 auto 4px}#toys .off{opacity:.45}
+@media(min-width:901px){#toys{--w:clamp(150px,min(19vw,31vh),270px);position:absolute;right:clamp(26px,3vw,48px);top:66px}#toys.two{--w:clamp(80px,min(12vw,24vh),180px)}#toys.many{--w:clamp(70px,min(9vw,19vh),130px);gap:18px}#toys svg{width:var(--w)}body.toy.one .graph,body.toy.two .graph,body.toy.many .graph{height:clamp(86px,15vh,170px);margin-top:6px}#toys figure{width:calc(var(--w) + 14px)}#toys.many{font-size:16px}#toys.many figure{font-size:clamp(15px,1.3vw,20px)}body.toy.one #task,body.toy.two #task,body.toy.many #task{font-size:clamp(22px,min(2.75vw,4.7vh),46px)}body.one #task,body.one #buzz{margin-right:calc(clamp(150px,min(19vw,31vh),270px) + 50px)}body.two #task,body.two #buzz{margin-right:calc(2*clamp(80px,min(12vw,24vh),180px) + 78px)}body.many #task,body.many #buzz{margin-right:calc(3*clamp(70px,min(9vw,19vh),130px) + 104px)}}#toys[hidden]{display:none}.pick[inert]{cursor:default}
+#note:empty{display:none}
+/* Sits in the corner of the card, so nothing moves when it changes. */
+@media(min-width:901px){body.toy #buzz{flex-wrap:nowrap}body.toy #graph{min-width:0}}
+#live{position:absolute;top:32px;right:34px;max-width:42%;text-align:right;font-weight:800;font-size:clamp(17px,1.6vw,26px);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#live.new{color:#d3176b}#live:empty,body.start #live{display:none}@media(max-width:900px){#live{position:static;max-width:none;text-align:left;margin-top:12px;min-height:1.25em}#live:empty{display:block}}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:10px;border:3px solid var(--ink);padding:11px 18px;background:transparent}
+button{font-weight:800;cursor:pointer}
+button:hover{background:rgba(255,255,255,.35)}
+button.go{background:var(--ink);color:#fff}button.go:hover{background:#6d1c42}
+button:disabled{opacity:.35;cursor:default}
+.acts>button{font-size:clamp(18px,1.8vw,28px)}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.pick{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px;width:100%}
+.pick button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;min-height:clamp(110px,19vh,190px);font-size:clamp(26px,2.9vw,46px);line-height:1;padding:18px;background:var(--b)}
+.pick button:not(:disabled):hover{transform:translateY(-4px)}
+.pick small{font-size:17px;font-weight:500;line-height:1.25}
+.who{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.who button{padding:8px 16px}.who [aria-pressed=true]{background:var(--ink);color:#fff}
+#dlgR{width:min(900px,calc(100vw - 28px))}#dlgP{width:min(1010px,calc(100vw - 28px))}#lolly{display:none;position:absolute;right:5%;bottom:-4px;height:112%;transform:rotate(9deg);transform-origin:bottom}@media(min-width:900px){body.start #lolly{display:block}body.start .sign::after{display:none}}
+#dlgS{width:min(1120px,calc(100vw - 28px))}
+.scroll{overflow-x:auto;margin:14px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{padding:8px 5px;text-align:center;border-bottom:2px solid #ead8cb;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;font-weight:800}
+thead th{font-weight:800;vertical-align:bottom}
+thead th[style]{border-bottom:6px solid var(--b)}
+td button{padding:2px 10px;border-width:2px}
+td.z{opacity:.35}
+#seats{display:flex;flex-wrap:wrap;gap:4px 18px;flex:1 1 300px}
+#seats .on{font-weight:800;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
+#seats .off{opacity:.5;text-decoration:line-through}
+#tools{display:flex;flex-wrap:wrap;gap:4px 6px;margin-right:-10px}
+#tools button{border:0;padding:8px 10px;text-decoration:underline;text-underline-offset:4px}
+dialog{border:3px solid var(--ink);border-radius:14px;padding:24px;width:min(640px,calc(100vw - 28px));max-height:calc(100dvh - 28px);margin:auto;color:var(--ink);background:var(--sign);overflow:auto}
+dialog::backdrop{background:rgba(29,10,24,.65)}
+dialog h2{font:400 34px/1.1 var(--big);color:#d3176b;margin-bottom:6px}
+dialog ul{list-style:none;padding:0;margin:12px 0}
+dialog li{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:8px 0;border-bottom:2px solid #ead8cb}
+dialog li b,dialog li p{flex:1;min-width:130px;overflow-wrap:anywhere}
+dialog label{display:flex;gap:7px;align-items:center;cursor:pointer}
+dialog li button{padding:2px 10px;border-width:2px}
+dialog input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+dialog input[type=text],dialog textarea,dialog select{background:#fff;min-width:0}
+dialog textarea{width:100%;min-height:110px;resize:vertical;margin:10px 0}
+ol{padding-left:26px;margin:12px 0}ol li{display:list-item;border:0;padding:5px 0}
+.step{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}dialog .step button{padding:0 9px;border-width:2px}.step b{flex:none!important;min-width:1.2em!important;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.row input[type=text]{flex:1}
+.err{font-weight:800}
+@media(max-width:760px){.pick{grid-template-columns:1fr 1fr}.sign{box-shadow:7px 7px 0 var(--lilac),7px 7px 0 4px var(--ink);margin-right:8px}.pick button{min-height:104px;padding:14px}.acts>button{flex:1 1 100%}}
+.graph{display:block;width:min(920px,100%);height:clamp(92px,17vh,170px);margin:12px 0 2px}.graph rect{fill:#b99aff;stroke:var(--ink);stroke-width:1.5}.graph .was{fill:var(--ink)}.graph .now{fill:#d3176b}.graph path{stroke:#dccabc;stroke-width:2;stroke-dasharray:5 6}.graph text{font:800 17px "Bricolage Grotesque",system-ui,sans-serif;fill:var(--ink)}
+.pats{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.pats button{padding:6px 15px}.pats [aria-pressed=true]{background:var(--ink);color:#fff}
+button.stop{background:#c4122f;color:#fff}button.stop:hover{background:#96091f}.acts>button.stop{font-size:clamp(24px,2.6vw,40px);padding:16px 44px}
+.hearts{display:inline-flex;gap:4px;vertical-align:-3px;margin-left:14px}.hearts svg{width:25px;height:25px;fill:none;stroke:var(--on);stroke-width:2.4;opacity:.45}.hearts .full{fill:#d3176b;opacity:1;stroke:var(--ink)}
+body.toy #name{font-size:clamp(42px,min(7.5vw,11vh),110px);margin-bottom:4px}body.toy #task{max-width:none;font-size:clamp(23px,min(3.4vw,5.4vh),52px)}body.toy #note{max-width:none}body.toy .acts{margin-top:12px}body.toy .sign{padding-top:18px;padding-bottom:18px}
+/* the moving bits */
+.sign{isolation:isolate}.rain{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none}.rain svg{position:absolute;top:-170px;animation:fall 2.6s linear backwards}
+@keyframes fall{from{transform:none}to{transform:translateY(calc(100vh + 340px)) rotate(var(--r))}}
+
+#art{--aw:78px;position:absolute;right:16px;top:52px;width:var(--aw);pointer-events:none}body.art #task,body.art #note{margin-right:calc(var(--gap,78px) + 16px)}@media(min-width:901px){body.art #kind{margin-right:var(--gap)}}@media(max-width:900px){body.art #name{margin-right:94px}}#art.man{--aw:74px}@media(min-width:901px){#art{--aw:clamp(120px,min(16vw,27vh),230px);right:clamp(30px,4vw,64px);top:70px}#art.man{--aw:clamp(86px,min(13vw,21.5vh),190px);top:70px}body.art{--gap:calc(clamp(120px,min(16vw,27vh),230px) + 34px)}}#art svg{display:block;width:100%;overflow:visible}
+#art g,#art path{transform-box:fill-box}
+#art.in>svg{animation:pop .45s cubic-bezier(.3,1.6,.5,1) backwards}@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+.ink{stroke-dasharray:100}#art.in .ink{animation:ink 1s .3s linear backwards}@keyframes ink{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+#art.in .pen{animation:pen 1s .3s linear backwards}@keyframes pen{0%{transform:translateX(-140px)}20%{transform:translate(-112px,-14px)}40%{transform:translate(-84px,4px)}60%{transform:translate(-56px,-14px)}80%{transform:translate(-28px,4px)}}
+#art.in .up{animation:up .42s .35s 4 alternate ease-in-out}#art.in .low{animation:low .42s .35s 4 alternate ease-in-out}@keyframes up{to{transform:translateY(-9px)}}@keyframes low{to{transform:translateY(15px)}}
+#art.in .psst path{animation:psst .84s .35s 2 backwards}#art.in .psst path+path{animation-delay:.5s}@keyframes psst{from{opacity:0;transform:translateX(-14px)}60%{opacity:1}}
+.flame{transform-origin:50% 100%}#art.in .flame{animation:light .4s .4s cubic-bezier(.3,1.7,.5,1) backwards,flick .28s .8s 8 alternate ease-in-out}@keyframes light{from{transform:scale(0)}}@keyframes flick{to{transform:scale(.93,1.08) skewX(5deg)}}
+.juice{transform-origin:50% 100%}#art.gulp .juice{animation:gulp .7s linear forwards}@keyframes gulp{16%,34%{transform:scale(.92,.68)}50%,67%{transform:scale(.83,.35)}84%,100%{transform:scale(.74,0)}}#art.gulp>svg{animation:tip .235s 3 ease-in-out;transform-origin:50% 90%}@keyframes tip{45%{transform:rotate(9deg) translateY(-7px)}}
+#art .now{fill:#d3176b}#art.in .now{animation:wipe .8s .45s linear backwards}@keyframes wipe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}.nib{overflow:visible}.nib .pen{opacity:0}#art.in .nib .pen{animation:nib 1.25s .3s linear}@keyframes nib{0%{opacity:0;transform:translateX(-110px)}12%{opacity:1;transform:translateX(-100px)}30%{transform:translate(-55px,-12px)}48%{transform:translate(-8px,6px)}64%{transform:translate(38px,-12px)}78%{opacity:1;transform:translate(84px,4px)}100%{opacity:0;transform:translate(120px,-50px)}}
+/* the body */
+.bods{display:flex;justify-content:center;gap:clamp(8px,1.6vw,28px)}.bod{position:relative;width:var(--bw,150px);text-align:center;font-weight:800}.bod svg{display:block;width:100%;overflow:visible}
+.bod button{position:absolute;transform:translate(-50%,-50%);display:flex;gap:6px;align-items:baseline;white-space:nowrap;min-height:0;padding:var(--bp,6px 11px);font-size:var(--bf,17px);line-height:1.2;background:#fffaf0;border:3px solid #4a0f2a;border-radius:999px}.bod button:hover:not(:disabled){background:#ffd45c}.bod button.used{background:#ff8cc3;flex-direction:column;align-items:center;gap:0;line-height:1.05;padding-top:2px;padding-bottom:3px}.bod button:disabled{opacity:1;background:#d9cfd3;color:#7b6670}.bod small{font-size:.8em;font-weight:800}
+.bods text,#art text{font-family:"Segoe Print","Bradley Hand","Marker Felt","Comic Sans MS",cursive;font-weight:700;text-anchor:middle;fill:#4a0f2a;stroke:#ffe9cf;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+#bods{--bw:min(56vw,240px);margin:14px 0 4px}#bods[inert]{opacity:.92;cursor:default}
+@media(min-width:901px){body.spot .sign{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(16px,3vw,48px);align-content:center}body.spot .sign>*{grid-column:1}body.spot .sign>#bods{--bw:clamp(140px,min(24vw,30vh),400px);--bf:clamp(15px,min(1.35vw,2.3vh),25px);grid-column:2;grid-row:1/span 9;align-self:center;margin:0}body.spot #name{font-size:clamp(38px,min(7vw,13vh),125px)}body.spot #live{position:static;max-width:none;text-align:left;margin-top:12px;white-space:normal}}
+#inks{display:flex;flex-wrap:wrap;gap:16px 34px;margin:12px 0 24px}#inks .bods{--bw:150px}#inks h3{text-align:center;font-size:20px;margin-bottom:4px;overflow-wrap:anywhere}
+.sign.slam{animation:slam .3s cubic-bezier(.6,0,.9,.4)}@keyframes slam{from{transform:scale(1.35) rotate(-3deg);opacity:0}}main.thud{animation:thud .34s .27s}@keyframes thud{20%{transform:translate(-9px,7px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-5px,4px)}80%{transform:translate(4px,-2px)}}
+.hearts svg{overflow:visible}.hearts .bit{fill:#d3176b;stroke:var(--ink);transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:bitl 1s var(--d,0s) ease-in}.hearts .crack{opacity:1;fill:none}.hearts .bit+.bit{animation-name:bitr}@keyframes bitl{0%{opacity:1}25%{opacity:1;transform:translateX(-3px) rotate(-10deg)}100%{opacity:0;transform:translate(-9px,46px) rotate(-55deg)}}@keyframes bitr{0%{opacity:1}25%{opacity:1;transform:translateX(3px) rotate(10deg)}100%{opacity:0;transform:translate(9px,46px) rotate(55deg)}}
+#toys figure{animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards}#toys figure+figure{animation-delay:.12s}#toys svg{transition:transform .7s cubic-bezier(.4,1.5,.6,1)}#toys .flop svg{transform:translateY(16%) rotate(-82deg) scale(.86)}
+@media(prefers-reduced-motion:reduce){#art text,#art *,#art svg,.sign,main,#toys figure,.hearts .bit{animation:none!important}#toys svg{transition:none}}
+/* ---------- Candyland by day and by night ---------- */
+#land{display:none}.candyland #land{display:block;position:fixed;inset:0 0 var(--low,0px);z-index:-1;overflow:hidden;pointer-events:none}
+#land .hills{position:absolute;left:0;bottom:0;width:100%;height:74%}#land path{vector-effect:non-scaling-stroke}#land .h1{fill:color-mix(in srgb,var(--c) 74%,#fff)}#land .h2{fill:color-mix(in srgb,var(--c) 48%,#fff)}#land .hills path{stroke:var(--ink);stroke-width:4}
+#land .pop{position:absolute;bottom:-3%;height:min(76%,560px);overflow:visible}#land .pop.l{left:clamp(-52px,calc(3.4vw - 64px),20px);transform:rotate(-5deg)}#land .pop.r{right:clamp(-52px,calc(3.4vw - 64px),20px);transform:rotate(5deg)}#land .night{display:none}
+.candyland header b{color:#fffaf0;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;font-size:36px;padding:4px 0 0 4px}
+.candyland #bg{opacity:.24}
+.candyland .sign{border:12px solid transparent;background:linear-gradient(var(--sign),var(--sign)) padding-box,repeating-linear-gradient(-45deg,var(--band,#d3176b) 0 14px,#fffaf0 14px 28px) border-box;box-shadow:0 0 0 4px var(--ink),0 12px 0 4px color-mix(in srgb,var(--c) 55%,var(--ink));border-radius:28px;margin:14px 8px 24px;padding-top:clamp(12px,2.2vh,30px);padding-bottom:clamp(12px,2vh,28px)}.candyland header{padding-top:10px;padding-bottom:10px}.candyland.toy .sign{padding-top:10px;padding-bottom:10px}
+.candyland .sign::before,.candyland .sign::after{width:40px;height:27px;top:-38px;border:4px solid var(--ink);border-radius:22px 22px 7px 7px;background:radial-gradient(circle at 32% 34%,#fff 0 3.5px,transparent 4.5px),var(--gum,#74dcb4)}.candyland .sign::after{--gum:#ffd45c}.candyland[data-k=SIP] .sign::before{--gum:#ff8cc3}
+.candyland .acts>button{border-radius:999px;padding-left:26px;padding-right:26px;background:var(--sign);box-shadow:0 5px 0 var(--ink)}.candyland .acts>button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}.candyland .acts>button.go{background:#d3176b;color:#fff}.candyland .acts>button.go:hover{background:#b01258}.candyland .acts>button:not(.go):hover{background:color-mix(in srgb,var(--c) 40%,var(--sign))}
+.candyland .pick button{border-radius:24px;box-shadow:inset 0 7px 0 rgba(255,255,255,.5),0 6px 0 var(--ink)}
+/* Stop is always red. */
+.candyland .acts>button.stop,.candyland .acts>button.stop:hover{background:#c4122f;color:#fff}.night-time .acts>button.stop{border-color:#ffe4f0}
+/* The day and night button. Everyone has their own. */
+#dn{padding:5px 18px;border-radius:999px;background:var(--sign);color:var(--ink)}
+/* Night, made for tired eyes: warm dark plum, no pure white, nothing glows. The card colour stays in the stripes and the hills. */
+.night-time{--ink:#e3cfdb;--on:#e3cfdb;--sign:#271a2e;--lilac:#4b3559;--hole:#271a2e;--deep:#110b15;color-scheme:dark}
+body.night-time{background:color-mix(in srgb,var(--c) 4%,#19111f)}body.night-time[data-k=PUNISH]{--on:#e3cfdb;background:#210d17}
+body.night-time #bg,body.night-time[data-k=PUNISH] #bg{opacity:.022}.night-time #land .h1{fill:color-mix(in srgb,var(--c) 9%,#2c1f35)}.night-time #land .h2{fill:color-mix(in srgb,var(--c) 15%,#382742)}.night-time #land .hills path{stroke:var(--deep)}.night-time #land .night{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:.4}.night-time #land .pop{opacity:.38;color:var(--deep)}
+.night-time .sign{--band:color-mix(in srgb,var(--c) 58%,#271a2e);background:linear-gradient(var(--sign),var(--sign)) padding-box,repeating-linear-gradient(-45deg,var(--band) 0 14px,#36253f 14px 28px) border-box;box-shadow:0 0 0 4px var(--deep),0 12px 0 4px var(--deep)}
+.night-time .sign::before,.night-time .sign::after{border-color:var(--deep);filter:brightness(.68)}.night-time header b{color:#e3cfdb;-webkit-text-stroke-color:var(--deep)}
+.night-time #name{color:#e48fb4}.night-time .acts>button{box-shadow:0 5px 0 var(--deep);border-color:#8f7588}.night-time .acts>button.go{background:#cf7a9f;color:#1c1220;border-color:#cf7a9f}.night-time .acts>button.go:hover{background:#dc8db0}.night-time .acts>button.stop,.night-time .acts>button.stop:hover{background:#b3172f;color:#fff;border-color:#e3cfdb}
+.night-time .pick button{color:#1c1220;border-color:var(--deep);background:color-mix(in srgb,var(--b) 74%,#271a2e);box-shadow:0 6px 0 var(--deep)}
+.night-time .graph rect{fill:#8571b5}.night-time .graph path{stroke:#4b3559}.night-time .graph .was{fill:#d6bfcd}.night-time .graph .now{fill:#e0709f}.night-time .hearts .full{fill:#cf6d97}.night-time .pats [aria-pressed=true]{color:#1c1220}.night-time #toys .rings{stroke:#e48fb4}
+.night-time #art,.night-time #toys svg,.night-time .bod svg,.night-time .rain{opacity:.86}
+.night-time .bod button{color:#2a1530;background:#dccbd6}.night-time .bod button.used{background:#d587aa}.night-time .bod button:hover:not(:disabled){background:#e0c27a}.night-time .bod button:disabled{background:#8d7d88}.night-time .psst,.night-time .ink{stroke:#e48fb4}.night-time[data-k=PUNISH] .sign{--band:#a8485f}
+.own-pic #land .hills,.own-pic #land .night{display:none!important}.own-pic.night-time #pic::after{background:#19111f;opacity:.72}
+@media(min-width:901px) and (max-height:720px){.candyland.toy .sign{margin-top:8px;margin-bottom:14px}.candyland.toy main{padding-top:0;padding-bottom:0}.candyland.toy .acts{margin-top:7px}}
+#logo{display:flex;align-items:center;gap:18px}
+/* the pop-up boxes */
+.candyland dialog{border:12px solid transparent;border-radius:24px;padding:18px 20px;background:linear-gradient(var(--sign),var(--sign)) padding-box,repeating-linear-gradient(-45deg,var(--band,#d3176b) 0 12px,#fffaf0 12px 24px) border-box;box-shadow:0 0 0 4px var(--ink)}
+.candyland dialog button.go,.candyland dialog .row>button{border-radius:999px}.candyland dialog button.go{background:#d3176b;color:#fff}.candyland dialog button.go:hover{background:#b01258}
+.night-time dialog{--band:#8d5470;background:linear-gradient(var(--sign),var(--sign)) padding-box,repeating-linear-gradient(-45deg,var(--band) 0 12px,#36253f 12px 24px) border-box;box-shadow:0 0 0 4px var(--deep)}
+.night-time dialog h2{color:#e48fb4}.night-time dialog li,.night-time th,.night-time td{border-color:#46324f}.night-time dialog button{border-color:#8f7588}
+.night-time dialog input[type=text],.night-time dialog input[type=password],.night-time dialog textarea,.night-time dialog select{background:#1d1323;border-color:#8f7588}
+.night-time dialog button.go,.night-time dialog [aria-pressed=true],.night-time .who [aria-pressed=true]{background:#cf7a9f;color:#1c1220;border-color:#cf7a9f}.night-time dialog button.go:hover{background:#dc8db0}.night-time dialog button.stop{background:#b3172f;color:#fff}
+.night-time button:hover{background:rgba(255,255,255,.1)}.night-time ::placeholder{color:#a893a2;opacity:1}
+.night-time #roomB,.night-time #ban{background:#38263f;color:#e3cfdb;border-color:#8f7588}.night-time #roomB:hover,.night-time #ban:hover{background:#4b3559}.night-time #roomB b{color:#e0c27a}
+.night-time #stopT,.night-time #stopT:hover{background:#b3172f;color:#fff}.night-time #live.new{color:#e48fb4}.night-time #lolly{opacity:.7}
+/* A solid strip at the bottom, so the lollipop sticks never run through the names. */
+.candyland footer{background:var(--sign);color:var(--ink);border-top:4px solid var(--ink);padding-top:9px;padding-bottom:9px}.night-time footer{border-color:var(--deep);background:#1c1322}
+.candyland header button,.candyland #ask button{border-radius:999px}.candyland #dlgR{width:min(1060px,calc(100vw - 28px))}.candyland #dlgR ol{margin:8px 0}.candyland #dlgR ol li{padding:3px 0}.candyland #dlgR p{line-height:1.3}.candyland #dlgR h2{margin-bottom:2px}
+.night-time #jBox{background:linear-gradient(var(--sign),var(--sign)) padding-box,repeating-linear-gradient(-45deg,#8d5470 0 9px,#36253f 9px 18px) border-box!important;box-shadow:0 0 0 3px var(--deep)!important}
+.night-time #ask{--ink:#2a1530;background:#e0c27a;box-shadow:8px 8px 0 var(--deep);color:#2a1530}.night-time #ask button.go{background:#2a1530;color:#fff;border-color:#2a1530}.night-time #ask button:not(.go){background:transparent;color:#2a1530;border-color:#2a1530}.night-time #ask button:not(.go):hover{background:#cdae62}
+.candyland #dlgP{width:min(1180px,calc(100vw - 28px));max-width:none}
+/* The recommended sticker */
+[data-pat] i{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:#ffd45c;color:#4a0f2a;font-style:normal;font-size:.74em;font-weight:800;pointer-events:none}
+/* Gumdrop Gary */
+@media(min-width:901px){#art.gag{--aw:clamp(150px,min(20vw,36vh),300px);top:54px}}
+.gary{transform-origin:50% 100%}#art.gag .gary{animation:gary .62s .7s 6 ease-in-out}#art.gag .face{animation:nod .62s .7s 6 ease-in-out}#art.gag .brow{animation:brow .62s .7s 6 ease-in-out}
+@keyframes gary{45%{transform:scale(1.05,.93)}}@keyframes nod{0%,100%{transform:translateY(-7px)}45%{transform:translateY(17px)}}@keyframes brow{0%,100%{transform:translateY(-6px)}45%{transform:translateY(2px)}}
+#task.jk{animation:jk .5s cubic-bezier(.3,1.7,.5,1)}@keyframes jk{0%{transform:scale(1.35) rotate(-3deg);opacity:0}30%{opacity:1}}#task{transform-origin:0 50%}
+@media(prefers-reduced-motion:reduce){#task.jk{animation:none!important}}
+</style>
+</head>
+<body class="candyland">
+<svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path/></svg><div id="pic" hidden></div><div class="rain" aria-hidden="true"></div>
+<header><div id="logo"><b>Hot seat</b><button id="dn">Night</button></div><div id="top"><button id="roomB" hidden></button><button id="stopT" hidden>Stop all toys</button><button id="ban" hidden></button><div id="heat"><span id="stage"></span><button id="hotter">Go filthier</button></div><button id="openR" aria-label="Rules">? Rules</button></div></header>
+<div id="ask" role="alert" hidden><ul id="jAsk"></ul></div>
+<div id="land" aria-hidden="true"><svg class="night" fill="#ffe9a8"><circle cx="4%" cy="16%" r="3"/><circle cx="9%" cy="34%" r="2"/><circle cx="15%" cy="7%" r="2.5"/><circle cx="23%" cy="13%" r="2"/><circle cx="31%" cy="5%" r="3"/><circle cx="39%" cy="11%" r="2"/><circle cx="47%" cy="4%" r="2"/><circle cx="56%" cy="10%" r="3"/><circle cx="64%" cy="5%" r="2"/><circle cx="71%" cy="13%" r="2.5"/><circle cx="79%" cy="6%" r="2"/><circle cx="86%" cy="15%" r="3"/><circle cx="93%" cy="8%" r="2"/><circle cx="97%" cy="29%" r="2.5"/><circle cx="2%" cy="48%" r="2"/></svg><svg class="hills" viewBox="0 0 1600 520" preserveAspectRatio="none"><path class="h1" d="M-10 150C130 20 300 10 520 90S980 170 1180 70 1500 -10 1610 90V540H-10Z"/><path class="h2" d="M-10 330C160 210 380 240 620 320S1080 380 1290 270 1520 220 1610 260V540H-10Z"/></svg><svg class="pop l" viewBox="0 0 200 560" aria-hidden="true" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M100 190V556" stroke-width="24"/><path d="M100 190V556" stroke="#fffaf0" stroke-width="10"/><circle cx="100" cy="100" r="92" fill="#ff8cc3"/><path d="M100 100L101 101L102 102L102 104L101 106L99 108L95 108L92 107L88 104L86 100L86 95L87 89L91 84L97 80L104 79L112 80L119 84L125 91L128 100L127 110L123 120L116 128L105 133L93 135L81 132L70 124L62 113L58 99L60 84L67 70L78 59L93 53L110 52L127 57L141 68L151 83L155 102L153 121L143 139L128 153L108 161L87 162L65 155L48 140L35 121L31 97L35 73L47 51L66 34" fill="none" stroke="#fffaf0" stroke-width="17"/></svg><svg class="pop r" viewBox="0 0 200 560" aria-hidden="true" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M100 190V556" stroke-width="24"/><path d="M100 190V556" stroke="#fffaf0" stroke-width="10"/><circle cx="100" cy="100" r="92" fill="#b99aff"/><path d="M100 100L101 101L102 102L102 104L101 106L99 108L95 108L92 107L88 104L86 100L86 95L87 89L91 84L97 80L104 79L112 80L119 84L125 91L128 100L127 110L123 120L116 128L105 133L93 135L81 132L70 124L62 113L58 99L60 84L67 70L78 59L93 53L110 52L127 57L141 68L151 83L155 102L153 121L143 139L128 153L108 161L87 162L65 155L48 140L35 121L31 97L35 73L47 51L66 34" fill="none" stroke="#fffaf0" stroke-width="17"/></svg></div>
+<main><div class="sign">
+<svg id="lolly" viewBox="0 0 200 400" aria-hidden="true" stroke="#4a0f2a" stroke-width="7" stroke-linecap="round"><path d="M100 190V394" stroke-width="22"/><path d="M100 190V394" stroke="#fff" stroke-width="9"/><circle cx="100" cy="100" r="92" fill="#ff8cc3"/><path id="swirl" fill="none" stroke="#fffaf0" stroke-width="17"/><path d="M100 212l-46-24v48zM100 212l46-24v48z" fill="#d3176b" stroke-linejoin="round"/><circle cx="100" cy="212" r="11" fill="#d3176b"/></svg>
+  <p id="kind"></p>
+  <h1 id="name"></h1>
+  <p id="task" aria-live="polite"></p>
+  <div id="buzz"><div id="graph"></div></div><div id="toys" hidden></div><div id="art" aria-hidden="true" hidden></div><div id="bods" class="bods" hidden></div>
+  <div id="pats" class="pats" hidden></div>
+  <p id="note"></p>
+  <div class="acts" id="acts"></div>
+  <p id="live" role="status"></p>
+</div></main>
+<footer>
+  <div id="seats"></div>
+  <div id="tools">
+    <button id="undo">Undo</button><button id="swap">Different card</button><button id="bin">Bin this card</button><button id="openS">Scores</button><button id="openK">Test a toy</button><button id="openP">Players</button><button id="openC">Cards</button><button id="end">End</button>
+  </div>
+</footer>
+
+<dialog id="dlgP" aria-labelledby="tp">
+  <h2 id="tp">Who's playing?</h2>
+  <p>Ask everyone how many things they have on, and set it here. Tick "Toy" if they have one in and want it used. Tick "Flirty" for softer cards. Tell everyone the host keeps a history with names.</p>
+  <div id="jBox">
+    <div id="jSign"><p><b>Let people join on their own phone or computer.</b> Type the host code first.</p><div class="row"><input type="password" id="jCode" autocomplete="off" aria-label="Host code"><button type="button" id="jGo">Continue</button></div></div>
+    <button type="button" class="go" id="jMake">Make a game code</button>
+    <div id="jOpen"><p>They open <b id="jSite"></b> and type this code. <span id="jState"></span></p><div class="row"><span id="jRoom"></span><button type="button" id="jCopy">Copy link</button><button type="button" id="jEnd">Close the code</button></div></div>
+    <p id="jMsg" role="status"></p>
+  </div>
+  <ul id="list"></ul>
+  <form class="row" id="add"><input type="text" id="new" autocomplete="off" placeholder="Name, or several with commas" aria-label="Names to add"><button>Add</button></form>
+  <p class="err" id="err" role="status"></p>
+  <div class="row"><label><input type="checkbox" id="slow">Start slow: talking and sips first, stripping later</label></div>
+  <div class="row"><button class="go" id="shutP">Done</button></div>
+</dialog>
+
+<dialog id="dlgR" aria-labelledby="tr">
+  <h2 id="tr">Be sweet. Read the rules.</h2>
+  <ol>
+    <li>A name comes up. The last person in the hot seat picks for them: write, strip, sip, truth, dare or toy.</li>
+    <li><b>Flirty or Filthy? You pick for yourself.</b> Flirty means softer cards. Filthy cards never name a Flirty player.</li>
+    <li>Write cards: they also pick where on your body. If that spot is taken, the one picking takes 1 sip to write there again.</li>
+    <li>Do the card, or take 2 sips. Not drinking? Take a punishment. Joined on your own phone or computer? Press your own buttons there.</li>
+    <li>Hate the card? Spend 1 heart for a new one. On a Write card, you pick the spot yourself. You get 6 hearts for the whole night.</li>
+    <li>Sometimes the whole call plays. Do what the screen says.</li>
+    <li>Toy cards show the pattern first. The picker can change the pattern. Only the person wearing it can change the strength, and only softer.</li>
+    <li>If there's a banned word at the top, say it and you sip.</li>
+  </ol>
+  <p><b>You can always pass. It's free, and you don't need a reason.</b> Someone else picks the next card, that's all.</p>
+  <p style="margin-top:10px"><b>Toy too much? Say stop,</b> or turn it off in your Lovense app.</p>
+  <p style="margin-top:10px"><b>Nobody records the call.</b> The host's computer keeps a history of the game with names, for the moderators: who got which card, and if they did it. It never has your answers.</p>
+  <p style="margin-top:10px">Adults only. You don't have to turn your camera on. Took something off by yourself? Tell the host.</p>
+  <div class="row"><button class="go" id="shutR">Got it</button></div>
+</dialog>
+
+<dialog id="dlgT" aria-labelledby="tt">
+  <h2 id="tt"></h2>
+  <div id="tHelp"><p id="tHelpMsg" role="status"></p><div class="row" id="tCodeRow"><input type="password" id="tCode" autocomplete="off" aria-label="Host code"><button id="tCodeGo">Connect</button></div></div>
+  <div id="tScan">
+    <ol><li>Copy the link and send it to them in a private message.</li><li>They turn their toy on, then tap the link on the phone with the Lovense app.</li><li>Link not working? Send the code instead. They scan it in the Lovense app.</li></ol>
+    <img id="qr" alt="Code to scan with Lovense Remote" hidden>
+    <div class="row"><button class="go" id="tLink">Copy link</button><button id="tCopy">Copy code</button><button id="tShow">Show code</button><button id="tNew">New code</button></div>
+  </div>
+  <p id="tMsg" role="status" style="font-weight:800;margin:14px 0 0"></p>
+  <div class="row"><button id="tFake">Use a pretend toy</button></div>
+  <div id="tOn">
+    <div class="row" id="tList"></div>
+    <div id="tAsk">
+      <div class="row"><button class="go" id="tTry">Test: 3 seconds, low</button></div>
+      <div class="row" id="tQ"><b id="tQt"></b><button class="go" id="tYes">Yes, it buzzed</button><button id="tNo">No</button></div>
+    </div>
+    <div id="tPlay">
+      <p style="margin-top:14px">Try a pattern, or go back to the game.</p>
+      <div class="pats" id="tPats"></div><div class="pats" id="tLvs"></div>
+      <div id="tGraph"></div>
+      <div class="row"><button class="go" id="tGo"></button></div>
+      <div class="row" id="tMaxRow"><label>Never go above <select id="tMax"><option value="5">Low</option><option value="10">Medium</option><option value="16">High</option></select></label></div>
+    </div>
+  </div>
+  <div class="row"><button id="tOff">Disconnect</button><button id="shutT">Done</button></div>
+</dialog>
+
+<dialog id="dlgS" aria-labelledby="ts">
+  <h2 id="ts">Scores</h2>
+  <div class="scroll"><table id="board"></table></div>
+  <div id="inkH"><h2 style="font-size:25px">Written on them</h2><div id="inks"></div></div>
+  <h2 style="font-size:25px">What happened</h2>
+  <p>This stays on this computer. It's saved after every tap, so nothing is lost if the page closes.</p>
+  <div class="row"><button id="fDir">Also save to a folder every 5 rounds</button><button id="fNames">Save history, with names</button><button id="fAnon">Save card report, no names</button><button id="fWipe">Delete history</button></div>
+  <p id="fMsg" role="status" style="font-weight:800;margin-top:10px"></p>
+  <ul id="hist"></ul>
+  <div class="row"><button class="go" id="shutS">Done</button></div>
+</dialog>
+
+<dialog id="dlgC" aria-labelledby="tc">
+  <h2 id="tc">Your cards</h2>
+  <p id="count"></p>
+  <div class="row"><label>Type <select id="cType"><option value="WRITE">Write</option><option value="STRIP">Strip</option><option value="SIP">Sip</option><option value="TRUTH">Truth</option><option value="DARE">Dare</option><option value="TOY">Toy</option><option value="EVERYONE">Whole call</option><option value="SAY">Everyone answers</option><option value="BAN">Banned word</option><option value="PUNISH">Punishment</option></select></label></div>
+  <textarea id="cText" aria-label="Your cards, one per line" placeholder="One card per line. Write {x} for another player's name. On Write cards, {spot} is where the picker chose."></textarea>
+  <div class="row" style="margin-top:0"><button class="go" id="cAdd">Add these cards</button><button id="cCopy">Copy my cards</button><button id="cBack">Bring back binned cards</button></div>
+  <p id="cMsg" role="status" style="margin-top:10px">Cards you add here stay in this browser.</p>
+  <ul id="mine"></ul>
+  <div class="row"><button class="go" id="shutC">Done</button></div>
+</dialog>
+
+<dialog id="dlgE" aria-labelledby="te">
+  <h2 id="te">End the night?</h2><p>This shows who was the filthiest.</p>
+  <div class="row"><button class="go" id="endYes">End it</button><button id="endNo">Keep going</button></div>
+</dialog>
+
+<!-- The built-in cards, so this page works by itself. -->
+<script type="text/plain" id="builtin">
+WRITE 3 | Write "fuck me" {spot}.
+WRITE 3 | Write "cum here" {spot}.
+WRITE 3 | Write "cum slut" {spot}.
+WRITE 3 | Write "fuck toy" {spot}.
+WRITE 3 | Write "free use" {spot}.
+WRITE 3 | Write "lick here" {spot}.
+WRITE 3 | Write "{x} owns this" {spot}.
+WRITE 3 | Write {x}'s name {spot}.
+WRITE 3 | Write "wet" or "hard" {spot}.
+WRITE 3 | Write "daddy's" or "mommy's" {spot}.
+WRITE 3 | {x} picks a dirty word. Write it {spot}.
+WRITE 3 | Write "spank me" on your thigh.
+WRITE 3 | Write "breed me" on your stomach.
+WRITE 3 | Write "suck here" on your chest.
+WRITE 3 | Write "eat me" on your thigh.
+WRITE 3 | Write "eat me" above your crotch.
+WRITE 3 | Draw an arrow on your stomach, pointing to your crotch.
+WRITE 3 | Draw an arrow on your thigh, pointing to your crotch.
+WRITE 2 | Write "{x}'s slut" {spot}.
+WRITE 2 | Write "slut" {spot}.
+WRITE 2 | Write "whore" {spot}.
+WRITE 2 | Write "use me" {spot}.
+WRITE 2 | Write your body count {spot}.
+WRITE 2 | Write "choke me" on your neck.
+WRITE 2 | Write "bite me" on your neck.
+WRITE 2 | Write "ride me" on your thigh.
+WRITE 2 | Write "grab here" {spot}.
+STRIP | Take off your top.
+STRIP | Take off your bottoms.
+STRIP | Take off your underwear.
+STRIP | Take off one thing and moan.
+STRIP | Take off one thing very slowly.
+STRIP | Take off one thing. Spank your ass 3 times.
+STRIP | Take off one thing. Squeeze your chest for 10 seconds.
+STRIP | Take off one thing. Play with your nipples for 10 seconds.
+STRIP | Take off one thing. Rub yourself for 10 seconds.
+STRIP | Take off one thing. Rub your inner thighs for 10 seconds.
+STRIP | Take off one thing. Hand in your underwear for 10 seconds.
+STRIP | Take off one thing. Are you wet or hard?
+STRIP | Take off one thing. Describe what we'd see.
+STRIP | Take off one thing. Tell {x} what to do with you.
+STRIP | Take off one thing. Grab your ass with both hands.
+STRIP | {x} picks what you take off.
+STRIP | {x} picks what you take off. Moan for them.
+STRIP | Take off two things.
+SIP 1 | Take 2 sips. Moan after each one.
+SIP 1 | Take 2 sips. Who here would you fuck?
+SIP 1 | Take 2 sips. When did you last come?
+SIP 1 | Take 2 sips. Where do you want to be licked?
+SIP 1 | Take 3 sips. How do you like to be fucked?
+SIP 1 | Take 3 sips. What makes you come?
+SIP 2 | Take 2 sips. Spank your ass 3 times.
+SIP 2 | Take 2 sips. Suck your fingers for 10 seconds.
+SIP 2 | Take 3 sips. Make the noise you make when you come.
+SIP 3 | Take 2 sips. Play with your nipples for 10 seconds.
+SIP 3 | Take 2 sips. Rub yourself for 10 seconds.
+SIP 3 | Take 2 sips. Hand in your underwear for 10 seconds.
+SIP 3 | Take 2 sips. Grind on your chair for 10 seconds.
+SIP 3 | Take 2 sips. Squeeze your chest for 10 seconds.
+SIP 3 | Take 3 sips. Rub your inner thighs for 10 seconds.
+SIP 3 | Take 3 sips. Tell {x} how you'd fuck them.
+SIP 3 | Take 3 sips. Hump a pillow for 10 seconds.
+SIP 3 | Take 3 sips. Hand between your legs until your next turn.
+TRUTH 1 | Who here would you fuck?
+TRUTH 1 | Who here have you thought about while masturbating?
+TRUTH 1 | What is your biggest kink?
+TRUTH 1 | What kink are you scared to admit?
+TRUTH 1 | What is your dirtiest fantasy?
+TRUTH 1 | Where do you like cum?
+TRUTH 1 | What does your favourite porn have in it?
+TRUTH 1 | What do you like to be called while you're fucked?
+TRUTH 1 | How do you like to be choked?
+TRUTH 1 | What is the dirtiest thing you've done?
+TRUTH 2 | What did you last make yourself come to?
+TRUTH 2 | How do you masturbate? Tell us exactly.
+TRUTH 2 | What's the most times you came in one day?
+TRUTH 2 | Tell us about your best orgasm.
+TRUTH 2 | Tell us about your roughest sex.
+TRUTH 2 | Tell us about your last fuck. All of it.
+TRUTH 2 | Have you had a threesome? Who did what?
+TRUTH 2 | What's the biggest thing you've had inside you?
+TRUTH 2 | Have you done anal? How was it?
+TRUTH 2 | What does your cum taste like?
+TRUTH 2 | How do you like to get head?
+TRUTH 2 | How do you give head? Step by step.
+TRUTH 2 | What's the filthiest thing you've been called?
+TRUTH 2 | Have you been fucked in public? Where?
+TRUTH 2 | What did your last nude show?
+TRUTH 3 | Are you wet or hard right now? Check.
+TRUTH 3 | What do your nipples feel like right now? Check.
+TRUTH 3 | Describe what's between your legs.
+TRUTH 3 | What would you do to {x} tonight?
+TRUTH 3 | What would you let {x} do to you?
+TRUTH 3 | Where would you put {x}'s mouth?
+TRUTH 3 | Who here would you go down on?
+TRUTH 3 | Who here would you let tie you up?
+TRUTH 3 | Which two people here would you fuck together?
+TRUTH 3 | How would {x} make you come?
+TRUTH 3 | How do you sound when you come? Show us.
+TRUTH 3 | How long since something was inside you?
+TRUTH 3 | What do you want done to you right now?
+DARE 2 | Moan for 20 seconds. Mean it.
+DARE 2 | Spank your ass 5 times. Hard.
+DARE 2 | Suck two fingers for 15 seconds.
+DARE 2 | Fuck your mouth with two fingers for 10 seconds.
+DARE 2 | Moan {x}'s name for 15 seconds.
+DARE 2 | Tell {x} how you'd fuck them.
+DARE 2 | Tell {x} how you'd eat or suck them.
+DARE 2 | Dirty talk to {x} for 20 seconds.
+DARE 2 | Beg {x} to fuck you for 15 seconds.
+DARE 2 | Make blowjob noises for 15 seconds.
+DARE 2 | Bend over. Spank yourself 3 times.
+DARE 2 | Grind on your chair for 15 seconds.
+DARE 2 | Hump a pillow for 20 seconds.
+DARE 2 | Breathe like you're being fucked for 15 seconds.
+DARE 3 | Fake an orgasm. A loud one.
+DARE 3 | Hand in your underwear for 15 seconds.
+DARE 3 | Hand in your underwear. Moan for 15 seconds.
+DARE 3 | Rub yourself for 20 seconds.
+DARE 3 | Rub yourself for 20 seconds. Don't make a sound.
+DARE 3 | Rub yourself for 30 seconds. Then stop.
+DARE 3 | Rub yourself for 15 seconds. Moan {x}'s name.
+DARE 3 | Touch yourself for 20 seconds. Tell us how it feels.
+DARE 3 | Touch yourself and count to 20 out loud.
+DARE 3 | Touch yourself how {x} tells you for 15 seconds.
+DARE 3 | {x} says "faster" or "slower". Touch yourself for 20 seconds.
+DARE 3 | {x} picks where you touch yourself for 15 seconds.
+DARE 3 | Play with your nipples for 20 seconds.
+DARE 3 | Pinch your nipples for 10 seconds. Moan.
+DARE 3 | Lick your fingers. Rub your nipples for 10 seconds.
+DARE 3 | Taste yourself. Tell us how it was.
+DARE 3 | Spread your legs. Keep them open until your next turn.
+DARE 3 | One hand on your crotch until your next turn.
+DARE 3 | Go on all fours. Spank yourself 5 times.
+DARE 3 | Get on your knees. Beg {x} to use you.
+DARE 3 | Ride a pillow for 20 seconds.
+DARE 3 | Put your mic by your crotch. Rub for 10 seconds.
+DARE 3 | Tell {x} how to make you come. Step by step.
+DARE 3 | Tell {x} where to come on you.
+DARE 3 | Show us how you give head on your fingers. 15 seconds.
+DARE 3 | Moan like {x} is inside you for 15 seconds.
+DARE 3 | Get yourself close for 30 seconds. Don't come.
+TOY 1 | Toy on low for 10 seconds.
+TOY 1 | Toy on low for 30 seconds. Keep talking.
+TOY 1 | Toy on medium for 5 seconds.
+TOY 2 | Toy on medium for 15 seconds.
+TOY 2 | Toy on medium for 20 seconds. Keep talking.
+TOY 2 | Toy on medium for 20 seconds. Moan {x}'s name.
+TOY 2 | Toy on medium for 30 seconds.
+TOY 3 | Toy on high for 5 seconds.
+TOY 3 | Toy on high for 10 seconds.
+TOY 3 | Toy on high for 15 seconds. Don't make a sound.
+TOY 3 | Toy on high for 15 seconds. Count out loud.
+TOY 3 | Toy on high for 20 seconds. Moan for us.
+TOY 3 | Toy on high for 20 seconds. Play with your nipples.
+TOY 3 | Toy on high for 30 seconds.
+TOY 3 | Toy on medium for 45 seconds. Beg for more.
+TOY 3 | Toy on medium for 60 seconds. Don't come.
+TOY 2 | Toy on medium wave for 20 seconds. Keep talking.
+TOY 2 | Toy on low tease for 30 seconds. Look at the camera, or moan.
+TOY 2 | Toy on medium pulse for 15 seconds. Moan on every buzz.
+TOY 3 | Toy on high wave for 20 seconds. Tell us how wet or hard you are.
+TOY 3 | Toy on high climb for 30 seconds. Don't come.
+TOY 3 | Toy on high tease for 40 seconds. Beg for it.
+TOY 3 | Toy on high pulse for 15 seconds. Say "fuck" on every buzz.
+TOY 3 | Toy on medium climb for 30 seconds. Describe how it feels.
+EVERYONE 1 | Sip if you're not wearing underwear.
+EVERYONE 1 | Sip if you're wet or hard right now.
+EVERYONE 1 | Sip if you came today.
+EVERYONE 1 | Sip if you'd fuck someone here.
+EVERYONE 1 | Sip if you've masturbated about someone here.
+EVERYONE 1 | Sip if you've swallowed.
+EVERYONE 1 | Sip if you've been fucked in public.
+EVERYONE 1 | Sip if you've fucked a friend.
+EVERYONE 2 | Sip if you've had anal.
+EVERYONE 2 | Sip if you've had a threesome.
+EVERYONE 2 | Sip if you've been tied up and fucked.
+EVERYONE 2 | Sip if you like being choked.
+EVERYONE 2 | Sip if you've squirted, or made someone squirt.
+EVERYONE 2 | Sip if you've come in someone's mouth.
+EVERYONE 2 | Sip if you've licked someone's ass.
+EVERYONE 2 | Sip if you've filmed yourself fucking.
+EVERYONE 1 | Everyone moans. The quietest takes 2 sips.
+EVERYONE 2 | Everyone spanks themselves. The quietest takes 2 sips.
+EVERYONE 3 | Everyone fakes an orgasm. The worst takes 2 sips.
+EVERYONE 3 | Everyone rubs themselves for 10 seconds. First to moan takes 2 sips.
+EVERYONE 3 | Everyone plays with their nipples for 10 seconds. First to moan takes 2 sips.
+EVERYONE 1 | Vote: biggest slut here? They take 2 sips.
+EVERYONE 1 | Vote: who gives the best head? They take 2 sips.
+EVERYONE 2 | Vote: who here gets fucked the most? They take 2 sips.
+EVERYONE 2 | Vote: who begs the best? They take 2 sips.
+EVERYONE 2 | Vote: who is the loudest fuck? They take 2 sips.
+EVERYONE 1 | Bottoms take 2 sips.
+SAY 1 | Your worst sex story in 5 words.
+SAY 1 | Your dirtiest pickup line.
+SAY 1 | The worst thing to say while you come.
+SAY 1 | The filthiest sext you ever sent.
+SAY 1 | The porn title of your last fuck.
+SAY 1 | The filthiest place you've come.
+SAY 1 | What you'd do to {x} in one night.
+SAY 1 | Your best fake orgasm.
+SAY 2 | Your sex noise. Best one wins.
+SAY 2 | The name of {x}'s sex tape.
+SAY 2 | How you'd get {x} into bed.
+SAY 2 | How {x} sounds when they come. Do the noise.
+SAY 2 | The filthiest thing to do with ice.
+SAY 2 | One filthy rule for an orgy.
+SAY 2 | An order for a sub. Make it filthy.
+SAY 2 | Beg to come. Best beg wins.
+SAY 2 | Your best blowjob noise.
+SAY 2 | Your best spank. Loudest wins.
+SAY 3 | How you'd make {x} come.
+SAY 3 | Where you'd come on {x}.
+SAY 3 | How you'd use {x} for an hour.
+SAY 3 | Your dirtiest fantasy in 10 words.
+SAY 3 | How you give head. Filthiest answer wins.
+SAY 3 | What you want in your mouth right now.
+SAY 3 | Dirty talk to {x}. Filthiest one wins.
+SAY 3 | What you'd let this whole call do to you.
+BAN | yes
+BAN | fuck
+BAN | come
+BAN | hard
+BAN | wet
+BAN | ass
+BAN | God
+BAN | sorry
+BAN | drink
+BAN | what
+PUNISH 1 | Spank your ass 10 times. Count out loud.
+PUNISH 1 | Moan for 30 seconds.
+PUNISH 1 | Dirty talk to {x} for 30 seconds.
+PUNISH 1 | Suck your fingers for 30 seconds.
+PUNISH 2 | Fake a loud orgasm.
+PUNISH 2 | Hump a pillow for 30 seconds.
+PUNISH 2 | On your knees until your next turn.
+PUNISH 2 | Take off one thing.
+PUNISH 3 | Write "bad slut" on your thigh.
+PUNISH 3 | Rub yourself for 30 seconds. Don't come.
+PUNISH 3 | Hand in your underwear until your next turn.
+PUNISH 3 | Pinch your nipples for 20 seconds.
+PUNISH 3 | Play with your nipples for 30 seconds. Moan.
+PUNISH 3 | {x} tells you how to touch yourself for 20 seconds.
+PUNISH 3 | Bend over. {x} tells you how many spanks, up to 10.
+PUNISH 3 | Get yourself close for 45 seconds. Don't come.
+PUNISH 1 | Toy on low for 60 seconds.
+PUNISH 2 | Toy on medium for 45 seconds.
+PUNISH 3 | Toy on high for 20 seconds. Moan.
+PUNISH 3 | Toy on high for 30 seconds.
+PUNISH 3 | Toy on medium for 60 seconds. Don't come.
+</script>
+<!-- The softer cards, for people who picked Flirty. -->
+<script type="text/plain" id="flirty">
+WRITE | Write "kiss me" {spot}.
+WRITE | Write "cutie" {spot}.
+WRITE | Write "trouble" {spot}.
+WRITE | Write "tease" {spot}.
+WRITE | Write "taken?" {spot}.
+WRITE | Write "good girl" or "good boy" {spot}.
+WRITE | Write "bite me" {spot}.
+WRITE | Write "sweet" {spot}.
+WRITE | Write "sinner" {spot}.
+WRITE | Write "call me" {spot}.
+WRITE | Write {x}'s name {spot}.
+WRITE | Write "{x}'s favourite" {spot}.
+WRITE | Draw a heart {spot}.
+WRITE | Draw a kiss mark {spot}.
+STRIP | Take off one thing. Slowly.
+STRIP | Take off one thing. Blow {x} a kiss.
+STRIP | Take off one thing. Tell us what it was.
+STRIP | Take off one thing. Hum something sexy.
+STRIP | Take off one thing. Your pick, socks count.
+STRIP | Take off one thing. Wink at {x}, or say "wink".
+STRIP | Take off one thing. Say who should go next.
+STRIP | Take off one thing. Tell us the colour of the next one.
+SIP | Take 2 sips. Who here has the best voice?
+SIP | Take 2 sips. Who here would you kiss?
+SIP | Take 2 sips. What turns you on the fastest?
+SIP | Take 2 sips. When was your last kiss?
+SIP | Take 2 sips. Where do you like to be kissed?
+SIP | Take 2 sips. Say something sweet to {x}.
+SIP | Take 2 sips. Blow {x} a kiss.
+SIP | Take 2 sips. Say "cheers" in your sexiest voice.
+SIP | Take 2 sips. Say what you'd wear on a date with {x}.
+SIP | Take 2 sips. Bite your lip. Hold it for 10 seconds.
+SIP | Take 3 sips. Tell us your type.
+SIP | Take 3 sips. Give {x} a nickname.
+SIP | Take 3 sips. Say one thing you find sexy.
+SIP | Take 3 sips. Tell {x} what you noticed first about them.
+TRUTH | Who here would you kiss?
+TRUTH | Who here would you go on a date with?
+TRUTH | Who here has the sexiest voice?
+TRUTH | Who here flirts the most?
+TRUTH | Who here looks innocent but isn't?
+TRUTH | Who here would you share a bed with? Just sleeping.
+TRUTH | What turns you on that has nothing to do with sex?
+TRUTH | What is your biggest turn-off?
+TRUTH | Where do you love being kissed?
+TRUTH | What was your best kiss?
+TRUTH | What was your worst kiss?
+TRUTH | What was your worst date?
+TRUTH | What do you wear to bed?
+TRUTH | What are you wearing right now?
+TRUTH | What do you wear when you want attention?
+TRUTH | Top, bottom or a bit of both?
+TRUTH | Do you like to lead, or be told what to do?
+TRUTH | What makes you blush?
+TRUTH | What nickname makes you melt?
+TRUTH | Have you had a crush on a friend? Did they know?
+TRUTH | Have you had a crush on a boss or a coworker?
+TRUTH | Have you kissed two people in one night?
+TRUTH | Have you sent a sexy photo? How did it go?
+TRUTH | Have you sent a flirty text to the wrong person?
+TRUTH | What is the boldest thing you did to get someone's attention?
+TRUTH | What song puts you in the mood?
+TRUTH | Neck kisses or back rubs?
+TRUTH | Lights on or lights off?
+TRUTH | How long did you ever go without a kiss?
+TRUTH | What is the fastest you fell for someone?
+TRUTH | What would your perfect night with {x} look like?
+TRUTH | What would you text {x} at 2 in the morning?
+TRUTH | What is the sexiest thing about {x}?
+TRUTH | What is your secret flirting move?
+DARE | Say {x}'s name in your sexiest voice.
+DARE | Flirt with {x} for 20 seconds.
+DARE | Give {x} your best pickup line.
+DARE | Ask {x} on a date. Mean it.
+DARE | Tell {x} three things you like about them.
+DARE | Whisper something naughty to {x}.
+DARE | Blow a kiss to everyone here.
+DARE | Order a pizza in your sexiest voice.
+DARE | Read your last text in a sexy voice.
+DARE | Say "come here" three ways.
+DARE | Describe {x} like a dessert.
+DARE | Describe your perfect kiss for 20 seconds.
+DARE | Kiss your own hand for 5 seconds. Make it loud.
+DARE | Bite your lip for 15 seconds. Don't talk.
+DARE | Hum a slow, sexy song for 15 seconds.
+DARE | Give {x} a pet name. Use it all night.
+DARE | Laugh like a movie villain in love.
+DARE | Say something sweet, then something naughty.
+DARE | Tell {x} how you'd get their number.
+DARE | Dance in your seat for 20 seconds.
+DARE | Breathe slowly into the mic for 10 seconds.
+DARE | Talk only in whispers until your next turn.
+DARE | Call {x} "boss" until your next turn.
+DARE | Say yes to everything {x} asks for 20 seconds. Words only.
+DARE | Let {x} pick a line. Say it like you mean it.
+DARE | Do your best "just woke up" voice for 15 seconds.
+DARE | Act out a break-up with {x} for 20 seconds. Then make up.
+DARE | Tell us a love story about two people here. 20 seconds.
+TOY | Toy on low for 10 seconds.
+TOY | Toy on low for 15 seconds. Keep a straight face.
+TOY | Toy on low for 20 seconds. Keep talking.
+TOY | Toy on low wave for 20 seconds. Say the days of the week.
+TOY | Toy on low pulse for 15 seconds. Count out loud.
+TOY | Toy on low tease for 30 seconds. Don't giggle.
+TOY | Toy on low for 30 seconds. Tell us about your day.
+TOY | Toy on medium for 5 seconds.
+TOY | Toy on medium for 10 seconds. Don't make a sound.
+TOY | Toy on medium wave for 15 seconds. Say something nice to {x}.
+EVERYONE | Sip if you've kissed someone you met that day.
+EVERYONE | Sip if you've had a crush on someone here.
+EVERYONE | Sip if you've flirted to get a free drink.
+EVERYONE | Sip if you've kissed a friend.
+EVERYONE | Sip if you've sent a sexy photo.
+EVERYONE | Sip if you've texted an ex when drunk.
+EVERYONE | Sip if you sleep naked.
+EVERYONE | Sip if you're in pyjamas or underwear right now.
+EVERYONE | Sip if you've been skinny dipping.
+EVERYONE | Sip if you've had a hickey you had to hide.
+EVERYONE | Sip if you like being told what to do.
+EVERYONE | Sip if you like being in charge.
+EVERYONE | Sip if you've had a dirty dream about someone you know.
+EVERYONE | Sip if you own a toy.
+EVERYONE | Sip if you've flirted tonight.
+EVERYONE | Sip if you blushed tonight.
+EVERYONE | Everyone blows a kiss. The quietest takes 2 sips.
+EVERYONE | Everyone says "hey you" in a sexy voice. The worst takes 2 sips.
+EVERYONE | Everyone stays silent. First to laugh takes 2 sips.
+EVERYONE | Vote: biggest flirt here? They take 2 sips.
+EVERYONE | Vote: sexiest voice here? They take 2 sips.
+EVERYONE | Vote: who is the best kisser? They take 2 sips.
+EVERYONE | Vote: who breaks the most hearts? They take 2 sips.
+EVERYONE | Vote: who is the biggest tease? They take 2 sips.
+SAY | Your best pickup line.
+SAY | Your worst pickup line.
+SAY | Your type, in 3 words.
+SAY | Your worst date in 5 words.
+SAY | Your flirting style in 3 words.
+SAY | Say "good morning" in your sexiest voice.
+SAY | The most innocent thing that sounds dirty.
+SAY | The sexiest food, and why.
+SAY | The least sexy place to kiss.
+SAY | The name of your love life as a movie.
+SAY | What you'd text to get someone over tonight.
+SAY | A nickname for {x}.
+SAY | Where you'd take {x} on a date.
+SAY | One thing that makes {x} hot.
+SAY | What {x} is like on a first date.
+SAY | What {x} says to get out of trouble.
+SAY | Make a boring word sound sexy.
+SAY | Your sexiest laugh. Best one wins.
+SAY | Your best kiss noise. Best one wins.
+SAY | A sexy job, and what you'd wear for it.
+SAY | One rule for a perfect date.
+SAY | The sweetest way to say "take that off".
+BAN | yes
+BAN | God
+BAN | sorry
+BAN | drink
+BAN | what
+BAN | cute
+BAN | hot
+BAN | kiss
+BAN | baby
+PUNISH | Flirt with {x} for 30 seconds.
+PUNISH | Say five sexy things in a row. No stopping.
+PUNISH | Sing a love song to {x} for 20 seconds.
+PUNISH | Tell us your most embarrassing crush.
+PUNISH | Everyone asks you one question. Answer fast.
+PUNISH | Beg {x} for a kiss. 15 seconds.
+PUNISH | Speak in a sexy voice until your next turn.
+PUNISH | Call everyone "darling" until your next turn.
+PUNISH | Say sorry to {x} like you broke their heart.
+PUNISH | Read out the last thing you searched for. Or make one up.
+PUNISH | Kiss your hand for 15 seconds. Make noise.
+PUNISH | Give everyone here one compliment.
+PUNISH | Toy on low for 30 seconds.
+PUNISH | Toy on low for 45 seconds. Keep talking.
+PUNISH | Toy on medium for 15 seconds.
+</script>
+<script>
+/* Browsers slow a page's timers to once a second, then once a minute, while another window covers it. The host always has the call open too,
+   so turns froze and buzzes started late. Timers inside a worker keep proper time, so the game uses those. Until the worker answers, or if it can't start, the normal ones are used. */
+try{const w=new Worker(URL.createObjectURL(new Blob(["const t={};onmessage=e=>{const[i,ms,r]=e.data;if(ms===null){clearInterval(t[i]);delete t[i]}else t[i]=r?setInterval(()=>postMessage(i),ms):setTimeout(()=>{delete t[i];postMessage(i)},ms)};postMessage(0)"],{type:'text/javascript'}))),f=new Map,oT=clearTimeout.bind(window),oI=clearInterval.bind(window);let n=1e9;
+const mk=r=>(fn,ms,...a)=>{const i=++n;f.set(i,()=>{if(!r)f.delete(i);fn(...a)});w.postMessage([i,Math.max(0,+ms||0),r]);return i},clr=old=>i=>{if(i>1e9){if(f.delete(i))w.postMessage([i,null])}else old(i)};
+w.onmessage=e=>{if(e.data)return f.get(e.data)?.();window.setTimeout=mk(false);window.setInterval=mk(true);window.clearTimeout=clr(oT);window.clearInterval=clr(oI)}}catch{}
+{
+const $=i=>document.getElementById(i),pick=a=>a[Math.floor(Math.random()*a.length)],KEY='hot-seat-3',HEARTS=6,CKEY='hot-seat-cards-1',MAX=30;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KIND={WRITE:'Write',STRIP:'Strip',SIP:'Sip',TRUTH:'Truth',DARE:'Dare',TOY:'Toy',EVERYONE:'The whole call',SAY:'Everyone answers',BAN:'New banned word',PUNISH:'Punishment'},SEAT=['WRITE','STRIP','SIP','TRUTH','DARE','TOY'];
+/* With "Start slow" the night has three stages. Without it, it starts at the last one. Each choice opens at its stage, and cards numbered 2 or 3 wait for theirs. */
+const STAGE=['','Warm-up','Dirty','Filthy'],OPEN={TRUTH:1,SIP:1,WRITE:2,DARE:2,TOY:2,STRIP:3},LONG=[0,8,12];
+
+/* ---------- cards ---------- */
+const parse=t=>{const ok=[],bad=[];String(t||'').split('\n').forEach((l,i)=>{l=l.trim();if(!l||l[0]==='#')return;const a=l.split('|'),[,k,n]=/^([A-Z]+)\s*([123]?)$/.exec(a[0].trim().toUpperCase())||[],x=a.slice(1).join('|').trim();KIND[k]&&x?ok.push({k,x,l:+n||0}):bad.push(i+1)});return{ok,bad}};
+const BUILT=parse($('builtin').textContent).ok,FLIRT=parse($('flirty').textContent).ok,OWN=parse(window.CARDS),FILE=OWN.ok.length?OWN:{ok:BUILT,bad:[]},id=c=>c.k+'|'+c.x;
+let C={mine:[],off:[]};try{const c=JSON.parse(localStorage.getItem(CKEY));if(Array.isArray(c?.mine)&&Array.isArray(c?.off))C=c;C.mine=C.mine.filter(c=>KIND[c.k])}catch{}
+const saveC=()=>{try{localStorage.setItem(CKEY,JSON.stringify(C))}catch{}};
+const deck=()=>{const s=new Set();return[...C.mine,...FILE.ok].filter(c=>!C.off.includes(id(c))&&!s.has(id(c))&&s.add(id(c)))};
+
+/* ---------- Flirty or Filthy ----------
+   Everyone picks for themselves. Flirty people only get Flirty cards, and a Filthy card never names one of them.
+   Whole-call cards are for everybody, so they're Flirty as long as one Flirty person is playing. */
+const soft=()=>awake().some(p=>p.mild),oh=p=>p?.mild?['blow a kiss','blew a kiss']:['moan','moaned'];
+const SOFT=['neck','arm'],room4=(p,s,free)=>p.mild&&!SOFT.includes(s)?2:spotCost(p.ink,s,free);
+/* When somebody changes their mind, a card that no longer suits them goes away. */
+function tidy(){
+  const n=S.now,q=seat();if(!n||busy||run||n.done||S.phase!=='play'||n.k==='PICK')return;
+  if(q){if((q.nostrip&&(n.k==='STRIP'||n.raw&&off(n.raw)))||(q.noink&&(n.k==='WRITE'||n.k==='SPOT'||/^(write|draw)\b/i.test(n.raw||'')))||(n.raw&&q.mild&&!n.mild)||(n.x&&!n.mild&&S.P.some(p=>p.mild&&p.n===n.x))){S.picks=[];S.now={k:'PICK'}}}
+  else if(n.raw&&!n.mild&&soft()){S.picks=[];S.now={...make(n.k),...(n.gag&&{gag:n.gag}),...(n.jk&&{jk:1})}}
+}
+/* The prank. Once a night a whole-call card is a fake one. Gumdrop Gary nods, then it turns into the real card by itself, so nobody has time to do it. */
+const PRANK='Baddies, send tiddies to Elmo.',NOD=4600;let gagT=0;
+const prank=()=>{const n=S.now;if(!n?.gag||S.phase!=='play')return false;const left=n.gag+NOD-Date.now();if(left>0&&left<=NOD){clearTimeout(gagT);gagT=setTimeout(()=>{if(S.now?.gag&&!busy)render()},left+20);return true}delete n.gag;n.jk=1;S.gag=0;return false};
+/* "Jk, " and then the real card, with a small first letter unless it starts with a name or "I". */
+const real=n=>!n.jk?n.t:`Jk, ${/^I\b/.test(n.t)||n.x&&n.t.startsWith(n.x)||C.mine.some(c=>c.x===n.raw)?n.t:n.t[0].toLowerCase()+n.t.slice(1)}`;
+/* Undo brings back the game, never an old answer about what somebody is fine with. */
+const KEEP=['mild','nostrip','noink','max'];
+const flip=(p,f,v)=>{p[f]=v;if(f==='mild'&&v)p.nostrip=p.noink=true};
+
+/* ---------- state ---------- */
+const pace=slow=>slow?{heat:1,wait:LONG[1],seen:1}:{heat:3,wait:0,seen:3};
+const fresh=()=>({phase:'start',P:[],slow:false,round:0,ban:null,seat:null,boss:null,last:null,now:null,all:0,calls:0,gag:3+Math.floor(Math.random()*5),used:{},log:[],anon:[],began:0,nopick:null,from:'',picks:[],typed:false,...pace(false)});
+let S=fresh(),past=[],busy=false;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.P)&&Array.isArray(s.log))S={...fresh(),...s,...('slow' in s?{}:pace(false))}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}push()};
+const snap=()=>{past.push(JSON.stringify(S));if(past.length>60)past.shift()};
+/* ---------- the body ----------
+   A gingerbread person. Each spot: its name, how a card says it, and where it sits in the drawing. */
+const SPOT={neck:['Neck','on your neck',100,88],chest:['Chest','on your chest',100,141],arm:['Arm','on your arm',184,141],belly:['Stomach','on your stomach',100,193],crotch:['Above crotch','above your crotch',100,245],thigh:['Thigh','on your thigh',100,298]},ROOM=3;
+/* 0 is free, 1 costs a sip because something's already there, 2 is full. The spot in "free" was already paid for. */
+const spotCost=(ink,s,free)=>{const n=ink.filter(i=>i.s===s).length;return n>=ROOM?2:n&&s!==free?1:0};
+const FIGURE=(()=>{const a='M100 134L30 152M100 134L170 152M84 240L64 344M116 240L136 344',l=(d,w,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,t='M100 142V232',K='currentColor',G='#dba26c',W='#fffaf0';
+  return l(a,52,K)+l(t,104,K)+`<circle cx="100" cy="48" r="46" fill="${K}"/>`+l(a,42,G)+l(t,94,G)+`<circle cx="100" cy="48" r="41" fill="${G}"/>`+l('M22 136q8 6 4 13t6 15M178 136q-8 6-4 13t-6 15M46 334q9-5 15 3t18 2M154 334q-9-5-15 3t-18 2',5,W)+`<circle cx="84" cy="38" r="6" fill="${K}"/><circle cx="116" cy="38" r="6" fill="${K}"/>`+l('M80 53q20 18 40 0',6,'#d3176b')})();
+/* What's written there. Up to three lines on one spot. "fresh" is the word being written right now. */
+function inkText(ink,fresh){const all=(fresh?[...ink,{...fresh,now:1}]:ink).filter(i=>SPOT[i.s]);return all.map(i=>{const same=all.filter(j=>j.s===i.s),[,,x,y]=SPOT[i.s],arm=i.s==='arm',f=Math.min(same.length>1?21:30,(arm?170:380)/Math.max(4,i.w.length));return`<text class="${i.now?'now':''}" x="${x}" y="${(y+7+(same.indexOf(i)-(same.length-1)/2)*18).toFixed(1)}" font-size="${f.toFixed(1)}">${esc(i.w)}</text>`}).join('')}
+const figure=(ink,fresh,more='')=>`<svg viewBox="0 0 200 376" aria-hidden="true">${FIGURE}${inkText(ink,fresh)}${more}</svg>`;
+/* With "pick", every spot is a button. Flirty people only have two. */
+const body=(ink,pick,free,only)=>`<div class="bod">${figure(pick?[]:ink)}${pick?Object.entries(SPOT).filter(([s])=>!only||only.includes(s)).map(([s,v])=>{const c=spotCost(ink,s,free);return`<button data-spot="${s}" class="${c?'used':''}" ${c>1?'disabled':''} style="left:${v[2]/2}%;top:${(v[3]/3.76).toFixed(1)}%">${v[0]}${c?`<small>${c>1?'Full':'1 sip'}</small>`:''}</button>`}).join(''):''}</div>`;
+const none=()=>({WRITE:0,STRIP:0,SIP:0,TRUTH:0,DARE:0,TOY:0,PUNISH:0,OUT:0,WIN:0});
+for(const p of S.P){p.c={...none(),...p.c};p.hearts??=HEARTS;p.ink=(p.ink||[]).filter(i=>SPOT[i.s])}
+/* How many sips a card is worth: the number before the word "sip", or 1. */
+const worth=t=>+(/(\d+)\s+sips?/i.exec(t||'')?.[1]||1),sips=n=>`${n} ${n===1?'sip':'sips'}`;
+const note=t=>{S.log.unshift({r:S.round,t,at:Date.now()});if(S.log.length>1500)S.log.pop()};
+/* The report that helps improve the game. No names, no answers, and cards the host wrote are left out because they could name someone. */
+const rec=res=>{const n=S.now;if(!n?.k||n.k==='PICK'||n.k==='SPOT')return;const own=C.mine.some(c=>c.k===n.k&&c.x===n.raw),y=n.y;S.anon.push([S.round,S.began?Math.round((Date.now()-S.began)/60000):0,awake().length,n.k,own?'(own card)':n.raw,res,n.at?Math.min(3600,Math.round((Date.now()-n.at)/1000)):'',y?y.pat:'',y?lvl(y,seat()):'',y?y.sec:'',y?(ready(seat())?'connected':'by hand'):'',y?n.soft||0:'',y?n.done||'not played':'']);if(S.anon.length>3000)S.anon.shift()};
+const awake=()=>S.P.filter(p=>!p.away),seat=()=>S.P.find(p=>p.id===S.seat);
+const low=()=>{const a=awake();return a.length?Math.min(...a.map(p=>p.turns)):0};
+function addNames(t){
+  let msg='';
+  for(const n of t.split(',').map(x=>x.trim().slice(0,18)).filter(Boolean)){
+    if(S.P.length>=MAX){msg=`${MAX} players is the most it can hold.`;break}
+    if(S.P.some(p=>p.n.toLowerCase()===n.toLowerCase())){msg=`${n} is already in.`;continue}
+    S.P.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),n,dry:false,toy:false,max:16,hearts:HEARTS,away:false,turns:low(),left:5,last:'',sips:0,ink:[],c:none()});
+  }
+  return msg;
+}
+/* No repeats until a pile runs out. Punishments that use a toy only go to people who ticked it. */
+const TOYS=/^toy\b/i,off=t=>/^take off two/i.test(t)?2:/^take off one/i.test(t)?1:0;
+/* The spot a card names by itself, if it does. Words inside quotes don't count. */
+const spotOf=t=>{const x=t.replace(/"[^"]*"/g,'');return[['neck',/\bneck\b/i],['arm',/\barms?\b/i],['chest',/\b(chest|boobs?|tits?|nipples?)\b/i],['belly',/\b(stomach|belly|tummy)\b/i],['thigh',/\b(thighs?|legs?)\b/i],['crotch',/\bcrotch\b/i]].find(([,r])=>r.test(x))?.[0]||''};
+/* The short version that goes on the drawing. */
+const inkOf=t=>{const q=[...t.matchAll(/"([^"]+)"/g)].map(m=>m[1]),n=/^write (.+)'s name\b/i.exec(t);return(q.length?q.join(' or '):n?n[1]:/\barrow\b/i.test(t)?'arrow':/dirty word/i.test(t)?'dirty word':/body count/i.test(t)?'body count':t.replace(/^(write|draw)\s+(an?\s+)?/i,'').split(/ on your | above your |[.,]/)[0]).trim().slice(0,24)};
+const anySpot=p=>{const l=Object.keys(SPOT).filter(s=>!p.mild||SOFT.includes(s)),f=l.filter(s=>!spotCost(p.ink,s)),u=l.filter(s=>spotCost(p.ink,s)<2);return pick(f.length?f:u.length?u:l)};
+function make(k,s){if(k==='WRITE'&&!SPOT[s])s=anySpot(seat());const n=deal(k,s);if(k==='WRITE'){n.s=s;const h=SPOT[s][1];/* Ass and back are too hard to write on yourself, so those cards go to the chosen spot. */n.t=n.t.replace(/\{spot\}|\bon (your|their) (ass|butt|bum|lower back|back)\b/gi,h);if(!n.t.includes(h)&&!spotOf(n.raw))n.t+=` ${cap(h)}.`;n.w=inkOf(n.t)}n.at=Date.now();const y=toyCard(n.t);if(y){n.y=y;/* A slow machine is dull on a climb, so it gets a wave or a pulse. */if(thrusts(S.seat)&&(!y.said||y.pat==='climb'))y.pat=y.sec<8?'steady':pick(BEST)}return n}
+function deal(k,s){
+  const p=seat(),toy=p?.toy,mild=p?!!p.mild:soft(),o=awake().filter(q=>q.id!==S.seat&&(mild||!q.mild)),
+    fit=c=>c.k===k&&(c.l||0)<=S.heat&&(k!=='PUNISH'||toy||!TOYS.test(c.x))&&(k!=='WRITE'||c.x.includes('{spot}')||[s,''].includes(spotOf(c.x)))&&(!p||off(c.x)<=p.left)
+      &&(o.length||!/\{x\}/i.test(c.x))&&!(k==='PUNISH'&&(p?.nostrip&&off(c.x)||p?.noink&&/^(write|draw)\b/i.test(c.x)));
+  const home=mild?FLIRT:BUILT,u=mild?'f'+k:k;
+  let all=(mild?FLIRT.filter(c=>!C.off.includes(id(c))):deck()).filter(fit);if(!all.length)all=home.filter(fit);if(!all.length)all=home.filter(c=>c.k===k&&!(k==='PUNISH'&&TOYS.test(c.x))); /* never an empty pile */
+  let left=all.filter(c=>!(S.used[u]||[]).includes(c.x));if(!left.length){S.used[u]=[];left=all}
+  /* Mostly cards from the stage we're in, with a few easier ones. */
+  if(k==='PUNISH'&&toy&&Math.random()<.5&&left.some(c=>TOYS.test(c.x)))left=left.filter(c=>TOYS.test(c.x));
+  const hot=left.filter(c=>!c.l||c.l===S.heat),c=pick(hot.length&&Math.random()<.75?hot:left);(S.used[u]=S.used[u]||[]).push(c.x);
+  if(k==='BAN')return{k,mild,raw:c.x,t:`Don't say "${c.x}". If you say it, take 1 sip.`};
+  const x=o.length?pick(o).n:'someone';
+  return{k,mild,raw:c.x,t:c.x.replace(/\{x\}/gi,()=>x),x:/\{x\}/i.test(c.x)?x:''};
+}
+function hotter(){S.heat++;S.wait=LONG[S.heat]||0}
+function next(){
+  S.now=null;S.seat=S.boss=null;S.from='';S.picks=[];const a=awake();if(a.length<2)return render();
+  S.how=S.did||'';S.did='';S.round++;if(S.round%5===0)toFolder();if(S.heat<3&&S.wait--<=0){hotter();S.wait--}
+  if(S.ban&&--S.ban.left<=0)S.ban=null;
+  /* A round for the whole call comes along about every fourth turn, never twice in a row. */
+  if(S.all>=2&&(S.all>=5||Math.random()<.4)){S.all=0;if(S.typed!==false&&!S.ban&&Math.random()<.25)S.now=make('BAN');else{S.now=make(S.typed==='SAY'?'EVERYONE':'SAY');S.typed=S.now.k;if(++S.calls>=S.gag&&S.gag)S.now.gag=Date.now()}return gulp(render)}
+  S.all++;
+  const c=a.filter(p=>p.id!==S.last),m=Math.min(...c.map(p=>p.turns)),p=pick(c.filter(p=>p.turns===m));
+  p.turns++;S.boss=boss(p);S.nopick=null;S.seat=S.last=p.id;S.now={k:'PICK'};const sip=leave;gulp(()=>shuffle(a,sip?5:9));
+}
+/* The last person in the seat picks for the next one. If they've gone, or it's the first turn, anyone else does. */
+function boss(p){const o=awake().filter(b=>b.id!==p.id),f=o.filter(b=>b.id!==S.nopick);return(f.find(b=>b.id===S.last)||pick(f.length?f:o))?.id||null}
+/* Three gulps on the card they just drank for, then the names spin a little shorter, so nobody waits longer. */
+let reel=0;
+function gulp(then){
+  const sip=leave;leave='';reel++;if(!sip||document.hidden||CALM.matches)return then();
+  const my=reel;busy=true;save();$('acts').inert=true;$('bods').inert=true;stand(null);const el=$('art');el.innerHTML=`<svg viewBox="0 0 200 200">${ART.SIP}</svg>`;el.hidden=false;el.className='gulp';document.body.classList.add('art');fit(el);
+  setTimeout(()=>{if(my!==reel)return;busy=false;$('acts').inert=false;then()},760);
+}
+function shuffle(a,turns=9){
+  if(document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return render();
+  busy=true;render();$('acts').inert=true;$('acts').style.visibility='hidden';let i=0;const my=++reel;
+  const spin=()=>{if(my!==reel)return;if(i++<turns){$('name').textContent=a[i%a.length].n;setTimeout(spin,65)}else{busy=false;$('acts').inert=false;$('acts').style.visibility='';render()}};spin();
+}
+const done=p=>SEAT.reduce((a,k)=>a+p.c[k],0);
+const picker=()=>S.P.find(p=>p.id===S.boss)?.n||'Someone',wearing=p=>p.left?`${p.left} left on.`:'Naked now.';
+/* People who joined press their own buttons. The host only presses for names added by hand and for whole-call rounds.
+   If somebody's phone dies, or the host taps "Stuck?", the host gets the buttons for that one card. */
+let helped='';const turn=()=>S.round+(S.now?.k==='PICK'?'p':S.now?.k==='SPOT'?'s'+S.now.by:'c'),own=p=>!!p&&here(p)&&helped!==turn();
+/* A tap meant for the last card can't land on the next one. */
+let dealt=0,face='';
+/* Who picks the spot: the picker, or the person themselves once they've spent a heart. */
+const chooser=()=>awake().find(p=>p.id===S.now.by)||S.P.find(p=>p.id===S.boss);
+const act={
+  start(){S.phase='play';S.began=S.began||Date.now();next()},
+  take(k){const p=seat();S.seen=S.heat;p.last=S.from=k;S.now=k==='WRITE'?{k:'SPOT',by:S.boss,at:Date.now()}:make(k)},
+  spot(s){const p=seat(),n=S.now,c=chooser(),pay=room4(p,s,n.free);if(pay>1)return;S.now=make('WRITE',s);if(pay&&c){if(!c.dry)c.sips++;S.now.toll=`${c.n}, ${c.dry?oh(c)[0]:'take 1 sip'}. That spot was taken.`;note(`${c.n} ${c.dry?oh(c)[1]:'took 1 sip'} to write on the same spot on ${p.n} again: ${SPOT[s][0].toLowerCase()}.`)}},
+  rand(){act.spot(anySpot(seat()))},
+  any(){const p=seat(),o=SEAT.filter(k=>!why(p,k));act.take(pick(o.length?o:['TRUTH']));if(S.now.k==='SPOT')act.rand()},
+  did(){
+    leave=S.now.k==='SIP'?'SIP':'';
+    S.did=`${seat().n} did it.`;rec('did it');const p=seat(),k=S.now.k,t=S.now.y&&S.now.done?toyText(S.now.y,p):S.now.t,who=`${picker()} picked ${KIND[S.from]||KIND[k]} for ${p.n}.`;p.c[k]++;
+    if(k==='WRITE'&&S.now.s)p.ink.push({s:S.now.s,w:S.now.w});
+    if(k==='STRIP'||k==='PUNISH')p.left=Math.max(0,p.left-(off(t)||(k==='STRIP'?1:0)));
+    if(k==='SIP'){const n=worth(t);p.sips+=n;note(`${who} ${p.n} took ${sips(n)}.`)}
+    else if(k==='PUNISH')note(`${who} ${p.n} got punished: ${t}`);
+    else note(`${who} ${p.n} did it: ${t}${k==='STRIP'?` ${wearing(p)}`:''}`);
+    next()},
+  sip(){leave='SIP';rec('drank instead');const p=seat();S.did=`${p.n} took 2 sips.`;p.sips+=2;p.c.OUT++;note(`${picker()} picked ${KIND[S.now.k]} for ${p.n}. ${p.n} drank 2 sips instead.`);next()},
+  punish(){rec('took a punishment');S.now=make('PUNISH')},
+  heart(){const p=seat(),k=S.now.k;rec('spent a heart');p.hearts--;cracked={id:p.id,i:p.hearts,at:Date.now()};note(`${p.n} spent a heart to skip: ${S.now.t} ${p.hearts} left.`);S.now=k==='WRITE'?{k:'SPOT',by:p.id,free:S.now.s,at:Date.now()}:make(k)},
+  soft(){const y=S.now.y,l=lvl(y,seat());if(l!=='low'){y.lv=LV[LV.indexOf(l)-1];S.now.soft=(S.now.soft||0)+1}},
+  drank(){rec(S.picks.length?'drank':'nobody drank');const n=worth(S.now.t),l=S.P.filter(p=>S.picks.includes(p.id)&&!p.dry);l.forEach(p=>p.sips+=n);note(`Whole call: ${S.now.t} ${l.length?`${l.map(p=>p.n).join(', ')} drank.`:'Nobody drank.'}`);next()},
+  won(){rec('answered');const w=S.P.find(p=>p.id===S.picks[0]),l=awake().filter(p=>p!==w&&!p.dry);if(w)w.c.WIN++;l.forEach(p=>p.sips++);note(`Everyone answered: ${S.now.t} ${w?`${w.n} won.`:''} ${l.length?`${l.map(p=>p.n).join(', ')} took 1 sip.`:''}`.trim());next()},
+  ban(){rec('banned');S.ban={w:S.now.raw,left:6};next()},
+  pass(){const p=seat();if(p)S.did=`${p.n} passed.`;rec('passed');if(!S.now.t){S.seen=S.heat;if(p)p.last=''}if(p){S.nopick=p.id;note(`${p.n} passed${S.now.t?`: ${S.now.t}`:''}`)}next()},
+  again(){helped='';for(const p of S.P)Object.assign(p,{turns:0,last:'',sips:0,hearts:HEARTS,ink:[],c:none()});note('New game.');Object.assign(S,{phase:'start',round:0,began:0,nopick:null,ban:null,seat:null,boss:null,last:null,now:null,all:0,calls:0,gag:3+Math.floor(Math.random()*5),typed:false,...pace(S.slow)})}
+};
+/* Why a choice is closed, or '' if it's open. */
+const why=(p,k)=>k==='STRIP'&&p.nostrip?'Not stripping':k==='WRITE'&&p.noink?'No writing':S.heat<OPEN[k]?'Not yet':S.heat>1&&p.last===k?'You just had this':k==='SIP'&&p.dry?'Not drinking':k==='STRIP'&&!p.left?'Naked already':k==='TOY'&&!p.toy?'No toy':k==='WRITE'&&Object.keys(SPOT).every(s=>room4(p,s)>1)?'No room left':'';
+
+/* ---------- Lovense toys ----------
+   Each person scans their own code. A connected toy is ready to use. Testing it first is a good idea, but nothing waits for it.
+   Every buzz is sent as one message that has its own end time, so it stops by itself even if the internet drops. */
+const HELPER='https://play.candyhotseat.workers.dev';/* Address of the online helper. Empty means real toys only work through "Start with toys". */
+const T={},LEVEL={low:5,medium:10,high:16},LV=['low','medium','high'],PAT={steady:'Steady',wave:'Wave',pulse:'Pulse',climb:'Climb',tease:'Tease'};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+let LINK=false,LOCAL=false,CODE='',cur=null,run=null,sure=false,tester=null,tryP='wave',tryL='low';
+try{CODE=localStorage.getItem('hot-seat-code')||''}catch{}
+const toysOf=p=>{const l=ready(p)?T[p.id].list.map(x=>x.m||x.n):[];return l.length?`${p.n}'s ${l.length>1?'toys':'toy'}: ${l.join(', ')}`:''};
+const ready=p=>!!(p&&T[p.id]?.on),who=id=>S.P.find(p=>p.id===id)||(tester?.id===id?tester:null);
+
+/* Toys that only thrust need their own instruction, slower changes and less strength, so they never jerk about. Everything else vibrates. Tenera also sucks and Osci also taps, so those two are asked for both. */
+const BEST=['wave','pulse'],isThrust=x=>/solace|(sex|x)[\s_-]*machine/i.test(`${x.toyType||''} ${x.name||''}`),also=x=>{const n=`${x.toyType||''} ${x.name||''}`;return/tenera/i.test(n)?'v,s':/\bosci/i.test(n)?'v,o':'v'};
+const used=id=>T[id]?.on?T[id].list.filter(x=>T[id].use.has(x.id)):[],thrusts=id=>{const u=used(id);return u.length>0&&u.every(x=>x.th)};
+const shapeFor=(id,pat,lv,sec,max)=>shape(pat,lv,sec,max,thrusts(id));
+const patName=(id,k)=>k==='wave'&&thrusts(id)?'Long wave':PAT[k],star=(id,k,sec)=>sec>=10&&BEST.includes(k)&&thrusts(id);
+const patBtn=(id,k,on,sec)=>`<button data-pat="${k}" aria-pressed="${k===on}">${patName(id,k)}${star(id,k,sec)?' <i>Recommended</i>':''}</button>`;
+/* The strengths of a pattern, 0 to 20, one for each step. Lovense takes 50 steps at most. Nothing starts at full strength. */
+function shape(pat,level,sec,max=16,slow=false){
+  const top=Math.min(LEVEL[level],max),ms=Math.max(slow?1000:400,Math.ceil(sec*1000/50/100)*100),n=Math.ceil(sec*1000/ms),beat=Math.max(1,Math.round(1000/ms)),a=[];
+  for(let i=0;i<n;i++){
+    const t=i*ms/1000;let v=1;
+    if(pat==='wave'){const w=slow?sec/Math.max(1,Math.round(sec/12)):sec<8?sec:sec/Math.round(sec/5);v=.2+.8*(1-Math.cos(2*Math.PI*t/w))/2}
+    else if(pat==='pulse')v=slow?(t%5<3?t%5<1?.6:1:0):Math.floor(i/beat)%2?0:1;
+    else if(pat==='climb')v=.15+.85*i/Math.max(1,n-1);
+    else if(pat==='tease'){const c=sec/Math.max(2,Math.round(sec/8)),u=(t%c)/c;v=u<.8?.15+.85*u/.8:.08}
+    if(t<1.2&&pat!=='climb')v=Math.min(v,t<.6?.4:.7);
+    a.push(v===0?0:Math.min(top,Math.max(1,Math.round(top*v))));
+  }
+  return{ms,a,sec,pat,level,max};
+}
+/* What a card means: "Toy on medium for 20 seconds." or "Toy on medium wave for 20 seconds. Keep talking." */
+function toyCard(t){
+  const m=/^toy on (low|medium|high)(?: (steady|wave|pulse|climb|tease))? for (\d+) seconds?\.?\s*(.*)$/i.exec(t);if(!m)return null;
+  const sec=Math.min(60,Math.max(3,+m[3]));return{lv:m[1].toLowerCase(),pat:(m[2]||(sec<8?pick(['steady','pulse']):pick(Object.keys(PAT)))).toLowerCase(),sec,said:!!m[2],more:m[4]||''};
+}
+/* A private limit lowers the word as well as the bars, so nobody can tell there is one. */
+const lvl=(y,p)=>LV[Math.min(LV.indexOf(y.lv),LV.findIndex(l=>LEVEL[l]>=(p?.max||16)))];
+const toyText=(y,p)=>`${cap(lvl(y,p))} ${y.pat==='steady'?'and steady':y.pat}, ${y.sec} seconds. ${y.more}`.trim();
+function draw(s,at=-1){const w=600/s.a.length,y=v=>112-v*5;
+  return `<svg class="graph" viewBox="0 0 690 116" preserveAspectRatio="xMinYMid" role="img" aria-label="How the buzz goes, from left to right">${LV.map(l=>`<path d="M0 ${y(LEVEL[l])}H600"/><text x="608" y="${y(LEVEL[l])+6}">${cap(l)}</text>`).join('')}${s.a.map((v,i)=>`<rect x="${(i*w+1).toFixed(1)}" y="${y(v)-3}" width="${(w-2).toFixed(1)}" height="${v*5+3}" rx="3" class="${i<at?'was':i===at?'now':''}"/>`).join('')}</svg>`}
+
+const send=(id,cmd,ms)=>{const t=T[id];if(!t?.on)return false;t.until=ms?Date.now()+ms+800:0;t.sock.emit('basicapi_send_toy_command_ts',cmd);return true};
+/* Stop goes to every toy on that phone, twice, in case one message gets lost. Without "now" it only goes to toys that could still be running. */
+const halt=(id,now)=>{const t=T[id];if(!t||!t.on||!(now||t.until>Date.now()))return;const c={command:'Function',action:'Stop',timeSec:0,apiVer:1};send(id,c,0);setTimeout(()=>{if(T[id]===t&&t.on&&!(t.until>Date.now()))t.sock.emit('basicapi_send_toy_command_ts',c)},350)};
+const haltAll=now=>Object.keys(T).forEach(id=>halt(id,now));
+/* One message holds the whole pattern. That's what Lovense asks for, and a slow connection can't spoil it halfway. */
+function buzz(id,s){const t=T[id];if(!t?.on||!t.use.size)return false;const u=[...t.use];
+  const go=(f,l,s,cut=1)=>!l.length||send(id,{command:'Pattern',rule:`V:1;F:${f};S:${s.ms}#`,strength:s.a.map(v=>v&&Math.max(1,Math.round(v*cut))).join(';'),timeSec:s.sec,toy:l.length>1?l:l[0],apiVer:2},s.sec*1000);
+  const th=u.filter(i=>t.list.some(x=>x.id===i&&x.th)),vi=u.filter(i=>!th.includes(i));
+  const by=f=>vi.filter(i=>(t.list.find(x=>x.id===i)?.f||'v')===f);
+  return go('v',by('v'),s)&&go('v,s',by('v,s'),s)&&go('v,o',by('v,o'),s)&&go('t',th,shape(s.pat,s.level,s.sec,s.max,true),.75)}
+function stopRun(){if(!run)return;clearInterval(run.t);run=null}
+
+function drop(id){const t=T[id];if(!t)return;if(run?.id===id)stopRun();halt(id,true);delete T[id];setTimeout(()=>{try{t.sock?.close()}catch{}},500);if(t.pic)URL.revokeObjectURL(t.pic)}
+const uid=()=>[...crypto.getRandomValues(new Uint8Array(10))].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+const api=(path,o={})=>fetch((LOCAL?'':HELPER+'/')+path,{...o,headers:{...o.headers,...(LOCAL?{}:{'X-Code':CODE})}});
+/* Lovense wants the page itself to ask where to connect, not the helper. If the first pass is refused, the helper is asked for one from its stock. */
+async function door(){
+  let why='';for(const stock of[false,true]){
+    const r=await api('lovense',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid(),v:2,stock})}),a=await r.json();
+    if(a.error)throw Error(a.error);if(!a.pass)return a;
+    const j=await(await fetch('https://api.lovense-api.com/api/basicApi/getSocketUrl',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({platform:a.site,authToken:a.pass})})).json();
+    if(j.code===0&&j.data?.socketIoUrl)return{url:j.data.socketIoUrl,path:j.data.socketIoPath};why=j.message||'no reason given'}
+  throw Error(`Lovense said no: ${why}. Press "New code".`)}
+/* A new code each time, so an old one that got around can't be used again. */
+async function link(p){
+  drop(p.id);const t=T[p.id]={on:false,ok:false,list:[],use:new Set(),seen:false,err:'',qr:'',dev:null};toyUI();
+  try{
+    const a=await door();if(T[p.id]!==t)return;
+    const mine=()=>T[p.id]===t,ask=()=>{if(!t.seen)s.emit('basicapi_get_qrcode_ts',{ackId:p.id})},read=f=>x=>{let d=x;try{if(typeof x==='string')d=JSON.parse(x)}catch{return}if(mine()&&d){f(d.data||d);toyUI()}};
+    const s=t.sock=io(a.url,{path:a.path,transports:['websocket'],forceNew:true});
+    s.on('connect',()=>{t.net=true;t.err='';ask();settle(p,t);toyUI()});
+    s.on('basicapi_get_qrcode_tc',read(async d=>{if(!/^https:\/\//.test(d.qrcodeUrl||'')){t.err='Lovense sent no code. Press "New code".';return}t.tc=typeof d.qrcode==='string'?d.qrcode.slice(0,1000):'';
+      try{const q=await api('qr?u='+encodeURIComponent(d.qrcodeUrl));if(!q.ok)throw 0;const b=await q.blob();if(!mine())return;t.raw=b;toyUI();t.qr=await png(b);t.pic=URL.createObjectURL(t.qr)}catch{t.err='The code didn\'t load. Press "New code".'}toyUI()}));
+    s.on('basicapi_update_device_info_tc',read(d=>heard(p,t,d)));
+    s.on('basicapi_update_app_online_tc',read(d=>{
+      /* Lovense also says "offline" before anyone has scanned. That's normal, so it only counts after a scan. */
+      if(!t.seen||d.status===undefined)return;t.app=+d.status!==0;settle(p,t)}));
+    const off=()=>{if(mine()){t.net=false;settle(p,t);toyUI()}};s.on('disconnect',off);s.on('connect_error',off);
+  }catch(e){if(T[p.id]===t){t.err=e.message==='Failed to fetch'?(LOCAL?'The black window is closed. Open "Start with toys" again.':"Can't reach the online helper. Check the internet, then press \"New code\"."):e.message;toyUI()}}
+}
+/* Phones drop out for a moment all the time, like when someone switches apps. It comes back by itself when they do. */
+function settle(p,t){const was=t.on;t.on=!!(t.net&&t.app&&t.list.length);
+  t.err=!t.net?"Lost the connection. It's trying again.":!t.seen||t.on?'':!t.app?'The Lovense app is closed. Open it again and the toy comes back.':'The toy is off. Turn it on in the Lovense app.';
+  if(was!==t.on&&S.P.includes(p))note(t.on?`${p.n} connected a toy.`:`${p.n}'s toy lost its connection.`);if(was!==t.on&&S.P.includes(p))told(t.on?`${p.n}'s toy is connected.`:`${p.n}'s toy lost its connection.`)}
+/* The first phone to scan owns the code. If a different one turns up, everything stops and the code is thrown away. */
+function heard(p,t,d){
+  const l=(d.toyList||[]).filter(x=>x&&x.id&&![false,0,'false','0'].includes(x.connected)).map(x=>({id:String(x.id),n:String(x.nickname||x.name||'Toy').slice(0,24),m:String(x.name||x.toyType||'Lovense toy').slice(0,24),th:isThrust(x),f:also(x)})),dev=d.deviceCode?String(d.deviceCode):null;
+  const other=t.ids?.size&&l.length&&!l.some(x=>t.ids.has(x.id))&&(!dev||dev!==t.dev);
+  if(other){const n=p.n;halt(p.id,true);drop(p.id);T[p.id]={on:false,ok:false,list:[],use:new Set(),err:'A second phone scanned this code, so it was thrown away. Press "New code" and send it to one person only.'};if(S.P.includes(p))note(`A second phone scanned ${n}'s code. It was disconnected.`);return}
+  t.seen=true;if(dev)t.dev=dev;t.ids=t.ids||new Set();l.forEach(x=>t.ids.add(x.id));
+  t.list=l;t.net=true;t.app=![false,0,'false','0'].includes(d.online);
+  for(const u of[...t.use])if(!l.some(x=>x.id===u))t.use.delete(u);if(!t.use.size&&l.length)t.use.add(l[0].id);
+  settle(p,t);
+}
+async function png(b){if(b.type==='image/png')return b;const i=await createImageBitmap(b),c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);return new Blob([Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]),x=>x.charCodeAt(0))],{type:'image/png'})}
+/* A toy that isn't real, to practise with. Nothing is sent anywhere. */
+function pretend(p){drop(p.id);T[p.id]={on:true,ok:false,fake:true,seen:true,err:'',qr:'',dev:'pretend',list:[{id:'a',n:'Pretend toy'}],use:new Set(['a']),sock:{emit(){},close(){}}};if(S.P.includes(p))note(`${p.n} is using a pretend toy.`);toyUI()}
+
+function toyUI(){
+  $('stopT').hidden=!Object.values(T).some(t=>t.on);
+  if($('dlgP').open)drawP();
+  /* The card on screen changes when their toy comes or goes, but never in the middle of a buzz. */
+  if(!run&&!busy&&S.now?.y&&S.seat&&ready(seat())!==shown&&!document.querySelector('dialog[open]'))render();else push();
+  const p=who(cur),t=T[cur];if(!p||!$('dlgT').open)return;const test=p===tester,on=!!t?.on;
+  $('tt').textContent=test?'Test a toy':`${p.n}'s toy`;
+  $('tHelp').hidden=LINK;$('tCodeRow').hidden=!HELPER||LOCAL;$('tHelpMsg').textContent=HELPER?'Type the host code you were given.':'Real toys aren\'t switched on in this copy. You can still practise with a pretend one.';
+  $('tScan').hidden=!LINK||on;$('tCopy').disabled=$('tShow').disabled=!t?.pic;$('tLink').disabled=!t?.tc;$('tNew').hidden=!t;
+  $('qr').hidden=!t?.pic||!t.show;if(t?.pic&&$('qr').src!==t.pic)$('qr').src=t.pic;$('tShow').textContent=t?.show?'Hide code':'Show code';
+  $('tMsg').textContent=t?.said||(!t?(LINK?'':''):on?`Connected: ${t.list.map(x=>x.n).join(', ')}.`:t.err||(t.seen?'They scanned it, but no toy is on. Ask them to turn it on in the app.':t.pic?'The code is ready. Waiting for them to scan it.':'Getting a code.'));
+  $('tFake').hidden=on;$('tOn').hidden=!on;$('tOff').hidden=!on;
+  if(!on)return;
+  $('tList').innerHTML=t.list.length>1?`<p style="width:100%">Which toys can the game use?${test?'':' Ask them first.'}</p>`+t.list.map(x=>`<label><input type="checkbox" data-use="${esc(x.id)}" ${t.use.has(x.id)?'checked':''}>${esc(x.n)}</label>`).join(''):'';
+  $('tAsk').hidden=t.ok;$('tQ').hidden=!t.tried;$('tTry').className=t.tried?'':'go';$('tQt').textContent=test?'Did it buzz?':`Did ${p.n}'s toy buzz?`;
+  $('tPlay').hidden=false;$('tMaxRow').hidden=test;$('tMax').value=p.max||16;
+  $('tPats').innerHTML=Object.keys(PAT).map(k=>patBtn(cur,k,tryP,10)).join('');$('tLvs').innerHTML=LV.map(k=>`<button data-lv="${k}" aria-pressed="${k===tryL}">${cap(k)}</button>`).join('');
+  if(!run)$('tGraph').innerHTML=draw(shapeFor(cur,tryP,tryL,10,p.max));$('tGo').textContent=run?'Stop':'Play it for 10 seconds';$('tGo').className=run?'stop':'go';
+}
+const openT=id=>{cur=id;const p=who(id);if(!p||busy||run)return;if(!$('dlgT').open)$('dlgT').showModal();if(T[id])T[id].said='';if(LINK&&(!T[id]||T[id].err&&!T[id].on&&!T[id].sock))link(p);toyUI()};
+const openK=()=>{tester=tester||{id:'test',n:'Test',max:16};openT('test')};
+$('openK').addEventListener('click',openK);$('shutT').addEventListener('click',()=>$('dlgT').close());
+$('dlgT').addEventListener('close',()=>{if(run?.dlg){stopRun();halt(cur,true)}else halt(cur);if($('dlgP').open)drawP();else render()});
+$('tCopy').addEventListener('click',async()=>{const t=T[cur];try{await navigator.clipboard.write([new ClipboardItem({'image/png':t.qr})]);t.said='Copied. Paste it in a private message to them.'}catch{t.show=true;t.said="It didn't copy. Right-click the code and choose Copy image."}toyUI();setTimeout(()=>{if(T[cur]===t){t.said='';toyUI()}},6000)});
+/* The same code as a link. Tapping it on the phone with the Lovense app opens the app and connects, with nothing to scan. Lovense's own web kit makes the link this way. */
+$('tLink').addEventListener('click',async()=>{const t=T[cur];if(!t?.tc)return;const l='https://landing.lovense-api.com/remote/camapi/evokeRemoteApp.html?tcCode='+encodeURIComponent(t.tc);try{await navigator.clipboard.writeText(l);t.said='Copied. Send it in a private message. They tap it on the phone with the Lovense app.'}catch{t.said="The link didn't copy. Use Copy code instead."}toyUI();setTimeout(()=>{if(T[cur]===t){t.said='';toyUI()}},8000)});
+$('tShow').addEventListener('click',()=>{const t=T[cur];if(t){t.show=!t.show;toyUI()}});$('tNew').addEventListener('click',()=>{const p=who(cur);if(p)link(p)});
+$('tFake').addEventListener('click',()=>{const p=who(cur);if(p)pretend(p)});
+$('tList').addEventListener('change',e=>{const t=T[cur],u=e.target.dataset.use;if(!t||!u)return;halt(cur);if(e.target.checked)t.use.add(u);else if(t.use.size>1)t.use.delete(u);toyUI()});
+$('tTry').addEventListener('click',()=>{const t=T[cur];if(buzz(cur,shape('steady','low',3))){t.tried=true;toyUI()}});
+$('tYes').addEventListener('click',()=>{const t=T[cur],p=who(cur);if(t){t.ok=true;if(p&&p!==tester)note(`${p.n}'s toy was tested.`);toyUI()}});
+$('tNo').addEventListener('click',()=>{const t=T[cur];if(t){t.said='Ask them to keep the Lovense app open, with the toy connected in it, then test again. If someone else\'s toy buzzed, press Disconnect.';toyUI()}});
+$('tMax').addEventListener('change',()=>{const p=who(cur);if(p){p.max=+$('tMax').value;halt(cur);save();toyUI()}});
+$('tPats').addEventListener('click',e=>{const v=e.target.closest('[data-pat]')?.dataset.pat;if(v&&!run){tryP=v;toyUI()}});$('tLvs').addEventListener('click',e=>{const v=e.target.dataset.lv;if(v&&!run){tryL=v;toyUI()}});
+$('tGo').addEventListener('click',()=>{if(run){stopRun();halt(cur,true);return toyUI()}const p=who(cur),s=shapeFor(cur,tryP,tryL,10,p.max);if(!buzz(cur,s))return toyUI();const at=Date.now();
+  run={id:cur,dlg:true,t:setInterval(()=>{const i=Math.floor((Date.now()-at)/s.ms);$('tGraph').innerHTML=draw(s,i);if(i>=s.a.length){stopRun();halt(cur,true);toyUI()}},150)};toyUI()});
+$('tOff').addEventListener('click',()=>{const p=who(cur);if(S.P.includes(p))note(`${p.n}'s toy was disconnected.`);drop(cur);toyUI();$('dlgT').close()});
+$('tCodeGo').addEventListener('click',()=>{CODE=$('tCode').value.trim();signIn(true)});
+function stopNow(){const r=run;haltAll(true);if(r&&!r.dlg){stopRun();S.now.done='stopped';note(`${seat()?.n}'s toy was stopped early.`);render()}else if(r){stopRun();toyUI()}}
+$('stopT').addEventListener('click',stopNow);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stopNow()});addEventListener('pagehide',()=>haltAll(true));
+/* Real toys need a way to Lovense: the black window on this computer, or the online helper with the host code. */
+function load(){if(window.io){LINK=true;toyUI();return}const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.5.0/socket.io.min.js';s.integrity='sha512-TFZqlmDYmi29UdRJTJblfxNrsSgtabj2vxvIqAvsAO2I8//OaBTMfxa8ghzuHQ58hViU5k125Cp00vh9GVgWIg==';s.crossOrigin='anonymous';s.onload=()=>{LINK=true;push();if(cur&&$('dlgT').open&&!T[cur])link(who(cur));toyUI()};s.onerror=()=>{$('tHelpMsg').textContent="Couldn't load the Lovense part. Check the internet and open this again."};document.head.append(s)}
+async function signIn(say){
+  try{const j=await(await api('lovense')).json();if(j.ready){if(!LOCAL)try{localStorage.setItem('hot-seat-code',CODE)}catch{}authed=true;if(room&&!rws)connect();load();roomUI('');auto();return''}const m=j.error||"That code isn't right.";if(say)$('tHelpMsg').textContent=m;return m}catch{const m="Can't reach the online helper. Check the internet and try again.";if(say)$('tHelpMsg').textContent=m;else setTimeout(signIn,5000);return m}
+}
+setTimeout(()=>{if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!HELPER)fetch('lovense').then(r=>r.ok?r.json():null).then(j=>{if(j?.ready){LOCAL=true;load()}}).catch(()=>{});else if(HELPER&&CODE)signIn()});
+
+/* A card that says "for 10 seconds" gets a countdown button. Toy cards with a connected toy run the pattern instead. */
+let tick=0;const secs=t=>+(/(\d+)\s*seconds?/i.exec(t)?.[1]||0),timer=n=>{const s=secs(n.t);return s?`<button data-sec="${s}">Start ${s} seconds</button>`:''};
+function count(sec){S.now.go=Date.now()+sec*1000;counting();save()}
+function counting(){clearInterval(tick);const n=S.now,show=()=>{const s=Math.ceil((n.go-Date.now())/1000);if(s>0)$('name').textContent=s;else{clearInterval(tick);$('name').textContent=n.y?'Toy off':'Stop'}};$('name').className='';$('kind').textContent=seat()?.n||'Everyone';show();tick=setInterval(show,200)}
+function play(){
+  const p=seat(),n=S.now;if(run||!ready(p)||n.done)return;const s=shapeFor(p.id,n.y.pat,n.y.lv,n.y.sec,p.max),go=Date.now()+3000;let sent=false;
+  $('acts').innerHTML='<button class="stop" data-stop="1">Stop</button>';$('pats').hidden=true;$('note').textContent='Too much? Say stop.';$('kind').textContent=p.n;$('name').className='';
+  const end=how=>{stopRun();halt(p.id,true);n.done=how;render()};
+  const show=()=>{
+    const left=go-Date.now();if(left>0){$('name').textContent=Math.ceil(left/1000);return}
+    if(!sent){sent=true;if(!buzz(p.id,s)){stopRun();return render()}}
+    const el=-left,i=Math.floor(el/s.ms),r=Math.ceil((n.y.sec*1000-el)/1000);
+    if(r<=0)return end('played');$('name').textContent=r;$('graph').innerHTML=draw(s,i);
+    $('note').textContent=T[p.id]?.on?'Too much? Say stop.':`The connection dropped. It stops by itself in ${r} seconds, or turn it off in your app.`;
+  };
+  run={id:p.id,at:go,t:setInterval(show,100)};show();push();liveUI();
+}
+
+/* ---------- game code ----------
+   People open the players' page on their own phone or computer. Their presses come here, and this page decides if they count:
+   only the picker can pick, only the person in the seat can start, soften, swap or pass, and only the wearer controls their own toy. */
+let room=null,rws=null,rbad=0,authed=false,rheard=0;const J={},lastS={},lastL={};
+try{const r=JSON.parse(localStorage.getItem('hot-seat-room'));if(r?.room&&r.secret)room=r}catch{}
+const here=p=>!!(p?.pid&&J[p.pid]?.on),asks=()=>Object.entries(J).filter(([id,j])=>j.on&&!S.P.some(p=>p.pid===id));
+const mark=()=>{const n=S.now;return[S.round,S.phase,S.seat,n?.k,n?.at||0,n?.y?n.y.pat+lvl(n.y,seat()):'',n?.done||''].join('|')};
+const toRoom=o=>{if(rws?.readyState===1)rws.send(JSON.stringify(o))};
+function toyMsg(t){return t?.hint||(!t?(LINK?'Open the Lovense Remote app, turn your toy on, then connect it here.':"Real toys aren't switched on in the host's game."):t.on?`Connected: ${t.list.map(x=>x.n).join(', ')}.${t.ok?' Ready.':' Ready. Press Test to feel it.'}`:t.err||(t.seen?'Scanned, but no toy is on. Turn it on in the app.':t.raw?'Scan this code in the Lovense Remote app, with your toy on.':'Getting a code.'))}
+/* What the person in the seat can press on their own page. */
+function mayDo(p){const n=S.now,y=n.y,sip=n.k==='SIP',wait=y&&!n.done,s=y?y.sec:secs(n.t),a=[];
+  if(wait&&ready(p)){a.push('start');if(lvl(y,p)!=='low')a.push('soft')}else{a.push(['did',sip?'Drank it':'Did it']);if(s&&!n.done)a.push(['count',`${y?'By hand:':'Start'} ${s} seconds`])}
+  if(sip)a.push(['punish',"Won't drink? Take a punishment"]);else if(n.k!=='PUNISH'&&!n.done)a.push(p.dry?['punish','Take a punishment instead']:['sip','Take 2 sips instead']);
+  if(p.hearts>0&&!n.done)a.push(n.k==='WRITE'?['heart','New spot: 1 heart']:'heart');a.push('pass');return a}
+function view(p){
+  const n=S.now,q=seat(),b=S.P.find(x=>x.id===S.boss),me=q===p,boss=b===p&&!me,t=T[p.id],y=n?.y&&q?n.y:null,works=ready(q),live=!!(run&&!run.dlg),o={in:'yes',key:mark(),name:p.n,hearts:p.hearts,left:p.left,dry:p.dry,toy:p.toy,mild:!!p.mild,nostrip:!!p.nostrip,noink:!!p.noink,away:p.away,max:p.max,me,boss,ink:p.ink,top:'',sub:''};
+  if(S.phase==='start')o.top="You're in",o.sub='Waiting for the host to start.';
+  else if(S.phase==='end')o.top="That's the night",o.sub='Drink some water.';
+  else if(!n)o.top='One moment',o.sub='';
+  else if(p.away)o.top='Taking a break',o.sub="Untick it below when you're back.";
+  else if(n.k==='PICK'){o.top=me?"You're in the hot seat":boss?`Pick for ${q?.n}`:`${q?.n}'s turn`;o.sub=boss?`What do they get?${q?.mild?' Flirty cards.':''}`:`${b?.n||'Someone'} is picking.`;
+    o.k=boss||me?'GO':'';if(boss){o.opts=SEAT.filter(k=>k!=='TOY'||awake().some(x=>x.toy)).map(k=>[k,KIND[k],why(q,k)]);o.can=['any']}if(me)o.can=['pass']}
+  else if(n.k==='SPOT'){const c=chooser(),mine=c===p;o.k='WRITE';o.top=mine?me?'Pick your own spot':`Where on ${q.n}?`:me?`Your turn: write`:`${q.n}'s turn: write`;o.sub=mine?`Tap a spot. A used one costs ${p.dry?p.mild?'a blown kiss':'a moan':'you 1 sip'}.`:`${c?.n||'Someone'} is picking where.`;if(mine)o.spot={ink:q.ink,free:n.free||'',only:q.mild?SOFT:''};o.can=[...(mine?['any']:[]),...(me?['pass']:[])]}
+  else if(!q&&n.gag){o.k=n.k;o.card=PRANK;o.top="Everyone's turn";o.sub="Elmo made this game. Pay up."}
+  else if(!q){o.k=n.k;o.card=real(n);o.top=n.k==='BAN'?'New banned word':n.k==='SAY'?'Everyone answers':"Everyone's turn";o.sub=n.k==='SAY'?'Out loud, one by one.':n.k==='BAN'?'Say it and you sip.':'The host taps who drinks.'}
+  else{const w=y&&!me?`${cap(lvl(y,q))} ${y.pat==='steady'?'and steady':y.pat}, ${y.sec} seconds. `:'';o.k=n.k;if(me)o.card=y?toyText(y,q):n.t;o.top=me?`Your turn: ${KIND[n.k].toLowerCase()}`:`${q.n}'s turn: ${KIND[n.k].toLowerCase()}`;
+    o.sub=w+(me?(live?'Too much? Press Stop.':y&&!n.done?(works?'Press Start when you\'re ready.':t?.on===false&&t.err?t.err:'Your toy isn\'t connected. Connect it below, or turn it on by hand.'):y?'Toy off. Press Did it.':n.toll?.startsWith(p.n+',')?n.toll:'Do it, then press a button here.'):n.toll&&boss?n.toll:boss&&y&&!n.done&&!live?'You can change the pattern.':'Look at the shared screen.');
+    if(me&&!live)o.can=mayDo(p);
+    if(y||n.k==='TOY')o.toys=toysOf(q);
+    if(boss&&y&&!n.done&&!live)o.pats=Object.keys(PAT).map(k=>[k,patName(q.id,k),star(q.id,k,y.sec)?1:0])}
+  if(y){const s=shapeFor(q.id,y.pat,y.lv,y.sec,q.max);o.y={pat:y.pat,sec:y.sec,ms:s.ms,a:s.a,done:n.done};if(live)o.y.go=run.at-Date.now()}
+  if(p.toy)o.t={live:!!t,on:!!t?.on,ok:!!t?.ok,tried:!!t?.tried,qr:!!t?.raw,tc:t&&!t.on?t.tc||'':'',msg:toyMsg(t),list:(t?.list||[]).map(x=>({id:x.id,n:x.n,use:t.use.has(x.id)}))};
+  return o}
+let pushing=0;
+function push(){if(pushing||!room)return;pushing=setTimeout(()=>{pushing=0;if(busy)return push();
+  for(const p of S.P)if(here(p)){const s=view(p),k=JSON.stringify({...s,y:s.y&&{...s.y,go:'go'in s.y}});if(lastS[p.pid]!==k){lastS[p.pid]=k;toRoom({to:p.pid,m:{s}})}
+    const t=T[p.id];if(t?.raw&&t.sent!==t.raw){t.sent=t.raw;const f=new FileReader;f.onload=()=>toRoom({to:p.pid,m:{qr:f.result}});f.readAsDataURL(t.raw)}}
+  for(const[id]of asks())if(lastS[id]!=='w'){lastS[id]='w';toRoom({to:id,m:{s:{in:'wait'}}})}
+},30)}
+/* When somebody comes or goes, the host's screen has to follow. */
+function people(){roomUI();if($('dlgP').open)return drawP();S.picks=S.picks.filter(i=>awake().some(p=>p.id===i));const p=seat();
+  if(run&&run.id!==p?.id&&!run.dlg)stopRun();
+  if(S.phase==='play'&&(awake().length<2||S.seat&&(!p||p.away)||!S.now&&awake().length>1))next();else if(S.seat&&!awake().some(b=>b.id===S.boss))S.boss=boss(p);
+  if(!busy&&!run&&!document.querySelector('dialog[open]'))render();else save()}
+function letIn(id){
+  const j=J[id];if(!j)return;let p=S.P.find(p=>!p.pid&&p.n.toLowerCase()===j.name.toLowerCase());
+  if(!p){if(S.P.length>=MAX)return;let n=j.name,i=2;while(S.P.some(p=>p.n.toLowerCase()===n.toLowerCase()))n=`${j.name.slice(0,15)} ${i++}`;addNames(n);p=S.P.at(-1)}
+  /* Their page only sends its ticks (toy, not drinking) after it has been told to wait, so a very quick Let in must still say it first. */
+  if(lastS[id]!=='w')toRoom({to:id,m:{s:{in:'wait'}}});
+  p.pid=id;/* Flirty until their page says what they picked, so nobody gets a Filthy card by mistake. */flip(p,'mild',true);past=[];note(`${p.n} joined with the game code.`);told(`${p.n} joined.`);delete lastS[id];people()}
+function gone(p){note(`${p.n} left.`);told(`${p.n} left.`);drop(p.id);S.P=S.P.filter(x=>x!==p);past=[];people()}
+function press(p,m){
+  const n=S.now,t=T[p.id],me=S.seat===p.id,b=S.boss===p.id&&!me,play1=S.phase==='play'&&n&&!busy;
+  /* Stopping never waits for anything. */
+  if(m.a==='stop'){halt(p.id,true);if(run?.id===p.id&&!run.dlg){stopRun();n.done='stopped';note(`${p.n} stopped their toy.`);render()}return}
+  if(m.a==='leave')return gone(p);
+  if(m.a==='flags'){let c=false;for(const f of['mild','nostrip','noink','toy','dry','away'])if(typeof m[f]==='boolean'&&!!p[f]!==m[f]){flip(p,f,m[f]);c=true;if(f==='toy'&&!p.toy)drop(p.id);if(f==='away')p.away?halt(p.id,true):p.turns=Math.max(p.turns,low())}if(c){tidy();people()}return}
+  if(m.a==='less'||m.a==='more'){const v=Math.min(9,Math.max(0,p.left+(m.a==='less'?-1:1)));if(v!==p.left){p.left=v;if(S.phase==='play')note(`${p.n} ${m.a==='less'?'took something off on their own':'put something on'}. ${wearing(p)}`);people()}return}
+  if(m.a==='max'&&[5,10,16].includes(m.v)){if(run?.id===p.id)return;p.max=m.v;halt(p.id);if(!run&&!busy&&!document.querySelector('dialog[open]'))render();else save();return}
+  if(p.toy){
+    if(m.a==='link'){if(LINK&&Date.now()-(lastL[p.id]||0)>2500){lastL[p.id]=Date.now();link(p);told(`${p.n} is connecting a toy.`)}return}
+    if(m.a==='unlink'){if(t){note(`${p.n} disconnected their toy.`);drop(p.id);toyUI()}return}
+    if(t?.on){
+      if(m.a==='test'){if(!run&&buzz(p.id,shape('steady','low',3))){t.tried=true;t.hint='';toyUI()}return}
+      if(m.a==='yes'){if(t.tried){t.ok=true;t.hint='';note(`${p.n}'s toy was tested.`);toyUI()}return}
+      if(m.a==='no'){t.hint='Keep the Lovense app open with the toy connected in it, then test again. Still nothing? Press Disconnect and start over.';toyUI();return}
+      if(m.a==='use'&&t.list.some(x=>x.id===m.v)){halt(p.id);if(m.on)t.use.add(m.v);else if(t.use.size>1)t.use.delete(m.v);toyUI();push();return}}}
+  /* Everything below only counts if they were looking at the same card, pattern and strength as the host. */
+  if(!play1||run||m.k!==mark())return push();
+  const go=f=>{snap();sure=false;f();if(!busy)render()},y=n.y;
+  if(n.k==='SPOT'){const c=chooser()===p;if(c&&m.a==='any')go(()=>act.rand());else if(c&&m.a==='spot'&&Object.hasOwn(SPOT,m.v)&&room4(seat(),m.v,n.free)<2)go(()=>act.spot(m.v));else if(me&&m.a==='pass')go(()=>act.pass())}
+  else if(b&&n.k==='PICK'){if(m.a==='any')go(()=>act.any());else if(m.a==='pick'&&SEAT.includes(m.v)&&!why(seat(),m.v))go(()=>act.take(m.v))}
+  else if(b&&m.a==='pat'&&y&&!n.done&&Object.hasOwn(PAT,m.v))go(()=>{y.pat=m.v;told(`${p.n} changed it to ${PAT[m.v]}.`)});
+  else if(me&&n.k==='PICK'){if(m.a==='pass')go(()=>act.pass())}
+  else if(me&&mayDo(p).some(c=>[c].flat()[0]===m.a)){if(m.a==='start')play();else if(m.a==='count')count(y?y.sec:secs(n.t));else go(()=>{act[m.a]();if(m.a==='heart')told(`${p.n} spent a heart ${n.k==='WRITE'?'to pick the spot':'for a new card'}.`)})}
+}
+function connect(){
+  if(!room||!HELPER)return;const w=rws=new WebSocket(HELPER.replace(/^http/,'ws')+'/ws/'+room.room);let ok=false;
+  w.onopen=()=>w.send(JSON.stringify({host:room.secret}));
+  w.onmessage=e=>{if(w!==rws)return;rheard=Date.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch{return}
+    if(m.hi){ok=true;rbad=0;for(const k in J)J[k].on=false;for(const k in lastS)delete lastS[k];for(const x of m.hi)J[x.pid]={name:x.name,on:true};for(const k in T)T[k].sent=null;people()}
+    else if(m.join){J[m.join]={name:m.name,on:true};delete lastS[m.join];const p=S.P.find(p=>p.pid===m.join);if(p&&T[p.id])T[p.id].sent=null;people();push()}
+    else if(m.left){if(J[m.left])J[m.left].on=false;const p=S.P.find(p=>p.pid===m.left);
+      /* They lost their Stop button, so the toy stops too. */
+      if(p){told(`${p.n}'s page closed.`);halt(p.id,true);if(run?.id===p.id&&!run.dlg){stopRun();S.now.done='stopped';note(`${p.n} lost their connection, so their toy was stopped.`)}}people()}
+    else if(m.from){const p=S.P.find(p=>p.pid===m.from);if(p&&m.m&&typeof m.m==='object')press(p,m.m)}};
+  w.onclose=async e=>{if(w!==rws)return;rws=null;for(const k in J)J[k].on=false;
+    if(e.code===4005){roomUI('This game is open in another tab, so the code works there now.');return}
+    if(!ok&&++rbad>1){try{if((await api('lovense')).ok){room=null;try{localStorage.removeItem('hot-seat-room')}catch{}people();roomUI();auto();return}}catch{}}
+    people();setTimeout(()=>{if(!rws)connect()},Math.min(10000,1000*(rbad+1)))};
+}
+setInterval(()=>{if(rws?.readyState===1){if(Date.now()-rheard>90000)rws.close();else{rws.send('ping');toRoom({who:1})}}},20000);
+/* The game code makes itself once the host code is right. Only closing it by hand stops that. */
+let making=false;const auto=()=>{let off='';try{off=localStorage.getItem('hot-seat-room')}catch{}if(HELPER&&authed&&!room&&!making&&off!=='off')makeRoom()};
+async function makeRoom(){if(making)return;making=true;try{const r=await(await api('room',{method:'POST'})).json();if(r.error)throw Error(r.error);room=r;rbad=0;try{localStorage.setItem('hot-seat-room',JSON.stringify(r))}catch{}connect();roomUI('')}catch(e){roomUI(e.message==='Failed to fetch'?"Can't reach the online helper. Check the internet.":e.message)}finally{making=false}}
+function roomUI(msg){
+  const a=asks(),live=rws?.readyState===1;$('roomB').hidden=!room;if(room)$('roomB').innerHTML=`<span>Join: ${HELPER.replace(/^https?:\/\//,'')}</span> <b>${room.room}</b>`;
+  $('jBox').hidden=!HELPER;$('jSign').hidden=authed;$('jMake').hidden=!authed||!!room;$('jOpen').hidden=!room;if(msg!==undefined)$('jMsg').textContent=msg;
+  if(room){$('jSite').textContent=HELPER.replace(/^https?:\/\//,'');$('jRoom').textContent=room.room;$('jState').textContent=live?'':'Connecting.'}
+  /* Three at a time, first come first served. Only redrawn when it changes, so a button never moves under a finger. */
+  const h=a.slice(0,3).map(([id,j])=>`<li><b>${esc(j.name)} wants to join</b><button type="button" class="go" data-in="${id}">Let in</button><button type="button" data-no="${id}">No</button></li>`).join('')+(a.length>3?`<li><b>${a.length-3} more waiting</b></li>`:'');
+  if(h!==askWas){if(askWas&&!h.startsWith(askWas.split('</li>')[0]))askAt=performance.now();askWas=h;$('jAsk').innerHTML=h}
+  $('ask').hidden=!a.length;document.title=a.length?`${a.length===1?a[0][1].name+' wants':a.length+' people want'} to join`:'Hot seat';push()}
+let askWas='',askAt=-1e4;
+/* An open box covers the rest of the page, so the pop-up moves into whichever box is on top. */
+{const open=[];new MutationObserver(l=>{for(const m of l){const d=m.target,i=open.indexOf(d);if(i>=0)open.splice(i,1);if(d.open)open.push(d)}const to=open.at(-1)||document.body;if($('ask').parentNode!==to){if(to===document.body)document.querySelector('main').before($('ask'));else to.append($('ask'))}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})}
+$('roomB').addEventListener('click',()=>{if(!$('dlgP').open)openP()});$('jMake').addEventListener('click',makeRoom);
+$('jGo').addEventListener('click',async()=>{CODE=$('jCode').value.trim();$('jMsg').textContent='Checking.';const m=await signIn(true);roomUI(m||'')});
+$('jAsk').addEventListener('click',e=>{if(e.isTrusted&&performance.now()-askAt<500)return;const d=e.target.dataset;if(d.in)letIn(d.in);if(d.no){toRoom({kick:d.no});delete J[d.no];roomUI()}});
+$('jCopy').addEventListener('click',async()=>{const t=`${HELPER}/#${room.room}`;try{await navigator.clipboard.writeText(t);$('jMsg').textContent='Link copied. Send it to the people on the call.'}catch{$('jMsg').textContent=t}});
+$('jEnd').addEventListener('click',()=>{for(const k in J)toRoom({kick:k});const w=rws;rws=null;w?.close();room=null;for(const k in J)delete J[k];try{localStorage.setItem('hot-seat-room','off')}catch{}roomUI('Code closed.');drawP()});
+
+/* ---------- history files ----------
+   Two separate files: one with names for the moderators, one without for improving the game. */
+let folder=null,shown=null;
+const day=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,clock=t=>new Date(t).toTimeString().slice(0,5);
+const files=()=>{const d=day(new Date(S.log.at(-1)?.at||Date.now()));return[
+  [`Hot Seat history WITH NAMES ${d}.txt`,`Hot Seat history. Private: it has names. For the moderators only.\r\n\r\n`+[...S.log].reverse().map(l=>`${l.at?`${day(new Date(l.at))} ${clock(l.at)}`:''}  Round ${l.r}: ${l.t}`).join('\r\n')+'\r\n'],
+  [`Hot Seat card report NO NAMES ${d}.csv`,'\ufeff'+[['Round','Minutes in','Players','Type','Card','What happened','Seconds on screen','Pattern','Strength','Buzz seconds','Toy','Made softer','Buzz'],...S.anon].map(a=>a.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\r\n')+'\r\n']]};
+function down([n,t]){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function toFolder(){if(!folder||!S.log.length)return;try{for(const[n,t]of files()){const w=await(await folder.getFileHandle(n,{create:true})).createWritable();await w.write(t);await w.close()}$('fMsg').textContent=`Saved to the folder at round ${S.round}.`}catch{folder=null;$('fMsg').textContent="Couldn't save to the folder. Pick it again."}drawF()}
+const drawF=()=>{$('fDir').hidden=!window.showDirectoryPicker;$('fDir').textContent=folder?'Saving to a folder every 5 rounds':'Also save to a folder every 5 rounds';$('fDir').disabled=!!folder};
+$('fDir').addEventListener('click',async()=>{try{folder=await showDirectoryPicker({mode:'readwrite'});$('fMsg').textContent='Folder picked.';await toFolder()}catch{}drawF()});
+$('fNames').addEventListener('click',()=>down(files()[0]));$('fAnon').addEventListener('click',()=>down(files()[1]));
+let sureWipe=0;$('fWipe').addEventListener('click',()=>{if(Date.now()-sureWipe>5000){sureWipe=Date.now();$('fWipe').textContent='Sure? This can\'t be undone';setTimeout(()=>$('fWipe').textContent='Delete history',5000);return}sureWipe=0;S.log=[];S.anon=[];past=[];$('fWipe').textContent='Delete history';$('fMsg').textContent='Deleted from this page. Files you saved are still in their folder.';drawS()});
+
+/* ---------- drawing ---------- */
+const B=(a,l,c='')=>`<button data-a="${a}" class="${c}">${l}</button>`;
+/* One line that says what's going on on people's phones: what just happened for a few seconds, then who everyone is waiting for.
+   Limits and "Softer" are never announced. */
+let live={t:'',at:-1e9},liveT=0;
+function told(t){live={t,at:Date.now()};liveUI()}
+function liveUI(){clearTimeout(liveT);const left=live.at+6000-Date.now(),n=S.now,p=seat(),b=S.P.find(x=>x.id===S.boss),on=S.phase==='play'&&n&&!busy;
+  $('live').classList.toggle('new',left>0);$('live').textContent=left>0?live.t:!on||run?'':n.k==='PICK'?(own(b)?`Waiting for ${b.n} to pick.`:''):n.k==='SPOT'?(own(chooser())?`Waiting for ${chooser().n} to pick a spot.`:''):own(p)?(n.y&&!n.done&&ready(p)?`Waiting for ${p.n} to press Start.`:`Waiting for ${p.n} to press a button.`):'';
+  if(left>0)liveT=setTimeout(liveUI,left+20)}
+function put(k,kind,name,task,note,acts){
+  document.body.dataset.k=k;document.body.classList.remove('toy','spot');$('bods').hidden=true;$('graph').innerHTML='';$('pats').hidden=true;stand(null);$('kind').textContent=kind;$('name').textContent=name;$('name').className=name.length>9?'long':'';$('task').textContent=task;$('note').textContent=note;$('acts').innerHTML=acts;
+}
+function render(){
+  clearInterval(tick);if(run&&!run.dlg)stopRun();haltAll();
+  const n=S.now,p=seat(),few=awake().length<2;
+  if(S.phase==='end'){
+    const top=f=>S.P.reduce((a,b)=>f(b)>f(a)?b:a,S.P[0]),l=[['Biggest slut',done,'tasks done'],['Most sips',p=>p.sips,'sips'],['Most naked',p=>p.c.STRIP,'things off'],['Most written on',p=>p.c.WRITE,'times'],['Most punished',p=>p.c.PUNISH,'punishments'],['Best answers',p=>p.c.WIN,'wins']].filter(([,f])=>S.P.length&&f(top(f))>0).map(([t,f,u])=>`${f===done&&top(f).mild?'Most daring':t}: ${top(f).n}, ${f(top(f))} ${f(top(f))===1?u.replace(/s\b/,''):u}`);
+    put('','That\'s the night','You filthy lot','','Finish with water, and check on anyone who\'s gone quiet.',`<button data-board="1" class="go">Scores and history</button>`+B('again','New game'));
+    $('task').innerHTML=l.map(esc).join('<br>');
+  }else if(S.phase==='start'||!n){
+    const c=deck().length,bad=FILE.bad.length?` Lines ${FILE.bad.slice(0,8).join(', ')} of cards.js couldn't be read.`:'';
+    put('',S.phase==='start'?'Truth, dare, and a lot worse':'','Hot seat',few?'Add at least two people.':S.phase==='start'?'Do it, or drink.':'Ready when you are.',
+      `${S.phase==='start'&&!few?'First, tap Players and set how many things everyone has on. ':''}Adults only. Anyone can pass. You don't have to turn your camera on, and nobody records the call. The host's computer keeps a history with names.${bad}`,
+      few?`<button data-open="1" class="go">Add players</button><button data-toys="1">Test a toy</button>`:B('start',S.phase==='start'?"Who's first?":'Carry on','go')+`<button data-open="1">Players</button>`+`<button data-rules="1">Rules</button>`+(S.phase==='start'?`<button data-toys="1">Test a toy</button>`:''));
+  }else if(n.k==='PICK'){
+    const o=[...(p.noink?[]:['WRITE']),'DARE',...(p.toy?['TOY']:[]),...(p.nostrip?[]:['STRIP'])].filter(k=>OPEN[k]>S.seen&&OPEN[k]<=S.heat).map(k=>KIND[k]);
+    const b=S.P.find(q=>q.id===S.boss)?.n,tiles=SEAT.filter(k=>k!=='TOY'||awake().some(p=>p.toy));
+    const bq=S.P.find(q=>q.id===S.boss),bo=own(bq);
+    put('',b?`${b}, you pick for`:'In the hot seat',p.n,'',(S.how&&!busy?`${S.how} `:'')+(p.mild?`${p.n} gets Flirty cards. `:'')+(o.length?`New: you can pick ${o.join(', ').replace(/, (?=[^,]*$)/,' or ')} now.`:''),`<div class="pick" ${bo?'inert':''} style="--n:${tiles.length}">${tiles.map(k=>{const w=why(p,k),s={WRITE:p.ink.length?`${p.ink.length} on them already`:'on your body',STRIP:`${p.left} ${p.left===1?'thing':'things'} left on`,SIP:'drink up',TRUTH:'answer it',DARE:'do it',TOY:'make it buzz'}[k];return`<button data-k="${k}" style="--b:var(--${k})" ${w?'disabled':''}>${KIND[k]}<small>${w||s}</small></button>`}).join('')}</div>${bo?`<button class="help" data-help="${bq.id}">Stuck? Pick for ${esc(b)}</button>`:B('any','Random','go')}${own(p)?'':B('pass',`${esc(p.n)} passes`)}`);
+  }else if(n.k==='SPOT'){
+    const c=chooser(),me=c===p,bo=own(c);
+    put('WRITE',me?'Pick your own spot,':`${c?.n||'Host'}, pick a spot on`,p.n,'',`Tap a spot. A used one costs ${c?.dry?c.mild?'a blown kiss':'a moan':'1 sip'}.`,(bo?`<button class="help" data-help="${c.id}">Stuck? Pick for ${esc(c.n)}</button>`:B('rand','Random','go'))+(own(p)?'':B('pass',`${esc(p.n)} passes`)));
+    document.body.classList.add('spot');$('bods').hidden=false;$('bods').inert=bo;$('bods').innerHTML=body(p.ink,true,n.free,p.mild&&SOFT);$('kind').innerHTML=esc($('kind').textContent)+hearts(p);
+  }else if(!p&&prank()){
+    put(n.k,'The whole call','Everyone',PRANK,'Elmo made this game. Pay up.','');
+  }else if(n.k==='SAY'&&S.picks.length){
+    const w=S.P.find(p=>p.id===S.picks[0]),l=awake().filter(p=>p!==w),d=l.filter(p=>p.dry).map(p=>p.n);
+    put('SAY','Best answer',w?w.n:'Nobody',d.length===l.length?`Everyone else ${soft()?'blows a kiss':'moans'}.`:'Everyone else takes 1 sip.',d.length&&d.length<l.length?`Not drinking? ${soft()?'Blow a kiss':'Moan'} instead: ${d.join(', ')}.`:'',B('won','Next','go'));
+  }else{
+    shown=!!n.y&&ready(p);const y=n.y,mine=own(p);if(mine)sure=false;const tip=[n.k==='STRIP'?(/^Take off your/.test(n.t)?'Not wearing that? Take off anything else.':"You don't have to show us."):n.k==='WRITE'?`${n.toll?`${n.toll} `:''}You don't have to show us.`:n.k==='EVERYONE'?`Host: tap who drinks.${/^everyone/i.test(n.t)?' Anyone can sit out.':''}`:n.y?(shown?(n.done?(n.done==='stopped'?'Stopped.':'Toy off.'):`${S.boss&&!sure?`${picker()} can change the pattern. `:''}${p.n} can make it softer, or say no.`):`${p.n}'s toy isn't connected. ${here(p)?'Open the Lovense app, or turn it on by hand.':'Connect it, or turn it on by hand.'}`):n.k==='SAY'?'Out loud, one by one. Host: tap the best one (not yours). Everyone else sips.':'',n.x?`${n.x} can say no.`:''].filter(Boolean).join(' ');
+    const hb=p?`<button data-a="heart" ${p.hearts>0?'':'disabled'}>${p.hearts>0?n.k==='WRITE'?'New spot: 1 heart':'New card: 1 heart':'No hearts left'}</button>`:'',out=p?.dry?B('punish','Take a punishment instead'):B('sip','Take 2 sips instead');
+    put(n.k,n.k==='SAY'?'Everyone answers':p&&n.k!=='PUNISH'&&S.boss?`${picker()} picked ${KIND[n.k].toLowerCase()} for`:KIND[n.k],p?p.n:'Everyone',y?toyText(y,p):real(n),tip,
+      n.k==='SAY'?`<div class="who">${awake().map(p=>`<button data-win="${p.id}">${esc(p.n)}</button>`).join('')}</div>${B('pass','Skip it')}`:n.k==='BAN'?B('ban','Got it','go')+B('pass','Skip it'):n.k==='EVERYONE'?`<div class="who">${awake().map(p=>`<button data-who="${p.id}" aria-pressed="${S.picks.includes(p.id)}" ${p.dry?'disabled':''}>${esc(p.n)}${p.dry?soft()?' blows a kiss':' moans':''}</button>`).join('')}</div>${B('drank',S.picks.length?'Give them the sips':'Nobody drinks, next','go')}<button data-who="all">Everyone</button>`:mine?`<button class="help" data-help="${p.id}">Stuck? Press for ${esc(p.n)}</button>`:sure?B('heart2',`Yes, spend 1 heart`,'go')+B('keep','Keep this card'):(y?(n.done?'':(shown?`<button data-play="1" class="go">Start the toy</button>`:(here(p)||p.id in T&&T[p.id].on?'':`<button data-join="${p.id}" class="go">Connect toy</button>`)+`<button data-sec="${y.sec}">By hand: ${y.sec} seconds</button>`)+(lvl(y,p)==='low'||!shown?'':B('soft','Softer'))):timer(n))+(n.k==='SIP'?B('did','Drank it','go')+B('punish',"Won't drink? Take a punishment")+hb+B('pass','Pass'):(shown&&!n.done?'':B('did','Did it',y&&!n.done?'':'go'))+(n.k==='PUNISH'||n.done?'':out)+(n.done?'':hb)+B('pass','Pass')));
+    if(p)$('kind').innerHTML=esc($('kind').textContent)+hearts(p);
+    if(sure)$('note').textContent=`${p.n} has ${p.hearts} ${p.hearts===1?'heart':'hearts'} left. ${n.k==='WRITE'?'Pick the spot yourself and get new words?':'Swap this card for a new one?'}`;
+    if(p&&(y||n.k==='TOY')){stand(p)}
+    if(y){document.body.classList.add('toy');$('pats').inert=own(S.P.find(q=>q.id===S.boss));const s=shapeFor(p.id,n.y.pat,n.y.lv,n.y.sec,p.max);$('graph').innerHTML=draw(s,n.done==='played'?s.a.length:-1);if(!n.done&&!sure){$('pats').hidden=false;$('pats').innerHTML=Object.keys(PAT).map(k=>patBtn(p.id,k,n.y.pat,n.y.sec)).join('')}}
+  }
+  $('heat').hidden=S.phase==='end';if(!S.slow)$('heat').hidden=true;$('stage').textContent=STAGE[S.heat];$('hotter').hidden=S.heat>2;
+  document.body.classList.toggle('start',S.phase!=='play');
+  $('ban').hidden=!S.ban||S.phase!=='play';if(S.ban)$('ban').textContent=`Don't say "${S.ban.w}". ${S.ban.left} ${S.ban.left===1?'round':'rounds'} left`;
+  $('seats').innerHTML=S.P.map(p=>`<span class="${p.id===S.seat?'on':''} ${p.away?'off':''}">${esc(p.n)}</span>`).join('');
+  const card=S.phase==='play'&&n&&!n.gag&&n.k!=='PICK'&&n.k!=='SPOT';$('bin').hidden=!card;$('swap').hidden=!card||!!p;$('bin').disabled=!n?.raw;$('undo').disabled=!past.length;$('end').hidden=S.phase!=='play';$('openS').hidden=S.phase==='start';
+  if(S.phase==='play'&&S.now?.go>Date.now())counting();
+  const f=mark();if(f!==face){face=f;dealt=performance.now()}
+  if(!busy)save();else push();liveUI();lively();
+}
+/* One sweet for each Lovense toy: the real one's outline, colour and standout part. "t" is the loose part that swings, "b" is the rest.
+   To add a new toy, add its name in small letters. Anything unknown gets the wrapped sweet at the end. */
+const SWEET=(()=>{
+  const K='currentColor',D='#4a0f2a',I=`stroke="${K}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"`,W='#fffaf0',P='#ff6fae',R='#ee3f5e',M='#74dcb4',Y='#ffd45c',S='#8cc8ff',L='#b99aff',A='#ffa85c',C='#7d4a34',B='#e6b074';
+  const f=(d,c)=>`<path d="${d}" fill="${c}" ${I}/>`,o=(x,y,r,c,r2=r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r2}" fill="${c}" ${I}/>`,box=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${I}/>`;
+  const st=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${x}/>`,line=(d,c=K,w=6)=>st(d,c,w,'stroke-linecap="round"'),sh=d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>`;
+  const tube=(d,w,c)=>line(d,K,w+12)+line(d,c,w);
+  /* Candy cane stripes, and a row of colours like a gummy worm. */
+  const cane=(d,w,c,c2=W,a=9,b=11)=>tube(d,w,c)+st(d,c2,w,`stroke-dasharray="${a} ${b}" stroke-dashoffset="-6"`);
+  const worm=(d,w,cs,a=20)=>tube(d,w,cs[0])+cs.slice(1).map((c,i)=>st(d,c,w,`stroke-dasharray="${a} ${a*(cs.length-1)}" stroke-dashoffset="${-a*(i+1)}"`)).join('');
+  const bits=(l,cs=[Y,S,M,W])=>l.map(([x,y,a],i)=>`<path d="M${x-4} ${y}h8" transform="rotate(${a??i*50} ${x} ${y})" stroke="${cs[i%cs.length]}" stroke-width="6" stroke-linecap="round"/>`).join('');
+  const sugar=l=>l.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#fff" opacity=".85"/>`).join('');
+  const swirl=(x,y,r,c=W,w=8)=>{let d='';for(let a=0;a<14;a+=.35)d+=(d?'L':'M')+(x+r*a/14*Math.cos(a)).toFixed(1)+' '+(y+r*a/14*Math.sin(a)).toFixed(1);return line(d,c,w)};
+  const heart=(x,y,z,c)=>`<path transform="translate(${x} ${y}) scale(${z})" d="M0 9C-16-2-10-13-4-12Q0-11 0-7 0-11 4-12C10-13 16-2 0 9z" fill="${c}"/>`;
+  const mac=(y,w,c)=>box(100-w,y+13,w*2,15,7,c)+box(100-w+5,y+8,w*2-10,9,4,W)+f(`M${100-w} ${y+9}q0-17 ${w*.6} -17h${w*.8}q${w*.6} 0 ${w*.6} 17z`,c);
+  const bean=c=>f('M28 134c-2-32 26-48 54-42 12 3 18 8 30 8 20 1 30 14 28 32-3 28-32 40-60 40-32 0-50-14-52-38z',c)+sh('M46 124c5-11 14-16 26-17'),tail='M132 132c42 0 46-52 28-108',long='M86 166C90 120 74 90 78 42',arm='M106 136c36-6 44-32 38-58';
+
+  /* The outlines. */
+  const Z={
+    lushT:'M74 140C16 122 18 50 82 46c30-2 52 6 74 16',lushB:'M46 126c30 16 50-6 78-22 26-14 52-2 54 24 0 22-28 36-62 36-36 0-60-16-70-38z',
+    four:'M108 128C146 104 168 72 148 44 128 20 92 38 66 68',fourB:'M54 116c20-18 48-14 74-2 6 24-14 52-42 62-26 8-48-2-48-24 0-14 6-26 16-36z',
+    miniT:'M124 136c56-14 58-78 0-84-26-2-50 4-70 12',miniB:'M36 118c10-20 36-22 54-12 14 8 26 14 48 8-6 26-32 42-60 42-28 0-48-16-42-38z',
+    analT:'M120 160C64 182 34 146 44 98c4-24 14-42 24-58',plug:'M136 18c13 0 17 22 17 58 0 24-5 32-10 42v26h-16v-26c-5-10-10-18-10-42 0-36 6-58 19-58z',
+    hush:'M100 16c25 0 33 42 33 72 0 26-15 38-19 52v22H86v-22c-4-14-19-26-19-52 0-30 8-72 33-72z',
+    glint:'M108 14c15 0 19 22 19 62 0 22-5 30-9 38v30H98v-30c-4-8-9-16-9-38 0-40 4-62 19-62z',glintB:'M32 152c0-11 12-15 28-13 26 4 54 1 82 3 18 0 28 7 28 17s-12 19-32 19H62c-18 0-30-11-30-26z',
+    ambi:'M42 104c-4-12 14-28 48-50 22-14 50-24 66-20 7 22 1 44-10 56-14 14-76 4-104 14z',
+    dolce:'M142 28c18 2 20 24 8 36-18 16-48 24-60 46 4 12 14 12 28 7 18-7 32-13 46-11 20 3 28 19 23 34-8 24-44 36-80 32C62 168 32 142 34 112 38 72 84 32 142 28z',
+    edgeB:'M18 126c12-10 26 2 46 9 32 11 56-12 88-19 18-3 32 1 32 10 0 20-32 44-74 46-46 2-88-20-92-46z',
+    nora:'M84 128V96c0-10-6-16-4-28 2-10-10-18-8-34 3-18 20-24 36-19 20 7 22 30 15 52-5 16-5 26-5 61z',
+    osciA:'M106 178C98 128 130 112 138 74c3-18-3-30-15-36',osciB:'M100 146C94 116 72 108 74 72',
+    flexer:'M80 14c32 0 38 46 24 82-5 14 2 25 13 21 18-8 26-36 67-37-10 30-38 82-104 106 2-28-34-48-34-108 0-36 12-64 34-64z',
+    tenera:'M88 14c24-1 40 18 66 25 9 7 9 36-2 43-22 1-30 18-32 42-2 30-6 64-26 66-30 2-56-54-52-108 2-40 18-66 46-68z',teneraB:'M43 108c4 44 28 84 51 82 20-2 24-36 26-64-24 6-56 0-77-18z',
+    vulseT:'M90 150C24 128 34 66 78 26',vulseB:'M62 134c16 10 32-10 60-14 36-4 62 8 62 30s-26 32-62 30c-32-2-54-22-60-46z',
+    lapisA:'M104 34C128 70 124 100 116 130',lapisB:'M116 130c12 44-30 54-46 30-8-12-12-22-18-34',
+    hyphy:'M80 76c-2 40 12 72 42 98',gush:'M56 32c0-12 16-16 44-16s44 4 44 16v22c0 12-7 18-7 44s9 34 9 52c0 24-6 34-46 34s-46-10-46-34c0-18 9-26 9-52s-7-32-7-44z'};
+  const pod=(x,y,a,c,g)=>`<g transform="rotate(${a} ${x} ${y})">${o(x,y,26,c,15)}${g}</g>`,gem=(x,y)=>`<ellipse cx="${x-3}" cy="${y}" rx="17" ry="8" fill="${S}"/><path d="M${x-15} ${y-1}q12-9 24-2" fill="none" stroke="${L}" stroke-width="5" stroke-linecap="round"/><path d="M${x-10} ${y+4}h12" stroke="${M}" stroke-width="4" stroke-linecap="round"/>`;
+  const H='#ff4d9d',N='#453a4c',G='#cfc6d8',Q='#f0423f',X='#5d5266',turn=(a,s)=>`<g transform="rotate(${a} 100 100)">${s}</g>`,two=(x,y,x2,y2)=>line(`M${x} ${y}v1M${x2} ${y2}v1`,G,9);
+  const lace=(d,c,c2)=>cane(d,14,c,c2||W),bead=(x,y,c)=>o(x,y,16,c)+sh(`M${x-7} ${y-3}c1-4 3-6 6-7`);
+  const candy={
+    lush:{b:f(Z.lushB,P)+sh('M136 116c10-4 20-2 25 6')+sugar([[84,140],[104,148],[128,142],[150,146],[118,124]]),t:lace(Z.lushT,R)+bead(158,62,Y)},
+    'lush 4':{b:f(Z.fourB,L)+sh('M58 134c4-8 9-12 17-14')+sugar([[70,156],[92,146],[108,126],[88,166]]),t:worm(Z.four,14,[R,A,Y,M,S],13)+pod(62,72,-42,Y,heart(62,73,1.1,R))},
+    'lush mini':{b:f(Z.miniB,M)+sh('M52 120c5-7 12-9 20-8')+sugar([[66,140],[86,128],[104,136]]),t:lace(Z.miniT,Y)+bead(54,62,P)},
+    'lush anal':{b:f('M112 146h48c10 4 22 12 24 20-4 10-24 6-46 2z',M)+f(Z.plug,R)+bits([[135,42,90],[127,60,90],[143,62,90],[135,80,90],[128,98,90],[143,98,90]],[Y])+f('M118 114q8 5 17 0 9 5 17 0-2 16-9 20h-16q-7-4-9-20z',M),t:lace(Z.analT,M)+bead(68,40,P)},
+    hush:{b:tube('M50 172c18-8 34-9 50-9s32 1 50 9',16,B)+f(Z.hush,C)+line('M79 54q20 12 42 0M72 80q28 16 56 0M73 106q26 14 54 0',P,8)+sh('M89 34l4-6')},
+    glint:{b:f(Z.glintB,C)+bits([[54,158,0],[76,162,60],[132,160,120],[152,158,20]])+f(Z.glint,R)+line('M96 50l24-14M95 72l28-16M97 94l25-15M102 112l14-8',W,8)+f(Z.glint,'none')},
+    domi:{b:o(100,64,50,P)+swirl(100,64,41,W,9),t:tube('M100 116v68',11,W)+f('M100 130l-28-13v28zM100 130l28-13v28z',L)},
+    ambi:{b:f('M84 86h38l4 78c0 8-46 8-46 0z',W)+f(Z.ambi,R)+`<g fill="${W}"><circle cx="78" cy="78" r="9"/><circle cx="108" cy="58" r="8"/><circle cx="138" cy="50" r="7"/><circle cx="124" cy="80" r="7"/></g>`+line('M95 124v1M112 124v1',D,7)+line('M98 138q6 6 12 0',D,5)},
+    ferri:{b:`<g transform="rotate(10 100 100)">${f('M100 12c-27 0-37 22-39 52-2 24-6 42-4 66 3 34 25 58 43 58s40-24 43-58c2-24-2-42-4-66-2-30-12-52-39-52z',P)+f('M100 92c-20 0-29 18-29 40 0 24 15 42 29 42s29-18 29-42c0-22-9-40-29-40z',C)+o(100,53,27,M,29)+swirl(100,53,19,W,6)+bits([[86,112,30],[112,108,120],[100,118,75]])+heart(100,143,1.35,P)}</g>`},
+    diamo:{b:o(100,58,40,Y)+o(100,58,22,'var(--hole,#fffaf0)')+f('M66 96h68l18 26-52 64-52-64z',P)+line('M48 122h104M66 96l16 26 18 62 18-62 16-26',K,5)+sh('M66 134l12 16')},
+    dolce:{b:f(Z.dolce,A)+`<path d="M162 110q14 18 8 44M144 112q16 20 10 52M124 118q14 20 8 52" fill="none" stroke="${Y}" stroke-width="9" stroke-linecap="round"/>`+line('M128 44v1M144 42v1',D,8)+line('M132 54q6 4 10-1',D,5)+sugar([[60,92],[80,72],[56,120],[80,142],[100,150],[104,60]])},
+    hyphy:{b:tube(Z.hyphy,36,S)+st(Z.hyphy,W,36,'stroke-dasharray="12 400" stroke-dashoffset="-38"')+st('M88 128c8 18 18 32 34 46',P,36,'stroke-linecap="round"')+f('M58 72c0-14 6-20 22-20s22 6 22 20z',W)+sh('M72 86v6'),t:tube('M80 52V18',11,B)},
+    edge:{b:cane('M74 142v-34',15,R)+f(Z.edgeB,B)+line('M34 134q10 10 20 6 10 12 22 6 12 10 24 2 12 6 22-6 12 2 22-10 12 0 24-8',W,8)+`<ellipse cx="98" cy="46" rx="22" ry="36" transform="rotate(24 98 46)" fill="${M}" ${I}/>`+o(76,92,23,Y,21)+sh('M92 34c3-6 7-10 13-12')+sh('M62 88c2-5 5-8 9-9')},
+    nora:{b:f(Z.nora,M)+bits([[88,36],[106,52],[92,76],[108,88],[96,106]],[W,P,Y])+f('M66 126h72l-10 58H76z',P)+line('M84 130l5 50M102 130v50M120 130l-5 50',W,5)+f('M96 2l5 9 10 1-8 7 2 10-9-5-9 5 2-10-8-7 10-1z',Y),t:tube('M92 112C60 110 52 92 54 66',18,M)},
+    'nora 2':{b:f('M84 172c-3-26-2-46 0-70 0-14-8-20-5-32 2-9-8-18-6-32 3-20 22-28 38-20 20 10 22 34 14 54-5 16-3 30-2 48l2 52z',L)+line('M82 112q21 10 43 0M82 132q21 10 43 0M83 152q21 10 43 0',W,8)+f('M84 172c-3-26-2-46 0-70 0-14-8-20-5-32 2-9-8-18-6-32 3-20 22-28 38-20 20 10 22 34 14 54-5 16-3 30-2 48l2 52z','none')+f('M80 160q24 10 50 0l2 24q-27 8-54 0z',Y)+heart(105,173,.8,R)+sugar([[94,28],[112,40],[90,52],[108,66],[96,84],[114,88]])+sh('M83 36c1-6 4-10 9-12'),t:tube('M92 134C60 126 48 108 50 76',21,P)+sh('M47 82v14')},
+    kraken:{b:f('M74 114c-6-40 8-62 28-62s34 22 28 62z',L)+line('M91 84v1M113 84v1',D,9)+line('M95 97q7 6 14 0',D,5)+sh('M84 76c2-6 5-9 9-11')+f('M46 112q11 10 22 0 11 10 22 0 11 10 22 0 11 10 22 0 11 10 24 0c0 44-24 72-56 72s-56-28-56-72z',S)+bits([[70,140,30],[96,132,80],[124,142,20],[84,162,70],[112,164,120]],[W,Y,P]),t:`<g transform="rotate(32 140 52)">`+f('M96 66c2-36 20-56 44-56s42 20 44 56q-11 9-22 0-11 9-22 0-11 9-22 0-11 9-22 0z',S)+sh('M112 48c3-10 8-17 15-20')+`</g>`},
+    osci:{b:cane(Z.osciB,20,R)+cane(Z.osciA,28,R,W,12,13)},
+    velvo:{b:tube('M100 134c-30-2-44-18-42-48',17,P)+worm('M116 172V36',36,[P,W,S,W],14)+st('M116 176v8',P,36)+sh('M106 40v1')},
+    max:{b:box(56,34,88,146,24,'#e4f4ff')+[[76,160,P],[102,162,Y],[126,158,M],[88,138,S],[114,138,R],[74,118,L],[100,116,A],[126,118,P],[86,96,Y],[112,96,M]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="12" fill="${c}"/>`).join('')+`<rect x="56" y="34" width="88" height="146" rx="24" fill="none" ${I}/>`+box(50,22,100,24,9,P)+sh('M70 64v18')},
+    calor:{b:tube('M140 84c36-6 36 62 0 56',9,P)+f('M52 58h92v100c0 18-8 24-24 24H76c-16 0-24-6-24-24z',P)+o(98,58,46,C,14)+box(72,42,22,20,6,W)+box(102,44,20,18,6,W)+heart(98,124,2.1,W)+line('M82 30q-8-8 0-18M114 30q-8-8 0-18',K,5)},
+    gush:{b:cane('M112 60l22-50',9,R)+f('M50 56c30-14 70-14 100 0l-10 104c-22 12-58 12-80 0z','#ffc4de')+o(100,56,50,W,14)+f('M54 96q23 12 46 0t46 0l-6 64c-22 12-58 12-80 0z',L)+line('M76 148v1M96 154v1M118 150v1M86 134v1M108 136v1',D,11)+sh('M66 76l1 8')},
+    flexer:{b:f(Z.flexer,R)+sh('M62 78c-1-18 3-32 10-42')+sugar([[84,44],[92,70],[74,96],[88,120],[96,146],[116,140],[134,122],[152,106],[84,164]])},
+    gemini:{b:o(50,146,32,R)+o(150,146,32,R)+sh('M32 140c2-7 6-11 12-13')+sh('M132 140c2-7 6-11 12-13')+f('M100 32c20-22 46-18 58-6-12 20-38 24-58 6z',M),t:line('M100 32C92 74 60 82 52 114M100 32c8 42 40 50 48 82',K,17)+line('M100 32C92 74 60 82 52 114M100 32c8 42 40 50 48 82',M,6)},
+    tenera:{b:f(Z.tenera,P)+`<path d="${Z.teneraB}" fill="${B}"/>`+line('M56 130l40 40M76 124l34 34M98 124l20 18M66 158l38-32M84 180l30-32','#b9793f',4)+f(Z.tenera,'none')+line('M46 112q10 14 20 6 12 14 24 4 14 8 28-2',W,9)+bits([[72,44],[96,34],[64,74],[92,64],[116,58],[84,92],[108,88]])+o(154,60,13,Y,24)+o(156,60,5,D,12)},
+    fizz:{b:`<g transform="rotate(-5 100 100)">${tube('M102 90v74',40,A)+st('M84 122l36-22M84 146l36-22M84 168l36-22',W,8)+f('M60 22h76c16 0 27 12 27 28s-11 28-27 28H60z',P)+bits([[92,40],[112,62],[134,38],[146,58],[96,64]])+f('M76 156h52v20c0 7-5 11-11 11H87c-6 0-11-4-11-11z',M)+o(58,50,20,Y,31)+o(54,50,9,D,16)+sugar([[60,26],[70,38],[71,60],[60,74]])}</g>`+`<g fill="${L}" ${I}><circle cx="16" cy="44" r="9"/><circle cx="10" cy="74" r="7"/><circle cx="26" cy="16" r="6"/></g>`},
+    exomoon:{b:f('M78 88V46c0-10 30-28 44-22v64z',P)+box(68,84,64,22,4,Y)+box(60,104,80,74,8,W)+`<path d="M63 126v-19h20zM63 158l51-51h22L66 175zM88 175l49-49v23l-26 26z" fill="${R}"/>`+box(60,104,80,74,8,'none')+sh('M90 60v14')},
+    gravity:{b:worm('M100 46v86',40,[R,W,S],30)+sh('M88 46v14')+box(46,138,108,38,16,C)+bits([[66,150],[84,164],[102,150],[120,164],[136,152]])},
+    vulse:{b:f(Z.vulseB,S)+line('M88 150l10-10 10 10 10-10 10 10 10-10 10 10 10-10 8 8',W,8)+line('M104 166h1M122 168h1M140 168h1M158 164h1',Y,10)+f(Z.vulseB,'none')+sh('M136 130c7-1 14 0 19 2'),t:lace(Z.vulseT,P)+bead(80,24,L)},
+    lapis:{b:cane(Z.lapisB,22,P)+cane(Z.lapisA,30,P,W,12,13)+o(52,124,20,L)+o(102,28,24,M)+sh('M92 22c2-4 5-7 9-8')+sh('M43 120c2-4 4-6 7-7')},
+    ridge:{b:mac(150,48,P)+mac(112,40,M)+mac(74,33,Y)+mac(36,26,L)+heart(100,14,1.1,R)},
+    mission:{b:cane('M100 42v94',36,P,W,13,14)+f('M38 176c4-32 26-44 62-44s58 12 62 44z',M)+sugar([[62,160],[80,148],[102,158],[122,148],[140,162]])},
+    solace:{b:f('M146 66H54c-20 0-32 16-32 38s12 38 32 38h92z',C)+line('M52 82h54M46 126h44',P,8)+o(146,104,32,W,38)+swirl(146,104,22,C,7)},
+    'solace pro':{b:box(22,62,156,24,10,B)+box(28,84,144,34,8,P)+box(22,116,156,24,10,B)+line('M46 74h1M74 74h1M102 74h1M130 74h1M156 74h1M46 128h1M74 128h1M102 128h1M130 128h1M156 128h1','#b9793f',7)+heart(100,102,1.2,W)},
+    spinel:{b:f('M34 176c0-14 14-24 32-24s32 10 32 24q-32 12-64 0z',P)+line('M70 152l22-18',K,16)+line('M70 152l22-18',P,5)+turn(-32,worm('M100 14v66',34,[P,W,S,W],13)+box(72,92,56,96,20,L)+bits([[84,112],[116,120],[86,168],[114,172],[116,104]])+box(68,80,64,18,8,Y)+heart(100,142,2,W))},
+    'sex machine':{b:cane('M58 116l-24 56',12,R)+cane('M112 116l24 56',12,R)+cane('M136 90h44',11,Y)+box(28,56,110,68,10,C)+line('M65 60v60M101 60v60M32 90h102','#5a3122',5)+box(28,56,110,68,10,'none')+sh('M40 70h10')+line('M28 178h14M128 178h14',K,12)},
+    'mini sex machine':{b:line('M24 160h152',K,16)+line('M24 160h152',R,5)+tube('M124 106h30',8,W)+o(166,106,20,L)+swirl(166,106,13,W,5)+box(36,74,88,62,12,P)+f('M36 100V86c0-8 5-12 12-12h64c8 0 12 4 12 12v14q-11 12-22 0-11 12-22 0-11 12-22 0-11 12-22 0z',W)+line('M62 120h1M82 120h1M100 120h1',Y,10)},
+    other:{b:`<rect x="52" y="62" width="96" height="78" rx="34" fill="${L}" ${I}/>`+line('M84 66l-9 70M114 66l-9 70',W,11)+sh('M66 92c1-6 4-10 8-13'),t:f('M56 102L16 70q8 11 1 21 7 11 0 22 7 10-1 21zM144 102l40-32q-8 11-1 21-7 11 0 22-7 10 1 21z',Y)}};
+  return candy})();
+
+const sweetOf=m=>{const l=String(m).toLowerCase().trim().replace(/([a-z])(\d)/g,'$1 $2'),k=l.replace(/[^a-z ]/g,'').trim(),has=x=>Object.hasOwn(SWEET,x)&&SWEET[x];return has(l)||has(k)||({solacepro:SWEET['solace pro'],xmachine:SWEET['sex machine'],sexmachine:SWEET['sex machine'],minixmachine:SWEET['mini sex machine'],minisexmachine:SWEET['mini sex machine'],lushmini:SWEET['lush mini'],lushanal:SWEET['lush anal']})[k.replace(/ /g,'').replace('lovense','')]||has(k.split(' ')[0])||SWEET.other};
+let stood='',power=0,feet=0;
+function stand(p){
+  const t=p&&ready(p)?T[p.id]:null,l=t?t.list.slice(0,3):[],f=JSON.stringify([p?.id,l.map(x=>[x.id,x.m,t.use.has(x.id)])]);
+  document.body.classList.toggle('one',l.length===1);document.body.classList.toggle('two',l.length===2);document.body.classList.toggle('many',l.length>2);
+  $('toys').hidden=!l.length;$('toys').className=l.length===2?'two':l.length>2?'many':'';
+  if(f!==stood){stood=f;$('toys').innerHTML=l.map(x=>{const w=sweetOf(x.m||x.n),on=t.use.has(x.id);return`<figure class="${on?'':'off'}"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="rings" fill="none" stroke="#d3176b" stroke-width="7" stroke-linecap="round"><path d="M20 70c-10 20-10 44 0 64"/><path d="M180 70c10 20 10 44 0 64"/><path d="M2 56c-16 30-16 62 0 92"/><path d="M198 56c16 30 16 62 0 92"/></g><g class="body"><g class="tail">${w.t||''}</g>${w.b}</g></svg>${esc(x.m||x.n)}</figure>`}).join('')}
+  document.querySelectorAll('#toys figure').forEach(e=>e.classList.toggle('flop',S.now?.done==='played'&&!e.classList.contains('off')));
+  if(l.length&&!feet)feet=requestAnimationFrame(sway);
+}
+/* The shaking follows the same numbers the toy was sent. No buzz, no shaking. */
+function sway(now){
+  feet=0;if($('toys').hidden){power=0;return}
+  const n=S.now,p=seat(),go=run&&!run.dlg&&p&&run.id===p.id&&n?.y?Date.now()-run.at:-1,s=go>=0&&T[p.id]?.on?shapeFor(p.id,n.y.pat,n.y.lv,n.y.sec,p.max):null,v=s?(s.a[Math.floor(go/s.ms)]||0)/16:0,t=now/1000;
+  /* A little shiver while it counts down, but no buzz lines, so nobody thinks it has started. */
+  const wait=run&&!run.dlg&&p&&run.id===p.id&&go<0&&!CALM.matches?Math.min(1,(3000+go)/3000)*2.2:0,flop=n?.done==='played';
+  power+=(v-power)*.2;if(power<.01)power=0;const w=power;
+  document.querySelectorAll('#toys figure').forEach((e,k)=>{const idle=e.classList.contains('off'),q=idle?0:w,j=CALM.matches?0:q,x=Math.sin(t*34+k)*j*8+(idle?0:Math.sin(t*52+k)*wait),r=Math.sin(t*29+k*2)*j*7,y=CALM.matches||flop?0:Math.sin(t*1.8+k)*3*(1-q);e.classList.toggle('flop',flop&&!idle);
+    e.querySelector('.body').setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)} 100 110) translate(100 110) scale(${(1+q*.12).toFixed(3)}) translate(-100 -110)`);
+    e.querySelector('.tail').setAttribute('transform',CALM.matches?'':`rotate(${(Math.sin(t*(2+q*16)+k)*(1.5+q*6)).toFixed(2)} 100 100)`);
+    e.querySelectorAll('.rings path').forEach((a,i)=>a.setAttribute('opacity',(i<2?Math.min(1,q*4):Math.max(0,Math.min(1,(q-.45)*4))).toFixed(2)))});
+  feet=requestAnimationFrame(sway);
+}
+document.fonts?.addEventListener('loadingdone',()=>{if(!busy)fit($('art').hidden?$('toys'):$('art'))});
+const CALM=matchMedia('(prefers-reduced-motion:reduce)');
+/* ---------- the moving bits ----------
+   Everything plays once, while people read or while the names spin. The game never waits for any of it. */
+const ART=(()=>{const I='stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';return{
+  GARY:`<g class="gary"><path d="M22 182C18 96 46 30 100 30s82 66 78 152c-1 12-155 12-156 0z" fill="#4fc79a" ${I}/><path d="M50 84c8-20 20-31 36-36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".6"/>${[[42,122],[158,118],[36,160],[164,158],[132,52],[66,172],[136,174]].map(([x,y])=>`<path d="M${x-4} ${y}l8 3" stroke="#d6fff0" stroke-width="6" stroke-linecap="round"/>`).join('')}
+    <g class="face"><g class="brow"><path d="M54 74q14-11 30-3M116 71q16-8 30 3" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></g><path d="M50 86h44l-3 17q-3 10-18 10t-19-10zM106 86h44l-4 17q-4 10-19 10t-18-10z" fill="#2a1530"/><path d="M92 90q8-5 16 0" fill="none" stroke="currentColor" stroke-width="7"/><path d="M61 93l9 11M117 93l9 11" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/><path d="M100 122c-8-7-21-7-30 6-4 5-10 5-14 2 6 15 32 17 44 5 12 12 38 10 44-5-4 3-10 3-14-2-9-13-22-13-30-6z" fill="#4a2a1a" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M86 143q14 9 28 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></g><g class="board"><rect x="14" y="154" width="172" height="46" rx="8" fill="#fffaf0" ${I}/><text x="100" y="186" style="font:900 24px Bricolage Grotesque,Arial Black,sans-serif;fill:#d3176b;stroke:none">FOR ELMO</text><circle cx="16" cy="177" r="12" fill="#4fc79a" ${I}/><circle cx="184" cy="177" r="12" fill="#4fc79a" ${I}/></g></g>`,
+  PEN:`<g class="pen"><path d="M120 134l8-34 52-86 26 16-52 86z" fill="#ffd45c" ${I}/><path d="M120 134l8-34 26 16z" fill="currentColor" ${I}/></g>`,
+  WRITE:`<path class="ink" pathLength="100" d="M16 164q14-44 28 0t28 0 28 0 28 0 28 0" fill="none" stroke="#d3176b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g class="pen"><path d="M150 156l8-34 52-86 26 16-52 86z" fill="#ffd45c" ${I}/><path d="M150 156l8-34 26 16z" fill="currentColor" ${I}/><path d="M188 72l26 16" ${I}/></g>`,
+  TRUTH:`<path d="M34 100c40-18 92-18 132 0-34 30-98 30-132 0z" fill="currentColor"/><g class="up"><path d="M22 100c22-34 52-48 78-28 26-20 56-6 78 28-44-14-112-14-156 0z" fill="#ff4d9d" ${I}/><path d="M66 78c6-5 12-7 18-6" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/></g><g class="low"><path d="M22 100c26 58 130 58 156 0-44 16-112 16-156 0z" fill="#ff4d9d" ${I}/></g><g class="psst" fill="none" stroke="#d3176b" stroke-width="7" stroke-linecap="round"><path d="M192 84c6 10 6 22 0 32"/><path d="M208 72c11 18 11 38 0 56"/></g>`,
+  DARE:`<path d="M52 186L108 98" stroke="currentColor" stroke-width="20" stroke-linecap="round"/><path d="M52 186L108 98" stroke="#ffe3a3" stroke-width="8" stroke-linecap="round"/><g class="flame"><path d="M116 112c-34 0-46-26-34-50 6-12 18-18 20-40 26 12 32 30 32 42 6-4 8-10 8-16 18 30 8 64-26 64z" fill="#ff8a3c" ${I}/><path d="M115 106c-16 0-22-12-16-24 4-8 12-12 14-22 14 12 20 46 2 46z" fill="#ffd45c"/></g><circle cx="110" cy="96" r="13" fill="#c4122f" ${I}/>`,
+  SIP:`<path d="M112 60l26-52h30" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 60l26-52h30" fill="none" stroke="#ff8cc3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 46h100l-14 140H64z" fill="#fff"/><path class="juice" d="M55 74h90l-11 108H66z" fill="#d3176b"/><path d="M50 46h100l-14 140H64z" fill="none" ${I}/><path d="M70 88l6 62" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/>`}})();
+let leave='',artKey='',rained=false,cracked=null;
+const again=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+/* A long name gets smaller instead of running into the drawing. */
+function fit(el){
+  const h=$('name');h.style.fontSize='';if(!el||el.hidden||getComputedStyle(el).position!=='absolute')return;
+  const r=document.createRange();r.selectNodeContents(h);const a=r.getBoundingClientRect(),b=el.getBoundingClientRect(),w=b.left-14-a.left;
+  if(a.width>w&&a.bottom>b.top&&w>0)h.style.fontSize=Math.max(26,Math.floor(parseFloat(getComputedStyle(h).fontSize)*w/a.width))+'px'}
+function lively(){
+  const n=S.now,on=S.phase==='play'&&!!n,el=$('art'),pic=on&&!busy&&n.gag?'GARY':on&&!busy&&ART[n.k]?n.k:'',key=pic?[S.round,pic,n.t].join('|'):on?[S.round,n.k,n.at].join('|'):'',fresh=key!==artKey;artKey=key;
+  el.hidden=!pic;document.body.classList.toggle('art',!!pic&&!busy);
+  if(pic&&fresh){const p=seat(),v=pic==='WRITE'&&n.s&&p&&SPOT[n.s];el.innerHTML=v?figure(p.ink,{s:n.s,w:n.w},`<svg class="nib" x="${v[2]-52}" y="${v[3]-58}" width="104" height="104" viewBox="0 0 240 240">${ART.PEN}</svg>`):`<svg viewBox="0 0 200 200">${ART[pic]}</svg>`;el.className=v?'in man':pic==='GARY'?'in gag':'in'}
+  if(on&&!busy&&n.jk===1){n.jk=2;again($('task'),'jk')}
+  /* On a small screen the words matter more than the picture. */
+  if(!busy){fit(pic?el:$('toys'));const tall=()=>document.documentElement.scrollHeight,h=tall();if(pic&&h>innerHeight+1){/* Only hidden if the page has to scroll because of it. */el.hidden=true;document.body.classList.remove('art');fit(null);if(tall()>=h){el.hidden=false;document.body.classList.add('art');fit(el)}}}else $('name').style.fontSize='';
+  /* In a narrow window the drawing sits right under the first line, however long that is. */
+  el.style.top=innerWidth<=900?`${$('kind').offsetTop+$('kind').offsetHeight+6}px`:'';
+  /* Next to the body map there's less room, so a long name shrinks to one line. */
+  if(on&&!busy&&n.k==='SPOT'){const h=$('name'),r=document.createRange();h.style.whiteSpace='nowrap';r.selectNodeContents(h);const w=r.getBoundingClientRect().width,m=h.clientWidth;h.style.whiteSpace='';if(w>m)h.style.fontSize=Math.max(24,Math.floor(parseFloat(getComputedStyle(h).fontSize)*m/w*.98))+'px'}
+  if(on&&!busy&&fresh&&n.k==='PUNISH'){const h=document.documentElement;if(h.scrollHeight<=innerHeight+1){h.style.overflow='hidden';setTimeout(()=>h.style.overflow='',700)}again(document.querySelector('.sign'),'slam');again(document.querySelector('main'),'thud')}else if(!on||n.k!=='PUNISH'){document.querySelector('.sign').classList.remove('slam');document.querySelector('main').classList.remove('thud')}
+  if(S.phase==='end'){if(!rained){rained=true;rain()}}else if(rained){rained=false;document.querySelectorAll('.rain').forEach(x=>x.innerHTML='')}
+}
+/* Big sweets fall down both sides, once, and never over the results. */
+function rain(){
+  if(CALM.matches)return;const c=['#ff8cc3','#ffd45c','#74dcb4','#8cc8ff','#ff8176','#b99aff'];
+  document.querySelectorAll('.rain').forEach(x=>{x.innerHTML=Array.from({length:12},(_,i)=>`<svg viewBox="0 0 200 200" style="${i%2?'right':'left'}:calc(${(Math.random()*2.5-5).toFixed(1)}vw - 10px);width:clamp(64px,${(6+Math.random()*2.5).toFixed(1)}vw,150px);animation-delay:${((i>>1)*.42+Math.random()*.2).toFixed(2)}s;--r:${Math.random()*500-250|0}deg">${(SWEET.other.t+SWEET.other.b).replaceAll('#ff8cc3',c[i%c.length])}</svg>`).join('')});
+  setTimeout(()=>document.querySelectorAll('.rain').forEach(x=>x.innerHTML=''),6000)}
+const hearts=p=>`<span class="hearts" role="img" aria-label="${p.hearts} hearts left">${Array.from({length:HEARTS},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<p.hearts?'full':''}"><path d="M12 20.5C4 14.6 2.5 11 2.5 8.2 2.5 5.300 4.700 3.500 7 3.500c2 0 3.900 1.100 5 3.200 1.100-2.100 3-3.200 5-3.200 2.300 0 4.500 1.800 4.500 4.700 0 2.800-1.500 6.400-9.500 12.300z"/>${cracked?.id===p.id&&cracked.i===i&&Date.now()-cracked.at<1000?`<g class="crack" style="--d:${cracked.at-Date.now()}ms"><path class="bit" d="M12 20.500C4 14.600 2.500 11 2.500 8.200 2.500 5.300 4.700 3.500 7 3.500c2 0 3.900 1.100 5 3.200l-2 4 3 3-2 3z"/><path class="bit" d="M12 20.500l-1-3.800 2-3-3-3 2-4c1.100-2.100 3-3.200 5-3.200 2.300 0 4.500 1.800 4.500 4.700 0 2.800-1.500 6.400-9.500 12.300z"/></g>`:''}</svg>`).join('')}</span>`;
+const step=p=>`<span class="step"><button type="button" data-less="${p.id}" aria-label="${esc(p.n)} has one thing less on">−</button><b>${p.left}</b><button type="button" data-more="${p.id}" aria-label="${esc(p.n)} has one thing more on">+</button></span>`;
+/* The host changes the count when somebody takes something off, or puts it on, outside the game. */
+function dress(e){const b=e.target.closest('[data-less],[data-more]');if(!b)return false;const p=S.P.find(p=>p.id===(b.dataset.less||b.dataset.more)),n=Math.min(9,Math.max(0,p.left+(b.dataset.less?-1:1)));if(n===p.left)return true;p.left=n;if(S.phase==='play')note(`${p.n} ${b.dataset.less?'took something off on their own':'put something on'}. ${wearing(p)}`);return true}
+function drawP(){
+  save();roomUI();$('slow').checked=S.slow;
+  $('list').innerHTML=S.P.map((p,i)=>`<li><b>${esc(p.n)}${here(p)?' <small>(joined)</small>':p.pid?' <small>(offline)</small>':''}</b><span class="step">Clothes ${step(p)}</span><label><input type="checkbox" data-i="${i}" data-f="toy" ${p.toy?'checked':''}>Toy</label>${p.toy?`<button type="button" data-link="${p.id}">${ready(p)?'Toy connected':T[p.id]?.seen?'Toy dropped out':T[p.id]?.pic?'Waiting for scan':'Connect toy'}</button>${T[p.id]?.on?`<button type="button" class="stop" data-halt="${p.id}">Stop</button><button type="button" data-drop="${p.id}">Disconnect</button>`:''}`:''}<label><input type="checkbox" data-i="${i}" data-f="mild" ${p.mild?'checked':''}>Flirty</label><label><input type="checkbox" data-i="${i}" data-f="nostrip" ${p.nostrip?'checked':''}>No stripping</label><label><input type="checkbox" data-i="${i}" data-f="noink" ${p.noink?'checked':''}>No writing</label><label><input type="checkbox" data-i="${i}" data-f="dry" ${p.dry?'checked':''}>Not drinking</label><label><input type="checkbox" data-i="${i}" data-f="away" ${p.away?'checked':''}>Away</label><button type="button" data-rm="${i}" aria-label="Take out ${esc(p.n)}">×</button></li>`).join('');
+}
+function drawS(){
+  save();
+  const col=[...SEAT.filter(k=>k!=='TOY'||S.P.some(p=>p.toy||p.c.TOY)).map(k=>[k,KIND[k],k]),['OUT','Drank<br>instead'],['PUNISH','Punished','PUNISH'],['WIN','Best<br>answer','SAY']],cell=n=>`<td class="${n?'':'z'}">${n}</td>`;
+  $('board').innerHTML=`<thead><tr><th>Player</th>${col.map(([,l,c])=>`<th ${c?`style="--b:var(--${c})"`:''}>${l}</th>`).join('')}<th>Total<br>sips</th><th>Clothes<br>on</th><th>Hearts</th><th>Slipped<br>up?</th></tr></thead><tbody>${[...S.P].sort((a,b)=>done(b)-done(a)||b.sips-a.sips).map(p=>`<tr><td>${esc(p.n)}</td>${col.map(([k])=>cell(p.c[k])).join('')}${cell(p.sips)}<td>${step(p)}</td><td>${p.hearts}</td><td><button data-slip="${p.id}" aria-label="Give ${esc(p.n)} 1 sip">+1 sip</button></td></tr>`).join('')}</tbody>`;
+  const w=S.P.filter(p=>p.ink.length);$('inkH').hidden=!w.length;$('inks').innerHTML=w.map(p=>`<div><h3>${esc(p.n)}</h3><div class="bods">${body(p.ink)}</div></div>`).join('');
+  drawF();$('hist').innerHTML=S.log.slice(0,150).map(l=>`<li><p>${l.at?`${clock(l.at)} `:''}${esc(l.t)}</p></li>`).join('')||'<li><p>Nothing yet.</p></li>';
+}
+function drawC(){
+  $('count').textContent=`${deck().length} Filthy cards and ${FLIRT.filter(c=>!C.off.includes(id(c))).length} Flirty cards in the game. ${C.mine.length} added by you, ${C.off.length} binned. Cards you add are Filthy ones.`;$('cBack').disabled=!C.off.length;$('cCopy').disabled=!C.mine.length;
+  $('mine').innerHTML=C.mine.map((c,i)=>`<li><p><b>${KIND[c.k]}:</b> ${esc(c.x)}</p><button data-del="${i}" aria-label="Delete this card">×</button></li>`).join('');
+}
+
+/* ---------- events ---------- */
+$('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;if(e.isTrusted&&performance.now()-dealt<500)return;if(b.dataset.stop)return stopNow();if(b.dataset.play)return play();if(b.dataset.join)return openT(b.dataset.join);if(b.closest('[inert]'))return;if(b.dataset.help){helped=turn();note(`The host pressed for ${who(b.dataset.help)?.n}.`);return render()}if(b.dataset.a==='heart'||b.dataset.a==='keep'){sure=b.dataset.a==='heart';return render()}if(b.dataset.a==='heart2')b.dataset.a='heart';sure=false;if(b.dataset.sec)return count(+b.dataset.sec);if(b.dataset.rules)return openR();if(b.dataset.toys)return openK();if(b.dataset.open)return openP();if(b.dataset.board)return openS();snap();if(b.dataset.win){S.picks=[b.dataset.win];return render()}if(b.dataset.who){const i=b.dataset.who,a=awake().filter(p=>!p.dry).map(p=>p.id);S.picks=i==='all'?(S.picks.length===a.length?[]:a):S.picks.includes(i)?S.picks.filter(x=>x!==i):[...S.picks,i];return render()}b.dataset.k?act.take(b.dataset.k):act[b.dataset.a]();if(!busy)render()});
+$('bods').addEventListener('click',e=>{const b=e.target.closest('[data-spot]');if(!b||b.disabled||busy||S.now?.k!=='SPOT'||e.target.closest('[inert]')||e.isTrusted&&performance.now()-dealt<500)return;snap();sure=false;act.spot(b.dataset.spot);render()});
+$('pats').addEventListener('click',e=>{const v=e.target.closest('[data-pat]')?.dataset.pat,n=S.now;if(!v||run||busy||!n?.y||n.done||n.y.pat===v||e.target.closest('[inert]'))return;snap();n.y.pat=v;render()});
+$('hotter').addEventListener('click',()=>{if(busy||S.heat>2)return;snap();hotter();render()});
+$('undo').addEventListener('click',()=>{if(!busy&&past.length){sure=false;const now=S.P,g=S.gag;S=JSON.parse(past.pop());if(!g)S.gag=0;for(const p of S.P){const q=now.find(q=>q.id===p.id);if(q)for(const f of KEEP)p[f]=q[f]}tidy();render()}});
+$('swap').addEventListener('click',()=>{if(busy||!S.now)return;snap();rec('swapped by host');S.picks=[];S.now=make(S.now.k);render()});
+$('bin').addEventListener('click',()=>{if(busy||!S.now?.raw)return;snap();sure=false;rec('binned');const k=S.now.k+'|'+S.now.raw;C.mine=C.mine.filter(c=>id(c)!==k);if([...FILE.ok,...FLIRT].some(c=>id(c)===k))C.off.push(k);saveC();S.now=make(S.now.k,S.now.s);render()});
+const openP=()=>{if(busy)return;snap();was=JSON.stringify(S);$('err').textContent='';drawP();$('dlgP').showModal();$('new').focus()};
+$('openP').addEventListener('click',openP);
+$('list').addEventListener('change',e=>{const d=e.target.dataset;if(!d.f)return;const p=S.P[d.i];flip(p,d.f,e.target.checked);if(d.f==='mild')drawP();if(d.f==='toy'){if(!p.toy)drop(p.id);drawP()}if(d.f==='away'&&p.away)halt(p.id,true);if(d.f==='away'&&!p.away)p.turns=Math.max(p.turns,low())});
+$('list').addEventListener('click',e=>{if(dress(e))return drawP();const lk=e.target.closest('[data-link]');if(lk)return openT(lk.dataset.link);const hl=e.target.closest('[data-halt]');if(hl)return halt(hl.dataset.halt,true);const dr=e.target.closest('[data-drop]');if(dr){note(`${who(dr.dataset.drop)?.n}'s toy was disconnected.`);drop(dr.dataset.drop);return toyUI()}const b=e.target.closest('[data-rm]');if(b){const x=S.P[+b.dataset.rm];drop(x?.id);if(x?.pid){toRoom({kick:x.pid});delete J[x.pid]}S.P.splice(+b.dataset.rm,1);drawP()}});
+$('add').addEventListener('submit',e=>{e.preventDefault();$('err').textContent=addNames($('new').value);$('new').value='';drawP();$('new').focus()});
+$('slow').addEventListener('change',()=>{S.slow=$('slow').checked;Object.assign(S,pace(S.slow))});
+const openR=()=>{if(!busy)$('dlgR').showModal()};
+$('openR').addEventListener('click',openR);$('shutR').addEventListener('click',()=>$('dlgR').close());
+/* If the person in the seat has gone, move on straight away. Runs once per visit, however the box is closed. */
+let was='';
+const doneP=()=>{if(!was)return;const same=was===JSON.stringify(S);was='';if(same)past.pop();const p=seat();S.picks=S.picks.filter(i=>awake().some(p=>p.id===i));if(S.phase==='play'&&(awake().length<2||S.seat&&(!p||p.away)))next();else if(S.seat&&!awake().some(b=>b.id===S.boss))S.boss=boss(p);tidy();if(!busy)render()};
+$('shutP').addEventListener('click',()=>{$('dlgP').close();doneP()});$('dlgP').addEventListener('close',doneP);
+const openS=()=>{if(busy)return;drawS();$('dlgS').showModal()};
+$('openS').addEventListener('click',openS);$('ban').addEventListener('click',openS);
+$('board').addEventListener('click',e=>{if(e.target.closest('[data-less],[data-more]')){snap();dress(e);return drawS()}const b=e.target.closest('[data-slip]');if(!b)return;snap();const p=S.P.find(p=>p.id===b.dataset.slip);p.sips++;note(S.ban?`${p.n} said "${S.ban.w}" and took 1 sip.`:`${p.n} took 1 extra sip.`);const y=$('dlgS').scrollTop;drawS();$('dlgS').scrollTop=y});
+$('shutS').addEventListener('click',()=>$('dlgS').close());$('dlgS').addEventListener('close',()=>render());
+$('openC').addEventListener('click',()=>{if(!busy){drawC();$('dlgC').showModal()}});
+$('cAdd').addEventListener('click',()=>{const k=$('cType').value,have=new Set(deck().map(id)),l=[...new Set($('cText').value.split('\n').map(x=>x.trim().slice(0,220)).filter(Boolean))].map(x=>({k,x})),a=l.filter(c=>!have.has(id(c)));C.off=C.off.filter(o=>!a.some(c=>id(c)===o));C.mine=[...a,...C.mine];saveC();$('cText').value='';$('cMsg').textContent=l.length?`Added ${a.length}.${l.length>a.length?` ${l.length-a.length} already in the game.`:''}`:'Type a card first.';drawC()});
+$('cCopy').addEventListener('click',async()=>{const t=C.mine.map(c=>`${c.k} | ${c.x}`).join('\n');try{await navigator.clipboard.writeText(t);$('cMsg').textContent='Copied.'}catch{$('cText').value=t;$('cText').select();$('cMsg').textContent="Couldn't copy by itself. They're in the box above, so copy them from there."}});
+$('cBack').addEventListener('click',()=>{C.off=[];saveC();drawC()});
+$('mine').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){C.mine.splice(+b.dataset.del,1);saveC();drawC()}});
+$('shutC').addEventListener('click',()=>$('dlgC').close());$('dlgC').addEventListener('close',()=>render());
+$('end').addEventListener('click',()=>{if(!busy)$('dlgE').showModal()});$('endNo').addEventListener('click',()=>$('dlgE').close());
+$('endYes').addEventListener('click',()=>{$('dlgE').close();snap();S.phase='end';S.now=null;S.seat=null;note('The game ended.');render();toFolder()});
+/* Wavy checks, drawn once. */
+{const w=(x,y)=>[x+26*Math.sin(y/95)+14*Math.sin(x/140+y/60),y+22*Math.sin(x/120)+12*Math.cos(y/80+x/200)].map(Math.round).join(' '),n=80,seg=(a,b,c,d)=>[0,.25,.5,.75].map(t=>w(a+(c-a)*t,b+(d-b)*t)).join('L');let d='';
+for(let x=-1;x<21;x++)for(let y=-1;y<13;y++)if((x+y)%2===0){const a=x*n,b=y*n,c=a+n,e=b+n;d+='M'+[seg(a,b,c,b),seg(c,b,c,e),seg(c,e,a,e),seg(a,e,a,b)].join('L')+'Z'}
+$('bg').firstChild.setAttribute('d',d);let s='';for(let a=0;a<17;a+=.3)s+=(s?'L':'M')+(100+a*4.4*Math.cos(a)).toFixed(1)+' '+(100+a*4.4*Math.sin(a)).toFixed(1);$('swirl').setAttribute('d',s)}
+/* Day or night. Everyone picks for their own screen, so it's only kept here. */
+{let night=false;try{night=localStorage.getItem('hot-seat-look')==='night'}catch{}
+const wear=()=>{document.body.classList.toggle('night-time',night);$('dn').textContent=night?'Day':'Night'};wear();
+$('dn').addEventListener('click',()=>{night=!night;wear();try{localStorage.setItem('hot-seat-look',night?'night':'day')}catch{}})}
+for(const f of['background.png','background.jpg']){const i=new Image;i.onload=()=>{$('pic').style.backgroundImage=`url(${f})`;$('pic').hidden=false;$('bg').style.display='none';document.body.classList.add('own-pic')};i.src=f}
+/* Older saves had typing rounds. */
+if(S.now&&!KIND[S.now.k]&&!['PICK','SPOT'].includes(S.now.k))S.now=make('SAY');
+/* A saved game can hold a card from when no cards were loaded. Deal a real one. */
+if(S.now&&!['PICK','SPOT'].includes(S.now.k)&&!S.now.raw)S.now=make(S.now.k);
+render();roomUI();
+}
+</script>
+</body>
+</html>
