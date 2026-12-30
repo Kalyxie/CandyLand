@@ -163,12 +163,6 @@ body.night-time #bg,body.night-time[data-k=PUNISH] #bg{opacity:.022}.night-time 
 .candyland #dlgP{width:min(1180px,calc(100vw - 28px));max-width:none}
 /* The recommended sticker */
 [data-pat] i{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:#ffd45c;color:#4a0f2a;font-style:normal;font-size:.74em;font-weight:800;pointer-events:none}
-/* Gumdrop Gary */
-@media(min-width:901px){#art.gag{--aw:clamp(150px,min(20vw,36vh),300px);top:54px}}
-.gary{transform-origin:50% 100%}#art.gag .gary{animation:gary .62s .7s 6 ease-in-out}#art.gag .face{animation:nod .62s .7s 6 ease-in-out}#art.gag .brow{animation:brow .62s .7s 6 ease-in-out}
-@keyframes gary{45%{transform:scale(1.05,.93)}}@keyframes nod{0%,100%{transform:translateY(-7px)}45%{transform:translateY(17px)}}@keyframes brow{0%,100%{transform:translateY(-6px)}45%{transform:translateY(2px)}}
-#task.jk{animation:jk .5s cubic-bezier(.3,1.7,.5,1)}@keyframes jk{0%{transform:scale(1.35) rotate(-3deg);opacity:0}30%{opacity:1}}#task{transform-origin:0 50%}
-@media(prefers-reduced-motion:reduce){#task.jk{animation:none!important}}
 </style>
 </head>
 <body class="candyland">
@@ -747,20 +741,15 @@ const SOFT=['neck','arm'],room4=(p,s,free)=>p.mild&&!SOFT.includes(s)?2:spotCost
 function tidy(){
   const n=S.now,q=seat();if(!n||busy||run||n.done||S.phase!=='play'||n.k==='PICK')return;
   if(q){if((q.nostrip&&(n.k==='STRIP'||n.raw&&off(n.raw)))||(q.noink&&(n.k==='WRITE'||n.k==='SPOT'||/^(write|draw)\b/i.test(n.raw||'')))||(n.raw&&q.mild&&!n.mild)||(n.x&&!n.mild&&S.P.some(p=>p.mild&&p.n===n.x))){S.picks=[];S.now={k:'PICK'}}}
-  else if(n.raw&&!n.mild&&soft()){S.picks=[];S.now={...make(n.k),...(n.gag&&{gag:n.gag}),...(n.jk&&{jk:1})}}
+  else if(n.raw&&!n.mild&&soft()){S.picks=[];S.now=make(n.k)}
 }
-/* The prank. Once a night a whole-call card is a fake one. Gumdrop Gary nods, then it turns into the real card by itself, so nobody has time to do it. */
-const PRANK='Baddies, send tiddies to Elmo.',NOD=4600;let gagT=0;
-const prank=()=>{const n=S.now;if(!n?.gag||S.phase!=='play')return false;const left=n.gag+NOD-Date.now();if(left>0&&left<=NOD){clearTimeout(gagT);gagT=setTimeout(()=>{if(S.now?.gag&&!busy)render()},left+20);return true}delete n.gag;n.jk=1;S.gag=0;return false};
-/* "Jk, " and then the real card, with a small first letter unless it starts with a name or "I". */
-const real=n=>!n.jk?n.t:`Jk, ${/^I\b/.test(n.t)||n.x&&n.t.startsWith(n.x)||C.mine.some(c=>c.x===n.raw)?n.t:n.t[0].toLowerCase()+n.t.slice(1)}`;
 /* Undo brings back the game, never an old answer about what somebody is fine with. */
 const KEEP=['mild','nostrip','noink','max'];
 const flip=(p,f,v)=>{p[f]=v;if(f==='mild'&&v)p.nostrip=p.noink=true};
 
 /* ---------- state ---------- */
 const pace=slow=>slow?{heat:1,wait:LONG[1],seen:1}:{heat:3,wait:0,seen:3};
-const fresh=()=>({phase:'start',P:[],slow:false,round:0,ban:null,seat:null,boss:null,last:null,now:null,all:0,calls:0,gag:3+Math.floor(Math.random()*5),used:{},log:[],anon:[],began:0,nopick:null,from:'',picks:[],typed:false,...pace(false)});
+const fresh=()=>({phase:'start',P:[],slow:false,round:0,ban:null,seat:null,boss:null,last:null,now:null,all:0,used:{},log:[],anon:[],began:0,nopick:null,from:'',picks:[],typed:false,...pace(false)});
 let S=fresh(),past=[],busy=false;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.P)&&Array.isArray(s.log))S={...fresh(),...s,...('slow' in s?{}:pace(false))}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}push()};
@@ -823,7 +812,7 @@ function next(){
   S.how=S.did||'';S.did='';S.round++;if(S.round%5===0)toFolder();if(S.heat<3&&S.wait--<=0){hotter();S.wait--}
   if(S.ban&&--S.ban.left<=0)S.ban=null;
   /* A round for the whole call comes along about every fourth turn, never twice in a row. */
-  if(S.all>=2&&(S.all>=5||Math.random()<.4)){S.all=0;if(S.typed!==false&&!S.ban&&Math.random()<.25)S.now=make('BAN');else{S.now=make(S.typed==='SAY'?'EVERYONE':'SAY');S.typed=S.now.k;if(++S.calls>=S.gag&&S.gag)S.now.gag=Date.now()}return gulp(render)}
+  if(S.all>=2&&(S.all>=5||Math.random()<.4)){S.all=0;if(S.typed!==false&&!S.ban&&Math.random()<.25)S.now=make('BAN');else{S.now=make(S.typed==='SAY'?'EVERYONE':'SAY');S.typed=S.now.k}return gulp(render)}
   S.all++;
   const c=a.filter(p=>p.id!==S.last),m=Math.min(...c.map(p=>p.turns)),p=pick(c.filter(p=>p.turns===m));
   p.turns++;S.boss=boss(p);S.nopick=null;S.seat=S.last=p.id;S.now={k:'PICK'};const sip=leave;gulp(()=>shuffle(a,sip?5:9));
@@ -874,7 +863,7 @@ const act={
   won(){rec('answered');const w=S.P.find(p=>p.id===S.picks[0]),l=awake().filter(p=>p!==w&&!p.dry);if(w)w.c.WIN++;l.forEach(p=>p.sips++);note(`Everyone answered: ${S.now.t} ${w?`${w.n} won.`:''} ${l.length?`${l.map(p=>p.n).join(', ')} took 1 sip.`:''}`.trim());next()},
   ban(){rec('banned');S.ban={w:S.now.raw,left:6};next()},
   pass(){const p=seat();if(p)S.did=`${p.n} passed.`;rec('passed');if(!S.now.t){S.seen=S.heat;if(p)p.last=''}if(p){S.nopick=p.id;note(`${p.n} passed${S.now.t?`: ${S.now.t}`:''}`)}next()},
-  again(){helped='';for(const p of S.P)Object.assign(p,{turns:0,last:'',sips:0,hearts:HEARTS,ink:[],c:none()});note('New game.');Object.assign(S,{phase:'start',round:0,began:0,nopick:null,ban:null,seat:null,boss:null,last:null,now:null,all:0,calls:0,gag:3+Math.floor(Math.random()*5),typed:false,...pace(S.slow)})}
+  again(){helped='';for(const p of S.P)Object.assign(p,{turns:0,last:'',sips:0,hearts:HEARTS,ink:[],c:none()});note('New game.');Object.assign(S,{phase:'start',round:0,began:0,nopick:null,ban:null,seat:null,boss:null,last:null,now:null,all:0,typed:false,...pace(S.slow)})}
 };
 /* Why a choice is closed, or '' if it's open. */
 const why=(p,k)=>k==='STRIP'&&p.nostrip?'Not stripping':k==='WRITE'&&p.noink?'No writing':S.heat<OPEN[k]?'Not yet':S.heat>1&&p.last===k?'You just had this':k==='SIP'&&p.dry?'Not drinking':k==='STRIP'&&!p.left?'Naked already':k==='TOY'&&!p.toy?'No toy':k==='WRITE'&&Object.keys(SPOT).every(s=>room4(p,s)>1)?'No room left':'';
@@ -1068,8 +1057,7 @@ function view(p){
   else if(n.k==='PICK'){o.top=me?"You're in the hot seat":boss?`Pick for ${q?.n}`:`${q?.n}'s turn`;o.sub=boss?`What do they get?${q?.mild?' Flirty cards.':''}`:`${b?.n||'Someone'} is picking.`;
     o.k=boss||me?'GO':'';if(boss){o.opts=SEAT.filter(k=>k!=='TOY'||awake().some(x=>x.toy)).map(k=>[k,KIND[k],why(q,k)]);o.can=['any']}if(me)o.can=['pass']}
   else if(n.k==='SPOT'){const c=chooser(),mine=c===p;o.k='WRITE';o.top=mine?me?'Pick your own spot':`Where on ${q.n}?`:me?`Your turn: write`:`${q.n}'s turn: write`;o.sub=mine?`Tap a spot. A used one costs ${p.dry?p.mild?'a blown kiss':'a moan':'you 1 sip'}.`:`${c?.n||'Someone'} is picking where.`;if(mine)o.spot={ink:q.ink,free:n.free||'',only:q.mild?SOFT:''};o.can=[...(mine?['any']:[]),...(me?['pass']:[])]}
-  else if(!q&&n.gag){o.k=n.k;o.card=PRANK;o.top="Everyone's turn";o.sub="Elmo made this game. Pay up."}
-  else if(!q){o.k=n.k;o.card=real(n);o.top=n.k==='BAN'?'New banned word':n.k==='SAY'?'Everyone answers':"Everyone's turn";o.sub=n.k==='SAY'?'Out loud, one by one.':n.k==='BAN'?'Say it and you sip.':'The host taps who drinks.'}
+  else if(!q){o.k=n.k;o.card=n.t;o.top=n.k==='BAN'?'New banned word':n.k==='SAY'?'Everyone answers':"Everyone's turn";o.sub=n.k==='SAY'?'Out loud, one by one.':n.k==='BAN'?'Say it and you sip.':'The host taps who drinks.'}
   else{const w=y&&!me?`${cap(lvl(y,q))} ${y.pat==='steady'?'and steady':y.pat}, ${y.sec} seconds. `:'';o.k=n.k;if(me)o.card=y?toyText(y,q):n.t;o.top=me?`Your turn: ${KIND[n.k].toLowerCase()}`:`${q.n}'s turn: ${KIND[n.k].toLowerCase()}`;
     o.sub=w+(me?(live?'Too much? Press Stop.':y&&!n.done?(works?'Press Start when you\'re ready.':t?.on===false&&t.err?t.err:'Your toy isn\'t connected. Connect it below, or turn it on by hand.'):y?'Toy off. Press Did it.':n.toll?.startsWith(p.n+',')?n.toll:'Do it, then press a button here.'):n.toll&&boss?n.toll:boss&&y&&!n.done&&!live?'You can change the pattern.':'Look at the shared screen.');
     if(me&&!live)o.can=mayDo(p);
@@ -1204,15 +1192,13 @@ function render(){
     const c=chooser(),me=c===p,bo=own(c);
     put('WRITE',me?'Pick your own spot,':`${c?.n||'Host'}, pick a spot on`,p.n,'',`Tap a spot. A used one costs ${c?.dry?c.mild?'a blown kiss':'a moan':'1 sip'}.`,(bo?`<button class="help" data-help="${c.id}">Stuck? Pick for ${esc(c.n)}</button>`:B('rand','Random','go'))+(own(p)?'':B('pass',`${esc(p.n)} passes`)));
     document.body.classList.add('spot');$('bods').hidden=false;$('bods').inert=bo;$('bods').innerHTML=body(p.ink,true,n.free,p.mild&&SOFT);$('kind').innerHTML=esc($('kind').textContent)+hearts(p);
-  }else if(!p&&prank()){
-    put(n.k,'The whole call','Everyone',PRANK,'Elmo made this game. Pay up.','');
   }else if(n.k==='SAY'&&S.picks.length){
     const w=S.P.find(p=>p.id===S.picks[0]),l=awake().filter(p=>p!==w),d=l.filter(p=>p.dry).map(p=>p.n);
     put('SAY','Best answer',w?w.n:'Nobody',d.length===l.length?`Everyone else ${soft()?'blows a kiss':'moans'}.`:'Everyone else takes 1 sip.',d.length&&d.length<l.length?`Not drinking? ${soft()?'Blow a kiss':'Moan'} instead: ${d.join(', ')}.`:'',B('won','Next','go'));
   }else{
     shown=!!n.y&&ready(p);const y=n.y,mine=own(p);if(mine)sure=false;const tip=[n.k==='STRIP'?(/^Take off your/.test(n.t)?'Not wearing that? Take off anything else.':"You don't have to show us."):n.k==='WRITE'?`${n.toll?`${n.toll} `:''}You don't have to show us.`:n.k==='EVERYONE'?`Host: tap who drinks.${/^everyone/i.test(n.t)?' Anyone can sit out.':''}`:n.y?(shown?(n.done?(n.done==='stopped'?'Stopped.':'Toy off.'):`${S.boss&&!sure?`${picker()} can change the pattern. `:''}${p.n} can make it softer, or say no.`):`${p.n}'s toy isn't connected. ${here(p)?'Open the Lovense app, or turn it on by hand.':'Connect it, or turn it on by hand.'}`):n.k==='SAY'?'Out loud, one by one. Host: tap the best one (not yours). Everyone else sips.':'',n.x?`${n.x} can say no.`:''].filter(Boolean).join(' ');
     const hb=p?`<button data-a="heart" ${p.hearts>0?'':'disabled'}>${p.hearts>0?n.k==='WRITE'?'New spot: 1 heart':'New card: 1 heart':'No hearts left'}</button>`:'',out=p?.dry?B('punish','Take a punishment instead'):B('sip','Take 2 sips instead');
-    put(n.k,n.k==='SAY'?'Everyone answers':p&&n.k!=='PUNISH'&&S.boss?`${picker()} picked ${KIND[n.k].toLowerCase()} for`:KIND[n.k],p?p.n:'Everyone',y?toyText(y,p):real(n),tip,
+    put(n.k,n.k==='SAY'?'Everyone answers':p&&n.k!=='PUNISH'&&S.boss?`${picker()} picked ${KIND[n.k].toLowerCase()} for`:KIND[n.k],p?p.n:'Everyone',y?toyText(y,p):n.t,tip,
       n.k==='SAY'?`<div class="who">${awake().map(p=>`<button data-win="${p.id}">${esc(p.n)}</button>`).join('')}</div>${B('pass','Skip it')}`:n.k==='BAN'?B('ban','Got it','go')+B('pass','Skip it'):n.k==='EVERYONE'?`<div class="who">${awake().map(p=>`<button data-who="${p.id}" aria-pressed="${S.picks.includes(p.id)}" ${p.dry?'disabled':''}>${esc(p.n)}${p.dry?soft()?' blows a kiss':' moans':''}</button>`).join('')}</div>${B('drank',S.picks.length?'Give them the sips':'Nobody drinks, next','go')}<button data-who="all">Everyone</button>`:mine?`<button class="help" data-help="${p.id}">Stuck? Press for ${esc(p.n)}</button>`:sure?B('heart2',`Yes, spend 1 heart`,'go')+B('keep','Keep this card'):(y?(n.done?'':(shown?`<button data-play="1" class="go">Start the toy</button>`:(here(p)||p.id in T&&T[p.id].on?'':`<button data-join="${p.id}" class="go">Connect toy</button>`)+`<button data-sec="${y.sec}">By hand: ${y.sec} seconds</button>`)+(lvl(y,p)==='low'||!shown?'':B('soft','Softer'))):timer(n))+(n.k==='SIP'?B('did','Drank it','go')+B('punish',"Won't drink? Take a punishment")+hb+B('pass','Pass'):(shown&&!n.done?'':B('did','Did it',y&&!n.done?'':'go'))+(n.k==='PUNISH'||n.done?'':out)+(n.done?'':hb)+B('pass','Pass')));
     if(p)$('kind').innerHTML=esc($('kind').textContent)+hearts(p);
     if(sure)$('note').textContent=`${p.n} has ${p.hearts} ${p.hearts===1?'heart':'hearts'} left. ${n.k==='WRITE'?'Pick the spot yourself and get new words?':'Swap this card for a new one?'}`;
@@ -1223,7 +1209,7 @@ function render(){
   document.body.classList.toggle('start',S.phase!=='play');
   $('ban').hidden=!S.ban||S.phase!=='play';if(S.ban)$('ban').textContent=`Don't say "${S.ban.w}". ${S.ban.left} ${S.ban.left===1?'round':'rounds'} left`;
   $('seats').innerHTML=S.P.map(p=>`<span class="${p.id===S.seat?'on':''} ${p.away?'off':''}">${esc(p.n)}</span>`).join('');
-  const card=S.phase==='play'&&n&&!n.gag&&n.k!=='PICK'&&n.k!=='SPOT';$('bin').hidden=!card;$('swap').hidden=!card||!!p;$('bin').disabled=!n?.raw;$('undo').disabled=!past.length;$('end').hidden=S.phase!=='play';$('openS').hidden=S.phase==='start';
+  const card=S.phase==='play'&&n&&n.k!=='PICK'&&n.k!=='SPOT';$('bin').hidden=!card;$('swap').hidden=!card||!!p;$('bin').disabled=!n?.raw;$('undo').disabled=!past.length;$('end').hidden=S.phase!=='play';$('openS').hidden=S.phase==='start';
   if(S.phase==='play'&&S.now?.go>Date.now())counting();
   const f=mark();if(f!==face){face=f;dealt=performance.now()}
   if(!busy)save();else push();liveUI();lively();
@@ -1334,8 +1320,6 @@ const CALM=matchMedia('(prefers-reduced-motion:reduce)');
 /* ---------- the moving bits ----------
    Everything plays once, while people read or while the names spin. The game never waits for any of it. */
 const ART=(()=>{const I='stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';return{
-  GARY:`<g class="gary"><path d="M22 182C18 96 46 30 100 30s82 66 78 152c-1 12-155 12-156 0z" fill="#4fc79a" ${I}/><path d="M50 84c8-20 20-31 36-36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".6"/>${[[42,122],[158,118],[36,160],[164,158],[132,52],[66,172],[136,174]].map(([x,y])=>`<path d="M${x-4} ${y}l8 3" stroke="#d6fff0" stroke-width="6" stroke-linecap="round"/>`).join('')}
-    <g class="face"><g class="brow"><path d="M54 74q14-11 30-3M116 71q16-8 30 3" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></g><path d="M50 86h44l-3 17q-3 10-18 10t-19-10zM106 86h44l-4 17q-4 10-19 10t-18-10z" fill="#2a1530"/><path d="M92 90q8-5 16 0" fill="none" stroke="currentColor" stroke-width="7"/><path d="M61 93l9 11M117 93l9 11" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/><path d="M100 122c-8-7-21-7-30 6-4 5-10 5-14 2 6 15 32 17 44 5 12 12 38 10 44-5-4 3-10 3-14-2-9-13-22-13-30-6z" fill="#4a2a1a" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M86 143q14 9 28 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></g><g class="board"><rect x="14" y="154" width="172" height="46" rx="8" fill="#fffaf0" ${I}/><text x="100" y="186" style="font:900 24px Bricolage Grotesque,Arial Black,sans-serif;fill:#d3176b;stroke:none">FOR ELMO</text><circle cx="16" cy="177" r="12" fill="#4fc79a" ${I}/><circle cx="184" cy="177" r="12" fill="#4fc79a" ${I}/></g></g>`,
   PEN:`<g class="pen"><path d="M120 134l8-34 52-86 26 16-52 86z" fill="#ffd45c" ${I}/><path d="M120 134l8-34 26 16z" fill="currentColor" ${I}/></g>`,
   WRITE:`<path class="ink" pathLength="100" d="M16 164q14-44 28 0t28 0 28 0 28 0 28 0" fill="none" stroke="#d3176b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g class="pen"><path d="M150 156l8-34 52-86 26 16-52 86z" fill="#ffd45c" ${I}/><path d="M150 156l8-34 26 16z" fill="currentColor" ${I}/><path d="M188 72l26 16" ${I}/></g>`,
   TRUTH:`<path d="M34 100c40-18 92-18 132 0-34 30-98 30-132 0z" fill="currentColor"/><g class="up"><path d="M22 100c22-34 52-48 78-28 26-20 56-6 78 28-44-14-112-14-156 0z" fill="#ff4d9d" ${I}/><path d="M66 78c6-5 12-7 18-6" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/></g><g class="low"><path d="M22 100c26 58 130 58 156 0-44 16-112 16-156 0z" fill="#ff4d9d" ${I}/></g><g class="psst" fill="none" stroke="#d3176b" stroke-width="7" stroke-linecap="round"><path d="M192 84c6 10 6 22 0 32"/><path d="M208 72c11 18 11 38 0 56"/></g>`,
@@ -1349,10 +1333,9 @@ function fit(el){
   const r=document.createRange();r.selectNodeContents(h);const a=r.getBoundingClientRect(),b=el.getBoundingClientRect(),w=b.left-14-a.left;
   if(a.width>w&&a.bottom>b.top&&w>0)h.style.fontSize=Math.max(26,Math.floor(parseFloat(getComputedStyle(h).fontSize)*w/a.width))+'px'}
 function lively(){
-  const n=S.now,on=S.phase==='play'&&!!n,el=$('art'),pic=on&&!busy&&n.gag?'GARY':on&&!busy&&ART[n.k]?n.k:'',key=pic?[S.round,pic,n.t].join('|'):on?[S.round,n.k,n.at].join('|'):'',fresh=key!==artKey;artKey=key;
+  const n=S.now,on=S.phase==='play'&&!!n,el=$('art'),pic=on&&!busy&&ART[n.k]?n.k:'',key=pic?[S.round,n.k,n.t].join('|'):on?[S.round,n.k,n.at].join('|'):'',fresh=key!==artKey;artKey=key;
   el.hidden=!pic;document.body.classList.toggle('art',!!pic&&!busy);
-  if(pic&&fresh){const p=seat(),v=pic==='WRITE'&&n.s&&p&&SPOT[n.s];el.innerHTML=v?figure(p.ink,{s:n.s,w:n.w},`<svg class="nib" x="${v[2]-52}" y="${v[3]-58}" width="104" height="104" viewBox="0 0 240 240">${ART.PEN}</svg>`):`<svg viewBox="0 0 200 200">${ART[pic]}</svg>`;el.className=v?'in man':pic==='GARY'?'in gag':'in'}
-  if(on&&!busy&&n.jk===1){n.jk=2;again($('task'),'jk')}
+  if(pic&&fresh){const p=seat(),v=pic==='WRITE'&&n.s&&p&&SPOT[n.s];el.innerHTML=v?figure(p.ink,{s:n.s,w:n.w},`<svg class="nib" x="${v[2]-52}" y="${v[3]-58}" width="104" height="104" viewBox="0 0 240 240">${ART.PEN}</svg>`):`<svg viewBox="0 0 200 200">${ART[pic]}</svg>`;el.className=v?'in man':'in'}
   /* On a small screen the words matter more than the picture. */
   if(!busy){fit(pic?el:$('toys'));const tall=()=>document.documentElement.scrollHeight,h=tall();if(pic&&h>innerHeight+1){/* Only hidden if the page has to scroll because of it. */el.hidden=true;document.body.classList.remove('art');fit(null);if(tall()>=h){el.hidden=false;document.body.classList.add('art');fit(el)}}}else $('name').style.fontSize='';
   /* In a narrow window the drawing sits right under the first line, however long that is. */
@@ -1392,7 +1375,7 @@ $('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 $('bods').addEventListener('click',e=>{const b=e.target.closest('[data-spot]');if(!b||b.disabled||busy||S.now?.k!=='SPOT'||e.target.closest('[inert]')||e.isTrusted&&performance.now()-dealt<500)return;snap();sure=false;act.spot(b.dataset.spot);render()});
 $('pats').addEventListener('click',e=>{const v=e.target.closest('[data-pat]')?.dataset.pat,n=S.now;if(!v||run||busy||!n?.y||n.done||n.y.pat===v||e.target.closest('[inert]'))return;snap();n.y.pat=v;render()});
 $('hotter').addEventListener('click',()=>{if(busy||S.heat>2)return;snap();hotter();render()});
-$('undo').addEventListener('click',()=>{if(!busy&&past.length){sure=false;const now=S.P,g=S.gag;S=JSON.parse(past.pop());if(!g)S.gag=0;for(const p of S.P){const q=now.find(q=>q.id===p.id);if(q)for(const f of KEEP)p[f]=q[f]}tidy();render()}});
+$('undo').addEventListener('click',()=>{if(!busy&&past.length){sure=false;const now=S.P;S=JSON.parse(past.pop());for(const p of S.P){const q=now.find(q=>q.id===p.id);if(q)for(const f of KEEP)p[f]=q[f]}tidy();render()}});
 $('swap').addEventListener('click',()=>{if(busy||!S.now)return;snap();rec('swapped by host');S.picks=[];S.now=make(S.now.k);render()});
 $('bin').addEventListener('click',()=>{if(busy||!S.now?.raw)return;snap();sure=false;rec('binned');const k=S.now.k+'|'+S.now.raw;C.mine=C.mine.filter(c=>id(c)!==k);if([...FILE.ok,...FLIRT].some(c=>id(c)===k))C.off.push(k);saveC();S.now=make(S.now.k,S.now.s);render()});
 const openP=()=>{if(busy)return;snap();was=JSON.stringify(S);$('err').textContent='';drawP();$('dlgP').showModal();$('new').focus()};
