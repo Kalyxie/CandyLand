@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<script>try{if(sessionStorage.getItem("candy-poker-18")!=="yes")location.replace("./"+location.search)}catch{}</script>
+<title>Candy Poker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Shrikhand&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--ink:#2b1018;--room:#e7a5b5;--weave:#f0bcc8;--rail:#6d2234;--rail2:#8c3347;--felt:#1d6a4e;--felt2:#17573f;--line:#8fc3a4;--onfelt:#f7efdc;--paper:#fff8ec;--soft:#80606a;--edge:#d9c3b4;--go:#b3173c;--ongo:#fff;--red:#c0122f;--black:#1f1418;--glow:#ffd45c;--big:"Shrikhand","Cooper Black",Georgia,serif;color-scheme:light}
+.night{--ink:#e6d3d6;--room:#1c1217;--weave:#22161c;--rail:#3a1521;--rail2:#4e2130;--felt:#164536;--felt2:#113a2d;--line:#3f6f5b;--onfelt:#dfd5c1;--paper:#2a1b22;--soft:#ad9299;--edge:#543843;--go:#cf6684;--ongo:#1c1014;--glow:#d9b04a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{font:500 16px/1.35 "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--room) repeating-conic-gradient(from 45deg,var(--weave) 0 25%,transparent 0 50%) 0 0/44px 44px;display:flex;flex-direction:column;min-height:100dvh}
+button,input{font:inherit;color:inherit}
+button{font-weight:800;cursor:pointer;border:2px solid var(--ink);border-radius:8px;background:var(--paper);padding:8px 14px;min-height:42px}
+button:hover:not(:disabled){background:color-mix(in srgb,var(--paper) 86%,var(--go))}button:disabled{opacity:.45;cursor:default}
+button.go,button[aria-pressed=true]{background:var(--go);color:var(--ongo);border-color:var(--go)}button.go:hover:not(:disabled){background:color-mix(in srgb,var(--go) 88%,var(--ink))}
+button.plain{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.i{width:1.15em;height:1.15em;fill:currentColor;vertical-align:-.2em}
+header{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--rail);color:#f7e6dc}
+header b{font:400 25px/1 var(--big);margin-right:auto;white-space:nowrap}header button{background:none;border-color:#c98a98;min-height:36px;padding:4px 12px}header button:hover:not(:disabled){background:var(--rail2)}#tcode{letter-spacing:.12em;font-weight:800}
+#off{background:var(--glow);color:#2b1018;text-align:center;font-weight:800;padding:6px}
+#oops{position:fixed;left:50%;top:60px;transform:translateX(-50%);background:var(--ink);color:var(--room);padding:10px 18px;border-radius:8px;font-weight:800;z-index:9;max-width:92vw}
+
+/* ---------- cards ---------- */
+.card{--w:64px;position:relative;display:block;flex:none;width:var(--w);height:calc(var(--w)*1.42);border-radius:calc(var(--w)*.1);background:#fffaf0;color:#1f1418;box-shadow:0 1px 0 #0005,0 2px 5px #0004;animation:deal .28s ease-out}.night .card{background:#e6dacb}
+.card.r{color:#c0122f}.card b{position:absolute;left:8%;top:4%;font:700 calc(var(--w)*.42)/1 "Times New Roman",Tinos,serif;letter-spacing:-.06em}.card svg{position:absolute;right:9%;bottom:7%;width:54%;height:auto;fill:currentColor}
+.card.back{background:repeating-linear-gradient(-45deg,#d3476c 0 5px,#fff3ea 5px 10px);border:3px solid #fffaf0}.night .card.back{background:repeating-linear-gradient(-45deg,#8d3850 0 5px,#c9b3a8 5px 10px);border-color:#e6dacb}
+@keyframes deal{from{opacity:0;transform:translateY(-18px) rotate(-5deg)}}
+
+/* ---------- coming in ---------- */
+.mid{flex:1;display:grid;place-content:center;justify-items:center;padding:14px}
+.sheet{position:relative;width:min(420px,calc(100vw - 28px));background:var(--paper);border-radius:18px;padding:30px 34px;display:grid;gap:14px;box-shadow:0 2px 0 #0003,0 10px 30px #0003}
+#door .sheet::before,#door .sheet::after{content:"A";position:absolute;left:12px;top:8px;font:700 25px/1 Georgia,serif;color:var(--go)}#door .sheet::after{left:auto;top:auto;right:12px;bottom:8px;transform:rotate(180deg)}
+h1{font:400 clamp(38px,11vw,50px)/1 var(--big);white-space:nowrap;margin:0 -20px;text-align:center;color:var(--go)}h2{font:400 26px/1.1 var(--big)}
+label{display:grid;gap:4px;font-weight:800}label.tick{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+input[type=text]{width:100%;border:2px solid var(--ink);border-radius:8px;background:transparent;padding:9px 12px;min-height:44px}input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--go)}
+#dCode{text-transform:uppercase;letter-spacing:.2em;font-weight:800}
+.seg{display:flex}.seg button{flex:1;border-radius:0;padding:8px 6px}.seg button+button{border-left-width:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}
+fieldset{border:0;padding:0;display:grid;gap:4px;min-width:0}legend{font-weight:800;padding:0;margin-bottom:4px}small,.soft{color:var(--soft);font-size:14px;font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>button{flex:1}
+.list{list-style:none;padding:0;display:grid}.list li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--edge);min-height:44px}#oList b{flex:none;max-width:45%}.list b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.list .soft{margin-left:auto;text-align:right}.list button{min-height:32px;padding:2px 8px}
+#link{overflow-wrap:anywhere}#lHost{display:grid;gap:14px}
+@media(min-width:800px){#lobby .sheet:has(#lHost:not([hidden])){width:820px;grid-template-columns:1fr 1fr;column-gap:40px;align-content:start;grid-template-rows:auto auto auto 1fr auto}#lHost{grid-column:2;grid-row:1/6}#lWait{grid-column:1}}
+
+/* ---------- the table ---------- */
+#game{flex:1;display:flex;flex-direction:column;min-height:0}
+#room{flex:1;position:relative;min-height:0}
+#felt{background:var(--felt);color:var(--onfelt);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+#note{font-weight:800;font-size:18px;min-height:1.35em;text-wrap:balance;padding:0 10px}
+#board{display:flex;gap:7px}#board>span{display:block;width:var(--bw);height:calc(var(--bw)*1.42);border-radius:calc(var(--bw)*.1);border:2px dashed var(--line)}#board>span.has{border:0}#board .card{--w:var(--bw)}
+#up{display:grid;gap:4px;padding:0 14px;max-width:100%}#up b{font:400 clamp(38px,6.4vw,68px)/1.1 var(--big);color:var(--glow);overflow-wrap:anywhere}#up span{font-weight:800;font-size:clamp(20px,2.6vw,27px);line-height:1.2;text-wrap:balance}#up small{color:var(--onfelt);opacity:.85;font-size:15px}#eyes{font-size:14px;opacity:.85;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#eyes:empty{display:none}
+.watch #dock{grid-template-columns:1fr;padding:9px 14px calc(9px + env(safe-area-inset-bottom))}.watch #mine,.watch #me{display:none}.watch #acts p{font-size:15px}
+#felt.spot #note,#felt.spot #board,#felt.spot #pot{display:none}
+#pot{display:flex;gap:16px;min-height:1.4em;font-size:15px}
+.dim{opacity:.45}.lit .card,.card.lit{outline:3px solid var(--glow)}
+.seat{position:relative;background:var(--paper);border:2px solid var(--edge);border-radius:10px;padding:5px 8px 7px;text-align:center;line-height:1.25;overflow:hidden;min-width:0}
+.seat.turn{border-color:var(--glow);box-shadow:0 0 0 3px var(--glow)}.seat.won{border-color:var(--glow)}.seat.fold .in,.seat.gone .in{opacity:.5}
+.seat b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.seat .cs{display:flex;justify-content:center;gap:3px;height:45px;margin-bottom:3px}.seat .card{--w:31px;box-shadow:none;border-radius:4px}.seat .card.back{border-width:2px}.seat .card:not(.back){outline:1px solid var(--edge)}.seat .card b{font-size:15px;overflow:visible}
+.seat p{font-size:14px;display:flex;justify-content:center;gap:9px;font-weight:800}.seat small{display:block;font-size:13px;min-height:1.25em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.seat small.pay{color:var(--go);font-weight:800}
+.chip{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:11px;font-weight:800;vertical-align:2px;margin-left:4px}
+.t{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--glow);transform-origin:left;transform:scaleX(0)}
+#dock{position:relative;background:var(--paper);border-top:4px solid var(--rail);padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr minmax(300px,560px) 1fr;gap:16px;align-items:center}
+#dock .t{top:0;bottom:auto;height:5px}#dock.turn{background:color-mix(in srgb,var(--paper) 88%,var(--glow))}
+#mine{display:flex;gap:12px;align-items:center;justify-self:end}#mine .cs{display:flex;gap:5px}#mine .card{--w:62px}#mine strong{display:block;max-width:150px;line-height:1.2}
+#acts{display:grid;gap:8px;text-align:center}#acts p{font-weight:800;font-size:18px;text-wrap:balance}#acts .row{flex-wrap:nowrap}#acts .row button{padding:7px 6px;min-height:56px;line-height:1.15;min-width:0}
+#dlgIn .row{flex-wrap:wrap}#dlgIn .row button{flex:1 1 40%;min-height:44px}#acts button small{display:block;color:inherit;opacity:.85;font-size:13px}
+#me p{display:flex;gap:3px;align-items:center;flex-wrap:wrap}#me .i{width:22px;height:22px}#me .off{fill:none;stroke:var(--soft);stroke-width:1.4;stroke-dasharray:3 2}
+@media(min-width:800px){
+ #room{margin:10px auto;width:min(1180px,calc(100vw - 24px));max-height:620px}
+ #felt{position:absolute;inset:44px 62px 26px;border-radius:50%/50%;border:16px solid var(--rail);box-shadow:inset 0 0 0 3px var(--rail2),inset 0 0 0 22px var(--felt),inset 0 0 0 24px var(--line),0 6px 18px #0005;--bw:clamp(52px,8.4vh,78px)}
+ .seat{position:absolute;left:var(--x);top:var(--y);width:138px;transform:translate(-50%,-50%);box-shadow:0 2px 6px #0004}
+}
+@media(max-width:799px){
+ header b{font-size:21px}header{padding:6px 10px}
+ #room{display:flex;flex-direction:column}#seats{order:-1;display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:6px;padding:8px}#felt{flex:1;min-height:170px;border-block:6px solid var(--rail);padding:10px 4px;--bw:min(15.5vw,66px)}
+ .seat{padding:4px 4px 6px}
+ #dock{grid-template-columns:auto 1fr;gap:10px 14px;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}#mine{justify-self:start;gap:10px}#mine .card{--w:50px}#mine strong{max-width:112px}#acts{grid-column:1/-1;grid-row:2}#me{justify-self:end}#me .i{width:18px;height:18px}
+}
+@media(max-height:700px) and (max-width:799px){.seat .cs{height:36px}.seat .card{--w:25px}.seat .card b{font-size:12px}#felt{min-height:140px;--bw:min(13vw,54px)}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+
+dialog{margin:auto;border:0;border-radius:14px;background:var(--paper);color:var(--ink);padding:22px 24px;width:min(460px,calc(100vw - 24px));max-height:88dvh;overflow:auto}dialog::backdrop{background:#0008}
+dialog h2{margin-bottom:12px}dialog section{display:grid;gap:9px}dialog ul{padding-left:18px;display:grid;gap:6px}dialog .shut{margin-top:16px;width:100%}
+.hands{display:grid;gap:7px}.hands div{display:flex;align-items:center;gap:12px}.hands span{display:flex;gap:2px}.hands .card{--w:27px;box-shadow:none;outline:1px solid var(--edge);border-radius:3px;animation:none}.hands .card b{font-size:13px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="s-h" viewBox="0 0 24 24"><path d="M12 21C5 15 2 11.5 2 7.8 2 5 4.2 3 6.8 3 9 3 10.9 4.2 12 6.4 13.1 4.2 15 3 17.2 3 19.8 3 22 5 22 7.8 22 11.5 19 15 12 21Z"/></symbol>
+<symbol id="s-s" viewBox="0 0 24 24"><path d="M12 2C7 7 2.5 10 2.5 14.2c0 2.7 2.1 4.4 4.4 4.4 1.7 0 3.2-.8 4.1-2.2-.1 2.6-.8 4.4-2.4 5.6h6.8c-1.6-1.2-2.3-3-2.4-5.6.9 1.4 2.4 2.2 4.1 2.2 2.3 0 4.4-1.7 4.4-4.4C21.5 10 17 7 12 2Z"/></symbol>
+<symbol id="s-d" viewBox="0 0 24 24"><path d="M12 1.5 20 12l-8 10.5L4 12Z"/></symbol>
+<symbol id="s-c" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.7"/><circle cx="6.8" cy="13.6" r="4.7"/><circle cx="17.2" cy="13.6" r="4.7"/><path d="M11 11c0 6.500-1 9.500-2.600 11h7.200C14 20.500 13 17.500 13 11Z"/></symbol>
+<symbol id="shirt" viewBox="0 0 24 24"><path d="M8.500 3 2.500 6l2 5.300L7 10.300V21h10V10.300l2.500 1 2-5.300-6-3c-1 2.600-6 2.600-7 0Z"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.500 3h15L17.300 21H6.700ZM7 5.200l.4 3.300h9.200l.4-3.300Z"/></symbol>
+</svg>
+<header><b>Candy Poker</b><span id="tcode"></span><button id="bHands">Hands</button><button id="bMenu">Menu</button></header>
+<div id="off" hidden>Connection lost. Getting you back in...</div><div id="oops" role="alert" hidden></div>
+
+<main id="door" class="mid" hidden><div class="sheet">
+ <h1>Candy Poker</h1>
+ <p style="text-align:center">Texas hold'em without chips. You bet your clothes and raise with shots.</p>
+ <button id="dBack" hidden></button>
+ <label>Your name<input type="text" id="dName" maxlength="16" autocomplete="off"></label>
+ <fieldset><legend>Are you playing?</legend><div class="seg" id="dPlay"><button data-v="">Yes, deal me in</button><button data-v="1">Just watching</button></div></fieldset>
+ <fieldset id="dDrinks"><legend>What are you drinking?</legend><div class="seg" id="dDrink"><button data-v="shots" aria-pressed="true">Shots</button><button data-v="sips" aria-pressed="false">Sips</button><button data-v="none" aria-pressed="false">No alcohol</button></div></fieldset>
+ <label class="tick"><input type="checkbox" id="dOld"><span>I'm 18 or older. I only take off and drink what I want to, and I can stop whenever I like.</span></label>
+ <label>Table code<input type="text" id="dCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+ <div class="row"><button class="go" id="dJoin">Sit down</button><button id="dOpen">Open a new table</button></div>
+</div></main>
+
+<main id="lobby" class="mid" hidden><div class="sheet">
+ <h2 id="lHead"></h2><p id="link"></p><button id="lCopy">Copy the link</button>
+ <ul class="list" id="lList"></ul>
+ <div id="lHost">
+  <fieldset><legend>Everyone starts with</legend><div class="seg" data-set="start"><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button></div><small>Things on top of your underwear. Each sock and each piece of jewellery counts, so everyone can get to the same number.</small></fieldset>
+  <fieldset><legend>Most shots per person tonight</legend><div class="seg" data-set="most"><button data-v="2">2</button><button data-v="3">3</button><button data-v="5">5</button></div><small>After that, each shot becomes a sip of something soft.</small></fieldset>
+  <fieldset><legend>The game ends when</legend><div class="seg" data-set="end"><button data-v="last">One person is left</button><button data-v="first">Someone is naked</button></div></fieldset>
+  <fieldset><legend>Losers strip</legend><div class="seg" data-set="cam"><button data-v="one">One by one</button><button data-v="all">All at once</button></div><small>One by one puts each name big on every screen, so the call knows who to watch.</small></fieldset>
+  <div class="row"><button class="go" id="lStart">Deal the cards</button><button id="lBot">Add a test player</button></div>
+ </div>
+ <p id="lWait" class="soft"></p>
+</div></main>
+
+<main id="game" hidden>
+ <div id="room"><div id="felt"><div id="note" aria-live="polite"></div><div id="board"><span></span><span></span><span></span><span></span><span></span></div><div id="pot"></div><div id="up" aria-live="assertive" hidden></div><div id="eyes"></div></div><div id="seats"></div></div>
+ <div id="dock"><i class="t"></i><div id="mine"></div><div id="acts"></div><div id="me"></div></div>
+</main>
+
+<main id="over" class="mid" hidden><div class="sheet"><h2 id="oHead"></h2><ul class="list" id="oList"></ul><button class="go" id="oAgain">Play again</button><p id="oWait" class="soft"></p></div></main>
+
+<dialog id="dlg"><div id="dlgIn"></div><button class="shut" id="dlgX">Close</button></dialog>
+
+<script>
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const put = (el, html) => { if (el._h !== html) { el._h = html; el.innerHTML = html; } };
+const icon = (n, c = '') => `<svg class="i ${c}" aria-hidden="true"><use href="#${n}"/></svg>`;
+const SUIT = { s: 'spades', h: 'hearts', d: 'diamonds', c: 'clubs' }, FACE = { T: '10', J: 'Jack', Q: 'Queen', K: 'King', A: 'Ace' };
+const card = (c, k = '') => `<span class="card ${'hd'.includes(c[1]) ? 'r' : ''} ${k}" role="img" aria-label="${FACE[c[0]] || c[0]} of ${SUIT[c[1]]}"><b>${c[0] === 'T' ? '10' : c[0]}</b><svg viewBox="0 0 24 24"><use href="#s-${c[1]}"/></svg></span>`, back = '<span class="card back"></span>';
+const store = (s, k, v) => { try { if (v === undefined) return JSON.parse(s.getItem(k)); v === null ? s.removeItem(k) : s.setItem(k, JSON.stringify(v)); } catch { return null; } };
+const names = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+
+/* ---------- connection ---------- */
+/* Empty: the game runs on this PC. Online it's the address of the helper that deals the cards. */
+const HELPER = 'https://poker.candyhotseat.workers.dev';
+const query = new URLSearchParams(location.search);
+/* The watch screen keeps its own place, so one browser can hold a seat and a watch screen side by side. */
+let watching = query.has('watch'); const slot = () => watching ? 'watch' : 'seat';
+let ws, v = null, lan = '', tries = 0, seat = store(sessionStorage, slot()), hello = null, drink = 'shots', oops;
+const newKey = () => { const a = 'abcdefghijklmnopqrstuvwxyz0123456789'; return [...crypto.getRandomValues(new Uint8Array(24))].map(b => a[b % 36]).join(''); };
+const say = o => { if (ws?.readyState === 1) ws.send(JSON.stringify(o)); };
+const warn = t => { if (!t) return; $('oops').textContent = t; $('oops').hidden = false; clearTimeout(oops); oops = setTimeout(() => $('oops').hidden = true, 4000); };
+function connect(first) {
+  hello = first; const w = ws = new WebSocket((HELPER || location.origin).replace(/^http/, 'ws') + '/ws' + (HELPER ? first.open ? '?open=1' : '?t=' + encodeURIComponent(first.code) : ''));
+  w.onopen = () => w.send(JSON.stringify(first));
+  w.onmessage = e => {
+    if (w !== ws) return; heardAt = Date.now(); const m = JSON.parse(e.data); if (m.pong) return;
+    if (m.error !== undefined) { warn(m.error); if (m.gone) { if (first.back || first.watch) warn("That seat isn't there any more."); lose(true); } else if (!v) { ws = null; w.close(); } return; }
+    if (m.moved) { ws = null; v = null; seat = null; store(sessionStorage, slot(), null); draw(); return warn('You opened your seat somewhere else.'); }
+    if (m.bye) return lose(); if (m.out) { lose(true); return warn('The host removed you from the table.'); }
+    if (m.lan !== undefined) { lan = m.lan; return; }
+    const was = v; v = m; tries = 0; $('off').hidden = true;
+    if (!seat || seat.code !== v.code) { const me = v.players.find(p => p.id === v.me); seat = { code: v.code, key: first.key, name: me?.name || first.name, at: Date.now() }; store(sessionStorage, slot(), seat); if (!watching) store(localStorage, 'pokerSeat', seat); history.replaceState(null, '', '?t=' + v.code + (watching ? '&watch=1' : '')); }
+    draw(was);
+  };
+  w.onclose = () => { if (w !== ws) return; ws = null; if (!seat) { if (!v) warn(HELPER ? "Can't reach the game. Check your internet and try again." : "Can't reach the game. Is it still running?"); return; } $('off').hidden = false; setTimeout(() => seat && !ws && connect(again()), Math.min(5000, 400 * 2 ** tries++)); };
+}
+/* A phone that slept or changed networks can hold a dead line without noticing. No answer in 6 seconds: connect again. */
+let heardAt = 0;
+function check() { const w = ws, t = Date.now(); if (w?.readyState !== 1) return; w.send('{"do":"ping"}'); setTimeout(() => { if (w === ws && heardAt < t) { w.onclose(); w.close(); } }, 6000); }
+setInterval(check, 25e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+const again = () => ({ key: seat.key, code: seat.code, ...(watching ? { watch: true, name: seat.name } : { back: true }) });
+/* Leaving keeps the seat, so you can come back. A table that's gone doesn't. */
+function lose(forget) { const w = ws; ws = null; w?.close(); v = null; seat = null; store(sessionStorage, slot(), null); if (forget && !watching) store(localStorage, 'pokerSeat', null); $('off').hidden = true; draw(); }
+
+/* ---------- coming in ---------- */
+$('dDrink').onclick = e => { const b = e.target.closest('button'); if (!b) return; drink = b.dataset.v; for (const x of $('dDrink').children) x.setAttribute('aria-pressed', x === b); };
+function mode(w) { watching = w; for (const b of $('dPlay').children) b.setAttribute('aria-pressed', !!b.dataset.v === w); $('dDrinks').hidden = w; $('dJoin').textContent = w ? 'Watch' : 'Sit down'; }
+$('dPlay').onclick = e => { const b = e.target.closest('button'); if (b) mode(!!b.dataset.v); };
+function enter(open) {
+  const name = $('dName').value.trim(), code = $('dCode').value.trim().toUpperCase();
+  if (!name) return warn('Type your name first.'); if (!$('dOld').checked) return warn('Tick the box about being 18 first.'); if (!open && code.length !== 4) return warn('Type the 4-letter table code.');
+  connect({ key: newKey(), name, ...(watching ? { watch: true } : { drink }), ...(open ? { open: true } : { code }) });
+}
+$('dOpen').onclick = () => enter(true); $('dJoin').onclick = () => enter(false); $('dCode').onkeydown = e => { if (e.key === 'Enter') enter(false); };
+$('dBack').onclick = () => { mode(false); const l = store(localStorage, 'pokerSeat'); if (l) connect({ key: l.key, code: l.code, back: true }); };
+
+/* ---------- lobby ---------- */
+const link = () => (HELPER ? new URL('.', location.href).href : (lan || location.origin) + '/') + '?t=' + v.code;
+$('lCopy').onclick = async () => { try { await navigator.clipboard.writeText(link()); } catch { const r = document.createRange(); r.selectNodeContents($('link')); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); } $('lCopy').textContent = 'Copied'; setTimeout(() => $('lCopy').textContent = 'Copy the link', 1500); };
+$('lHost').onclick = e => { const b = e.target.closest('[data-set] button'); if (b) { const k = b.parentNode.dataset.set; say({ do: 'setup', [k]: k === 'end' || k === 'cam' ? b.dataset.v : +b.dataset.v }); } };
+$('lStart').onclick = () => say({ do: 'start' }); $('lBot').onclick = () => say({ do: 'bot' }); $('lList').onclick = e => { const b = e.target.closest('[data-kick]'); if (b) say({ do: 'kick', id: b.dataset.kick }); };
+$('oAgain').onclick = () => say({ do: 'again' });
+
+const DRINKS = { shots: 'shots', sips: 'sips', none: 'no alcohol' };
+const watchList = host => v.watchers.map(w => `<li><b>${esc(w.name)}</b>${w.id === v.host ? '<small>host</small>' : ''}<span class="soft">watching</span>${host && w.id !== v.me ? `<button data-kick="${w.id}" aria-label="Remove ${esc(w.name)}">Remove</button>` : ''}</li>`).join('');
+function lobby() {
+  const host = v.host === v.me, h = [...v.players, ...v.watchers].find(p => p.id === v.host);
+  put($('lHead'), `Table ${v.code}`); put($('link'), esc(link()));
+  put($('lList'), v.players.map(p => `<li><b>${esc(p.name)}</b>${p.id === v.host ? '<small>host</small>' : ''}<span class="soft">${p.bot ? 'test player' : p.on ? DRINKS[p.drink] : 'lost connection'}</span>${host && p.id !== v.me ? `<button data-kick="${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button>` : ''}</li>`).join('') + watchList(host));
+  $('lHost').hidden = !host; for (const g of document.querySelectorAll('[data-set]')) for (const b of g.children) b.setAttribute('aria-pressed', String(v.set[g.dataset.set]) === b.dataset.v);
+  $('lStart').disabled = v.players.length < 2; $('lBot').disabled = v.players.length >= 8;
+  put($('lWait'), host ? (v.players.length < 2 ? 'You need at least 2 people playing. 4 to 8 is best.' : '') : `Start with ${v.set.start} things on top of your underwear. Most shots per person: ${v.set.most}. ${v.set.end === 'last' ? 'The last one with something on wins.' : 'It ends as soon as someone is naked.'} ${v.set.cam === 'one' ? 'Losers strip one by one.' : 'Losers strip all at once.'} Waiting for ${esc(h?.name || 'the host')} to deal.`);
+}
+
+/* ---------- the table ---------- */
+const drinkText = (p, x) => { if (!x.n) return ''; const soft = x.n - x.hard; if (p.drink === 'sips') return pl(x.n, 'sip'); if (p.drink === 'none') return pl(x.n, 'soft sip'); return [x.hard && pl(x.hard, 'shot'), soft && pl(soft, 'soft sip')].filter(Boolean).join(' and '); };
+const spots = n => Array.from({ length: n }, (_, i) => { const a = (n === 1 ? 90 : 200 - i * 220 / (n - 1)) * Math.PI / 180; return [50 + 44 * Math.cos(a), 50 - 37 * Math.sin(a)]; });
+/* Watching: everyone sits around the whole table. */
+const ring = n => Array.from({ length: n }, (_, i) => { const a = (270 - (i + .5) * 360 / n) * Math.PI / 180; return [50 + 44 * Math.cos(a), 50 - 38 * Math.sin(a)]; });
+let clock = '';
+function run(el, key) { if (el._k === key) return; el._k = key; el._a?.cancel(); el._a = null; if (key) el._a = el.animate({ transform: [`scaleX(${Math.min(1, v.left / v.full)})`, 'scaleX(0)'] }, { duration: v.left, fill: 'forwards' }); }
+function table() {
+  const me = v.players.find(p => p.id === v.me), at = v.players.indexOf(me), rest = me ? [...v.players.slice(at + 1), ...v.players.slice(0, at)] : v.players, pay = v.phase === 'pay', where = me ? spots(rest.length) : ring(rest.length);
+  $('game').classList.toggle('watch', !me); const eyes = v.watchers.filter(w => w.id !== v.me).map(w => w.name); put($('eyes'), eyes.length ? 'Watching: ' + esc(names(eyes.length > 4 ? [...eyes.slice(0, 3), eyes.length - 3 + ' more'] : eyes)) : '');
+  clock = `${v.hands}-${v.phase}-${v.turn}-${v.board.length}-${v.level}`;
+  /* the others */
+  const box = $('seats'); box.style.setProperty('--cols', rest.length < 4 ? Math.max(2, rest.length) : 4);
+  for (const s of [...box.children]) if (!rest.some(p => p.id === s.dataset.id)) s.remove();
+  rest.forEach((p, i) => {
+    let s = [...box.children].find(x => x.dataset.id === p.id); if (!s) { s = document.createElement('div'); s.dataset.id = p.id; s.innerHTML = '<div class="in"></div><i class="t"></i>'; } if (box.children[i] !== s) box.insertBefore(s, box.children[i] || null);
+    s.style.setProperty('--x', where[i][0] + '%'); s.style.setProperty('--y', where[i][1] + '%'); const won = v.win?.ids.includes(p.id);
+    s.className = `seat ${v.turn === p.id || v.up === p.id ? 'turn' : ''} ${won ? 'won' : ''} ${p.folded ? 'fold' : ''} ${p.out || p.sit || !p.on ? 'gone' : ''}`;
+    const line = p.pay ? `<small class="pay">${p.pay.no ? (p.out ? 'Out' : 'Sitting out') : p.pay.done ? 'Done' : p.pay.all ? 'All off' : '1 off' + (n => n ? ` + ${icon('glass')} ${n}` : '')(p.drink === 'sips' ? p.pay.n : p.pay.hard)}</small>` : `<small>${esc(p.out ? 'Out' : !p.on ? 'Lost connection' : p.sit ? 'Sitting out' : won ? 'Wins' : p.holds || (v.turn === p.id ? 'Thinking' : p.last))}</small>`;
+    put(s.firstChild, `<div class="cs">${p.cards ? p.cards.map(c => card(c, v.win?.five.includes(c) && won ? 'lit' : '')).join('') : p.dealt && !p.folded ? back + back : ''}</div><b>${esc(p.name)}${p.dealer ? '<i class="chip" title="Dealer" style="font-style:normal">D</i>' : ''}</b><p>${p.out ? (p.no ? 'Out' : 'Naked') : p.clothes || p.put ? `<span title="Things left on">${icon('shirt')} ${p.clothes}</span>` : 'Underwear'}${p.put && !p.out ? `<span title="Shots in this hand">${icon('glass')} ${p.put}</span>` : ''}</p>${line}`);
+    run(s.lastChild, v.turn === p.id ? clock : v.up === p.id ? `${v.hands}-up-${p.id}` : '');
+  });
+  /* the middle */
+  put($('note'), esc(v.phase === 'wait' ? 'Waiting for someone to come back' + (v.left ? `. After a minute ${v.players.find(p => !p.out && !p.sit)?.name} wins` : '') : v.note) + (v.win?.name ? `<br>${esc(v.win.name)}` : ''));
+  [...$('board').children].forEach((s, i) => { const c = v.board[i]; put(s, c ? card(c) : ''); s.className = c ? `has ${v.win?.five.length ? v.win.five.includes(c) ? 'lit' : 'dim' : ''}` : ''; });
+  put($('pot'), v.pieces ? `<span>${icon('shirt')} ${pl(v.pieces, 'thing')} at stake</span>${v.level ? `<span>${icon('glass')} ${pl(v.level, 'shot')} each</span>` : ''}` : '');
+  /* whose moment it is */
+  const up = v.up && v.players.find(p => p.id === v.up), line = (v.queue || []).map(id => v.players.find(p => p.id === id)).filter(Boolean);
+  $('felt').classList.toggle('spot', !!up); $('up').hidden = !up;
+  if (up) put($('up'), `<b>${esc(up.name)}</b><span>${up.pay.all ? 'Everything off' : '1 thing off'}${up.pay.n ? ', ' + drinkText(up, up.pay) : ''}</span><small>${line.length ? 'Then ' + esc(names(line.map(p => p.name))) : 'Last one'}</small>`);
+  /* you */
+  if (!me) { put($('acts'), "<p>Watch screen: nobody's secret cards show here, so it's safe to share.</p>"); $('dock').classList.remove('turn'); run($('dock').firstChild, ''); return; }
+  put($('mine'), v.my ? `<div class="cs ${me.folded ? 'dim' : ''}">${v.my.cards.map(c => card(c, v.board.length && v.my.five.includes(c) && !me.folded ? 'lit' : '')).join('')}</div><div><small>${me.folded ? 'You folded' : 'You have'}</small><strong>${esc(v.my.name)}</strong></div>` : '');
+  put($('me'), `<b>${esc(me.name)}${me.dealer ? '<i class="chip" title="Dealer" style="font-style:normal">D</i>' : ''}</b><p>${me.out ? (me.no ? 'Out' : 'Naked') : me.clothes ? Array.from({ length: v.set.start }, (_, i) => icon('shirt', i < me.clothes ? '' : 'off')).join('') : 'Underwear only'}</p><small>${me.drink === 'shots' ? `${me.shots} of ${pl(v.set.most, 'shot')} tonight` : `${pl(me.shots + me.soft, me.drink === 'sips' ? 'sip' : 'soft sip')} tonight`}</small>`);
+  const c = v.can, bet = me.clothes ? '1 thing' : 'everything'; let h = '';
+  if (me.out && !me.pay) h = `<p>${v.phase === 'wait' ? 'Waiting for the others.' : "You're out of this game. Stay and watch."}</p>`;
+  else if (v.queue && me.pay && !me.pay.done && v.up !== v.me) { const i = line.indexOf(me), first = i ? line[i - 1] : up; h = `<p>${first ? `You're up after ${esc(first.name)}` : "You're up first"}: ${me.pay.all ? 'everything off' : '1 thing off'}${me.pay.n ? ' and ' + drinkText(me, me.pay) : ''}.</p><div class="row"><button data-do="no">I'd rather not<small>Skips you. Sit out, no questions asked</small></button></div>`; }
+  else if (me.pay && !me.pay.done) h = `<p>${v.up ? "You're up! " : ''}${me.pay.all ? 'You lost it all. Everything off, you have a minute.' : 'Take 1 thing off' + (me.pay.n ? '' : '.')}${me.pay.n ? (me.pay.all ? ' Then drink ' : ' and drink ') + drinkText(me, me.pay) + '.' : ''}</p><div class="row"><button class="go" data-do="paid">Done</button><button data-do="no">I'd rather not<small>Sit out, no questions asked</small></button></div>`;
+  else if (me.sit) h = `<p>You're sitting out.</p><div class="row"><button class="go" data-do="back">I'm back${me.owes ? `<small>First 1 thing off${me.owes.n ? ' and ' + drinkText(me, me.owes) : ''}</small>` : ''}</button></div>`;
+  else if (pay) { const w = v.win.ids.includes(v.me), slow = v.players.filter(p => p.pay && !p.pay.done).map(p => esc(p.name)); h = `<p>${w ? (v.win.ids.length > 1 ? 'You split it. Keep your clothes on.' : v.win.dress ? 'You won. Put 1 thing back on.' : 'You won, and you still have everything on.') : me.pay ? 'Thank you.' : ''}</p><small>${up ? 'Eyes on ' + esc(up.name) : slow.length && !v.queue ? 'Waiting for ' + names(slow) : slow.length ? '' : 'Next hand is coming'}</small>`; }
+  else if (c) h = `<div class="row">${c.fold ? `<button data-do="fold">Fold<small>${c.keeps ? 'Costs nothing' : (me.clothes ? '1 thing off' : 'Everything off') + (c.put ? ', ' + pl(c.put, 'shot') : '')}</small></button>` : ''}<button class="go" data-do="stay">${c.check ? 'Check' : 'Call'}<small>${c.check ? 'Stay in, no raise' : 'Bet ' + [c.joins && bet, c.owe && pl(c.owe, c.joins ? 'shot' : 'more shot')].filter(Boolean).join(' and ')}</small></button>${c.raise.map(n => `<button data-do="raise" data-n="${n}">Raise ${n}<small>${n === 1 ? '1 shot' : n + ' shots'}${c.owe ? ' on top' : ''}</small></button>`).join('')}</div>`;
+  else if (v.phase === 'hand') { const p = v.players.find(p => p.id === v.turn); h = `<p>${v.my ? '' : `You're in from the next hand, with ${me.clothes ? pl(me.clothes, 'thing') : 'nothing'} on over your underwear. `}${p ? esc(p.name) + "'s turn" : ''}</p>`; }
+  put($('acts'), h); $('dock').classList.toggle('turn', !!c || v.up === v.me); run($('dock').firstChild, c ? clock : v.queue ? (v.up === v.me ? `${v.hands}-up` : '') : me.pay && !me.pay.done ? `${v.hands}-pay` : '');
+}
+$('acts').onclick = e => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do; if (d === 'no') say({ do: 'refuse' }); else if (d === 'back') say({ do: 'sit', yes: false }); else say({ do: d, n: +b.dataset.n || 0 }); };
+
+function over() {
+  const all = v.rank.map(id => v.players.find(p => p.id === id)), host = v.host === v.me;
+  put($('oHead'), `${esc(all[0]?.name || '')} wins`);
+  put($('oList'), all.map(p => `<li><b>${esc(p.name)}</b><span class="soft">${p.out ? (p.no ? 'stopped' : 'naked') : (p.sit ? 'sat out, ' : '') + (p.clothes ? p.clothes + ' left on' : 'underwear')}, ${pl(p.won, 'win')}, ${p.drink === 'shots' ? pl(p.shots, 'shot') : pl(p.shots + p.soft, p.drink === 'sips' ? 'sip' : 'soft sip')}</span></li>`).join(''));
+  $('oAgain').hidden = !host; put($('oWait'), host ? 'Everyone starts dressed again. Shots from tonight stay counted.' : 'Waiting for the host to start again.');
+}
+
+function draw(was) {
+  document.querySelector('header b').style.visibility = v ? '' : 'hidden';
+  const on = !v ? 'door' : v.phase === 'lobby' ? 'lobby' : v.phase === 'over' ? 'over' : 'game'; for (const id of ['door', 'lobby', 'game', 'over']) $(id).hidden = id !== on;
+  $('tcode').textContent = on === 'game' && !v.watching ? v.code : '';
+  if (on === 'door') { mode(watching); const l = store(localStorage, 'pokerSeat'), ok = l && Date.now() - l.at < 12 * 3600e3; $('dBack').hidden = !ok || watching; if (ok) $('dBack').textContent = `Back to table ${l.code} as ${l.name}`; } else ({ lobby, game: table, over })[on]();
+  const mine = !!v?.can, due = v?.phase === 'pay' && v.players.some(p => p.id === v.me && p.pay && !p.pay.done);
+  const now = v?.up && v.up === v.me; document.title = now ? "You're up! Candy Poker" : mine ? 'Your turn! Candy Poker' : due ? 'You lost. Candy Poker' : 'Candy Poker';
+  if ((mine && !was?.can) || (now && was?.up !== v.me)) navigator.vibrate?.(150);
+}
+
+/* ---------- help and menu ---------- */
+const HANDS = [['As Ks Qs Js Ts', 'Royal flush'], ['9h 8h 7h 6h 5h', 'Straight flush'], ['Qs Qh Qd Qc 4d', 'Four of a kind'], ['Kh Kd Ks 6c 6h', 'Full house'], ['Ad Jd 8d 5d 2d', 'Flush: same suit'], ['9c 8d 7s 6h 5c', 'Straight: five in a row'], ['7s 7h 7d Kc 3s', 'Three of a kind'], ['Js Jd 4c 4h As', 'Two pair'], ['Th Tc 9s 5d 2h', 'Pair'], ['Ac Jh 8s 6d 3c', 'High card']];
+const open = h => { $('dlgIn').innerHTML = h; if (!$('dlg').open) $('dlg').showModal(); };
+$('bHands').onclick = () => open(`<h2>Best hand first</h2><div class="hands">${HANDS.map(([c, n]) => `<div><span>${c.split(' ').map(x => card(x)).join('')}</span>${n}</div>`).join('')}</div>`);
+$('bMenu').onclick = () => { const me = v?.players.find(p => p.id === v.me), play = v && !['lobby', 'over'].includes(v.phase), host = v && v.host === v.me;
+  open(`<h2>How it works</h2><section><ul>
+<li>Everyone gets 2 secret cards. 5 more come on the table for everybody. The best 5 out of those 7 win.</li>
+<li>Playing a hand costs 1 thing you're wearing. Two people a hand have to play, and that moves around the table. The others can fold for free before they're in.</li>
+<li>You raise with shots. To stay in, the others have to match you. One hand never goes over 4 shots.</li>
+<li>If you lose, you lose what you put in: 1 thing off, plus your shots. Folding later costs the same, but saves you from more shots.</li>
+<li>The losers go one by one: your name shows big, you do it on cam, and you press Done. The host can turn that off.</li>
+<li>Win and you put 1 thing back on. A tie costs the winners nothing.</li>
+<li>With only underwear left you can still play. Lose once more and everything goes off, and you're out.</li>
+<li>You can always sit out or leave. Nobody has to say why.</li>
+<li>Don't share your own game on the call: it shows your cards. Share the watch screen, as a window of its own.</li></ul>
+${v && v.phase !== 'lobby' && (host || v.watchers.length) ? `<h2 style="margin:6px 0 0">At the table</h2><ul class="list" style="padding:0;gap:0">${v.players.map(p => `<li><b>${esc(p.name)}</b>${p.id === v.host ? '<small>host</small>' : ''}<span class="soft"></span>${host && p.id !== v.me ? `<button data-kick="${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button>` : ''}</li>`).join('')}${watchList(host)}</ul>` : ''}
+<div class="row"><button data-m="night">${document.body.classList.contains('night') ? 'Day' : 'Night'} colours</button>${play && me && !me.out ? `<button data-m="sit">${me.sit ? "I'm back" : 'Sit out'}</button>` : ''}${v && !v.watching ? '<button data-m="screen">Open the watch screen</button>' : ''}${v ? '<button data-m="leave">Leave the table</button>' : ''}</div></section>`); };
+$('dlgIn').onclick = e => { const k = e.target.closest('[data-kick]'); if (k) { say({ do: 'kick', id: k.dataset.kick }); return $('dlg').close(); } const m = e.target.closest('[data-m]')?.dataset.m; if (!m) return; if (m === 'night') { const n = document.body.classList.toggle('night'); store(localStorage, 'pokerNight', n); } if (m === 'sit') say({ do: 'sit', yes: !v.players.find(p => p.id === v.me).sit }); if (m === 'screen' && !window.open(location.pathname + '?t=' + v.code + '&watch=1', 'candywatch', 'popup,width=1100,height=720')) warn('Your browser blocked the new window. Allow it and try again.'); if (m === 'leave') say({ do: 'leave' }); $('dlg').close(); };
+$('dlgX').onclick = () => $('dlg').close(); $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+
+document.body.classList.toggle('night', store(localStorage, 'pokerNight') ?? matchMedia('(prefers-color-scheme:dark)').matches);
+$('dCode').value = (query.get('t') || '').slice(0, 4).toUpperCase();
+/* A watch screen opened from your own seat needs no form. */
+const own = store(localStorage, 'pokerSeat');
+if (seat) connect(again()); else { draw(); if (watching && own?.code === $('dCode').value && Date.now() - own.at < 12 * 3600e3) connect({ key: newKey(), code: own.code, watch: true, name: own.name.slice(0, 7) + "'s screen" }); }
+</script>
+</body>
+</html>
