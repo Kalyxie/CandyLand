@@ -1,5 +1,8 @@
-# Hot seat
+# Candyland games by Kalyxie
 
-An 18+ party game for voice calls. Adults only.
+18+ party games for voice calls. Adults only.
 
-`index.html` is the 18+ page and `play.html` is the game. Plain web files: nothing to install or build.
+- **Hot seat**: `index.html` is the 18+ page and `play.html` is the game.
+- **Candy Poker**: in the `poker` folder, with its own 18+ page. A small online helper deals the cards.
+
+Plain web files: nothing to install or build.
