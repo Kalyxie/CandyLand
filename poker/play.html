@@ -21,7 +21,7 @@ button.plain{border-color:transparent;background:none;text-decoration:underline;
 :focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 .i{width:1.15em;height:1.15em;fill:currentColor;vertical-align:-.2em}
 header{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--rail);color:#f7e6dc}
-header b{font:400 25px/1 var(--big);margin-right:auto;white-space:nowrap}header button{background:none;border-color:#c98a98;min-height:36px;padding:4px 12px}header button:hover:not(:disabled){background:var(--rail2)}#tcode{letter-spacing:.12em;font-weight:800}
+header b{font:400 25px/1 var(--big);margin-right:auto;white-space:nowrap}header button{background:none;border-color:#c98a98;min-height:36px;padding:4px 12px}header button:hover:not(:disabled){background:var(--rail2)}#tcode{white-space:nowrap}#tcode b,#lHead b{font:800 1em/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.12em;margin:0}
 #off{background:var(--glow);color:#2b1018;text-align:center;font-weight:800;padding:6px}
 #oops{position:fixed;left:50%;top:60px;transform:translateX(-50%);background:var(--ink);color:var(--room);padding:10px 18px;border-radius:8px;font-weight:800;z-index:9;max-width:92vw}
 
@@ -75,11 +75,13 @@ fieldset{border:0;padding:0;display:grid;gap:4px;min-width:0}legend{font-weight:
  .seat{position:absolute;left:var(--x);top:var(--y);width:138px;transform:translate(-50%,-50%);box-shadow:0 2px 6px #0004}
 }
 @media(max-width:799px){
- header b{font-size:21px}header{padding:6px 10px}
+ header b{font-size:19px}header{padding:6px 10px}header button{padding:4px 9px}#tcode{font-size:11px;line-height:1.2;text-align:center}#tcode b{display:block;font-size:16px;letter-spacing:.08em}
  #room{display:flex;flex-direction:column}#seats{order:-1;display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:6px;padding:8px}#felt{flex:1;min-height:170px;border-block:6px solid var(--rail);padding:10px 4px;--bw:min(15.5vw,66px)}
  .seat{padding:4px 4px 6px}
  #dock{grid-template-columns:auto 1fr;gap:10px 14px;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}#mine{justify-self:start;gap:10px}#mine .card{--w:50px}#mine strong{max-width:112px}#acts{grid-column:1/-1;grid-row:2}#me{justify-self:end}#me .i{width:18px;height:18px}
 }
+@media(max-width:380px){header b{font-size:16px}}
+@media(max-width:345px){header>b{display:none}#tcode{margin-right:auto}}
 @media(max-height:700px) and (max-width:799px){.seat .cs{height:36px}.seat .card{--w:25px}.seat .card b{font-size:12px}#felt{min-height:140px;--bw:min(13vw,54px)}}
 @media(prefers-reduced-motion:reduce){.card{animation:none}}
 
@@ -182,7 +184,7 @@ function mode(w) { watching = w; for (const b of $('dPlay').children) b.setAttri
 $('dPlay').onclick = e => { const b = e.target.closest('button'); if (b) mode(!!b.dataset.v); };
 function enter(open) {
   const name = $('dName').value.trim(), code = $('dCode').value.trim().toUpperCase();
-  if (!name) return warn('Type your name first.'); if (!$('dOld').checked) return warn('Tick the box about being 18 first.'); if (!open && code.length !== 4) return warn('Type the 4-letter table code.');
+  if (!name) return warn('Type your name first.'); if (!$('dOld').checked) return warn('Tick the box about being 18 first.'); if (!open && code.length !== 4) return warn('Type the table code. It has 4 letters or numbers.');
   connect({ key: newKey(), name, ...(watching ? { watch: true } : { drink }), ...(open ? { open: true } : { code }) });
 }
 $('dOpen').onclick = () => enter(true); $('dJoin').onclick = () => enter(false); $('dCode').onkeydown = e => { if (e.key === 'Enter') enter(false); };
@@ -199,7 +201,7 @@ const DRINKS = { shots: 'shots', sips: 'sips', none: 'no alcohol' };
 const watchList = host => v.watchers.map(w => `<li><b>${esc(w.name)}</b>${w.id === v.host ? '<small>host</small>' : ''}<span class="soft">watching</span>${host && w.id !== v.me ? `<button data-kick="${w.id}" aria-label="Remove ${esc(w.name)}">Remove</button>` : ''}</li>`).join('');
 function lobby() {
   const host = v.host === v.me, h = [...v.players, ...v.watchers].find(p => p.id === v.host);
-  put($('lHead'), `Table ${v.code}`); put($('link'), esc(link()));
+  put($('lHead'), `Table code: <b>${v.code}</b>`); put($('link'), esc(link()));
   put($('lList'), v.players.map(p => `<li><b>${esc(p.name)}</b>${p.id === v.host ? '<small>host</small>' : ''}<span class="soft">${p.bot ? 'test player' : p.on ? DRINKS[p.drink] : 'lost connection'}</span>${host && p.id !== v.me ? `<button data-kick="${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button>` : ''}</li>`).join('') + watchList(host));
   $('lHost').hidden = !host; for (const g of document.querySelectorAll('[data-set]')) for (const b of g.children) b.setAttribute('aria-pressed', String(v.set[g.dataset.set]) === b.dataset.v);
   $('lStart').disabled = v.players.length < 2; $('lBot').disabled = v.players.length >= 8;
@@ -262,7 +264,7 @@ function over() {
 function draw(was) {
   document.querySelector('header b').style.visibility = v ? '' : 'hidden';
   const on = !v ? 'door' : v.phase === 'lobby' ? 'lobby' : v.phase === 'over' ? 'over' : 'game'; for (const id of ['door', 'lobby', 'game', 'over']) $(id).hidden = id !== on;
-  $('tcode').textContent = on === 'game' && !v.watching ? v.code : '';
+  put($('tcode'), on === 'game' && !v.watching ? `Code: <b>${v.code}</b>` : '');
   if (on === 'door') { mode(watching); const l = store(localStorage, 'pokerSeat'), ok = l && Date.now() - l.at < 12 * 3600e3; $('dBack').hidden = !ok || watching; if (ok) $('dBack').textContent = `Back to table ${l.code} as ${l.name}`; } else ({ lobby, game: table, over })[on]();
   const mine = !!v?.can, due = v?.phase === 'pay' && v.players.some(p => p.id === v.me && p.pay && !p.pay.done);
   const now = v?.up && v.up === v.me; document.title = now ? "You're up! Candy Poker" : mine ? 'Your turn! Candy Poker' : due ? 'You lost. Candy Poker' : 'Candy Poker';
